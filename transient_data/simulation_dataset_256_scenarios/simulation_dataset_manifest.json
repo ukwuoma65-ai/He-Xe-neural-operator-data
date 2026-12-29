@@ -1,0 +1,444 @@
+{
+  "stage": "7E production dataset generation",
+  "created_utc": "2026-11-15T06:25:50.820257+00:00",
+  "seed": 20261114,
+  "scenario_count": 256,
+  "original_stage6b_scenarios": 128,
+  "synthetic_gaussian_copula_scenarios": 128,
+  "copula_method": "rank-Gaussian copula with empirical marginal quantiles; approximate dependence preservation; no extrapolation beyond Stage 6B marginal ranges",
+  "source_stage6b_sha256": "6f24a5e8c8c0a66db0da97d5985c6fea201c572cd039ee051af74e5b93afed26",
+  "file74_sha256": "dc05253177bbdf15ec6d49d987806249d1e0166b9d4e7fdb6c232fdd77cc94f8",
+  "uncertain_parameters": [
+    "fission_power_multiplier",
+    "G_fuel_coolant_W_K",
+    "G_fuel_block_W_K",
+    "G_block_radial_W_K",
+    "G_block_coolant_W_K_each",
+    "mass_flow_kg_s",
+    "compressor_inlet_pressure_MPa",
+    "shaft_speed_reference_rad_s",
+    "compressor_map_flow_scale",
+    "turbine_map_flow_scale",
+    "compressor_isentropic_efficiency",
+    "turbine_isentropic_efficiency",
+    "recuperator_UA_W_K",
+    "recuperator_mass_kg",
+    "recuperator_cp_J_kgK",
+    "radiator_mass_kg",
+    "radiator_cp_J_kgK",
+    "radiator_area_m2",
+    "radiator_gas_UA_W_K",
+    "radiator_emissivity",
+    "space_temperature_K",
+    "shaft_inertia_kg_m2",
+    "generator_time_constant_s",
+    "generator_efficiency",
+    "generator_load_W",
+    "shaft_mechanical_loss_fraction",
+    "thermal_network_model_form_factor",
+    "component_map_model_form_factor"
+  ],
+  "horizons_s": [
+    2.0,
+    5.0
+  ],
+  "dt_s": 0.5,
+  "surrogate_input_candidates": [
+    "time_s",
+    "fission_power_multiplier_command",
+    "generator_load_command_W",
+    "fission_power_multiplier",
+    "G_fuel_coolant_W_K",
+    "G_fuel_block_W_K",
+    "G_block_radial_W_K",
+    "G_block_coolant_W_K_each",
+    "mass_flow_kg_s",
+    "compressor_inlet_pressure_MPa",
+    "shaft_speed_reference_rad_s",
+    "compressor_map_flow_scale",
+    "turbine_map_flow_scale",
+    "compressor_isentropic_efficiency",
+    "turbine_isentropic_efficiency",
+    "recuperator_UA_W_K",
+    "recuperator_mass_kg",
+    "recuperator_cp_J_kgK",
+    "radiator_mass_kg",
+    "radiator_cp_J_kgK",
+    "radiator_area_m2",
+    "radiator_gas_UA_W_K",
+    "radiator_emissivity",
+    "space_temperature_K",
+    "shaft_inertia_kg_m2",
+    "generator_time_constant_s",
+    "generator_efficiency",
+    "generator_load_W",
+    "shaft_mechanical_loss_fraction",
+    "thermal_network_model_form_factor",
+    "component_map_model_form_factor",
+    "legacy_convection_multiplier"
+  ],
+  "diagnostic_only_fields": [
+    "unallocated_boundary_term_W",
+    "integrated_unallocated_boundary_discrepancy_J",
+    "whole_plant_energy_residual_W",
+    "cumulative_reported_plant_energy_residual_J"
+  ],
+  "forcing_profiles": {
+    "combined_opposite": 42,
+    "fission_down": 43,
+    "fission_up": 43,
+    "load_down": 43,
+    "load_up": 43,
+    "combined_same": 42
+  },
+  "forcing_amplitude_ranges": {
+    "load_fraction": [
+      0.02,
+      0.05
+    ],
+    "fission_fraction": [
+      0.01,
+      0.02
+    ],
+    "onset_s": [
+      0.5,
+      1.5
+    ],
+    "recovery_s": [
+      3.5,
+      4.8
+    ]
+  },
+  "boundary_discrepancy": {
+    "fission_reference_W": 416000.0,
+    "coolant_heat_reference_W": 390000.0,
+    "unallocated_term_W": 26000.0,
+    "fraction_of_fission": 0.0625,
+    "treatment": "recorded as separate diagnostic feature and cumulative equivalent; not allocated to a heat sink and not inserted into plant RHS"
+  },
+  "legacy_convection_multiplier": {
+    "nominal": 1.099704,
+    "relative_range": [
+      0.95,
+      1.05
+    ],
+    "mapping": "multiplier/nominal applied to G_block_coolant_W_K_each only",
+    "status": "analyst-selected sensitivity proxy; not a source-validated correlation; possible overlap with broad thermal-network factor"
+  },
+  "initial_conditions": "File 74 initial_state() used; rated equilibrium not asserted; initial derivatives recorded",
+  "diagnostic_fields_not_added_to_plant_rhs": [
+    "unallocated_boundary_term_W",
+    "integrated_unallocated_boundary_discrepancy_J",
+    "whole_plant_energy_residual_W"
+  ],
+  "split_method": "stratified by forcing profile; scenario-level groups; no trajectory/time-row splitting",
+  "split_counts": {
+    "train": 178,
+    "validation": 36,
+    "test": 42
+  },
+  "coverage": {
+    "scenario_count": 256,
+    "parameter_count": 28,
+    "mean_absolute_rank_correlation_difference_vs_source": 0.02116511940091471,
+    "mean_normalized_parameter_range_coverage": 1.0,
+    "mean_occupied_source_quantile_bin_fraction": 1.0,
+    "per_parameter": {
+      "fission_power_multiplier": {
+        "source_min": 0.9504482876893801,
+        "source_max": 1.0495319979047286,
+        "production_min": 0.9504482876893801,
+        "production_max": 1.0495319979047286,
+        "normalized_range_coverage": 1.0,
+        "occupied_source_quantile_bins_5": 5
+      },
+      "G_fuel_coolant_W_K": {
+        "source_min": 1102.4716111256068,
+        "source_max": 4397.361511215206,
+        "production_min": 1102.4716111256068,
+        "production_max": 4397.361511215206,
+        "normalized_range_coverage": 1.0,
+        "occupied_source_quantile_bins_5": 5
+      },
+      "G_fuel_block_W_K": {
+        "source_min": 125.90852564588165,
+        "source_max": 497.2779926318687,
+        "production_min": 125.90852564588165,
+        "production_max": 497.2779926318687,
+        "normalized_range_coverage": 1.0,
+        "occupied_source_quantile_bins_5": 5
+      },
+      "G_block_radial_W_K": {
+        "source_min": 60.3275423217105,
+        "source_max": 238.87147103744007,
+        "production_min": 60.3275423217105,
+        "production_max": 238.87147103744007,
+        "normalized_range_coverage": 1.0,
+        "occupied_source_quantile_bins_5": 5
+      },
+      "G_block_coolant_W_K_each": {
+        "source_min": 330.1649126938367,
+        "source_max": 1298.9775622036213,
+        "production_min": 330.1649126938367,
+        "production_max": 1298.9775622036213,
+        "normalized_range_coverage": 1.0,
+        "occupied_source_quantile_bins_5": 5
+      },
+      "mass_flow_kg_s": {
+        "source_min": 2.980590664757898,
+        "source_max": 3.6376980996260793,
+        "production_min": 2.980590664757898,
+        "production_max": 3.6376980996260793,
+        "normalized_range_coverage": 1.0,
+        "occupied_source_quantile_bins_5": 5
+      },
+      "compressor_inlet_pressure_MPa": {
+        "source_min": 1.470219277303335,
+        "source_max": 1.529751672927721,
+        "production_min": 1.470219277303335,
+        "production_max": 1.529751672927721,
+        "normalized_range_coverage": 1.0,
+        "occupied_source_quantile_bins_5": 5
+      },
+      "shaft_speed_reference_rad_s": {
+        "source_min": 5702.060335276159,
+        "source_max": 6297.156553336186,
+        "production_min": 5702.060335276159,
+        "production_max": 6297.156553336186,
+        "normalized_range_coverage": 1.0,
+        "occupied_source_quantile_bins_5": 5
+      },
+      "compressor_map_flow_scale": {
+        "source_min": 1.0037994809445325,
+        "source_max": 1.1079466492532195,
+        "production_min": 1.0037994809445325,
+        "production_max": 1.1079466492532195,
+        "normalized_range_coverage": 1.0,
+        "occupied_source_quantile_bins_5": 5
+      },
+      "turbine_map_flow_scale": {
+        "source_min": 0.8283475895476342,
+        "source_max": 0.9143796077934689,
+        "production_min": 0.8283475895476342,
+        "production_max": 0.9143796077934689,
+        "normalized_range_coverage": 1.0,
+        "occupied_source_quantile_bins_5": 5
+      },
+      "compressor_isentropic_efficiency": {
+        "source_min": 0.6505719898223239,
+        "source_max": 0.779361771558882,
+        "production_min": 0.6505719898223239,
+        "production_max": 0.779361771558882,
+        "normalized_range_coverage": 1.0,
+        "occupied_source_quantile_bins_5": 5
+      },
+      "turbine_isentropic_efficiency": {
+        "source_min": 0.9001287040036219,
+        "source_max": 0.9695260250176414,
+        "production_min": 0.9001287040036219,
+        "production_max": 0.9695260250176414,
+        "normalized_range_coverage": 1.0,
+        "occupied_source_quantile_bins_5": 5
+      },
+      "recuperator_UA_W_K": {
+        "source_min": 14994.458125756306,
+        "source_max": 44408.60968228524,
+        "production_min": 14994.458125756306,
+        "production_max": 44408.60968228524,
+        "normalized_range_coverage": 1.0,
+        "occupied_source_quantile_bins_5": 5
+      },
+      "recuperator_mass_kg": {
+        "source_min": 70.57685326182137,
+        "source_max": 209.41345240461706,
+        "production_min": 70.57685326182137,
+        "production_max": 209.41345240461706,
+        "normalized_range_coverage": 1.0,
+        "occupied_source_quantile_bins_5": 5
+      },
+      "recuperator_cp_J_kgK": {
+        "source_min": 500.89743099883265,
+        "source_max": 798.0347104568696,
+        "production_min": 500.89743099883265,
+        "production_max": 798.0347104568696,
+        "normalized_range_coverage": 1.0,
+        "occupied_source_quantile_bins_5": 5
+      },
+      "radiator_mass_kg": {
+        "source_min": 434.1103795504996,
+        "source_max": 1277.2227534103577,
+        "production_min": 434.1103795504996,
+        "production_max": 1277.2227534103577,
+        "normalized_range_coverage": 1.0,
+        "occupied_source_quantile_bins_5": 5
+      },
+      "radiator_cp_J_kgK": {
+        "source_min": 505.42843618133077,
+        "source_max": 1496.256625024601,
+        "production_min": 505.42843618133077,
+        "production_max": 1496.256625024601,
+        "normalized_range_coverage": 1.0,
+        "occupied_source_quantile_bins_5": 5
+      },
+      "radiator_area_m2": {
+        "source_min": 150.99826574253524,
+        "source_max": 449.73615976644965,
+        "production_min": 150.99826574253524,
+        "production_max": 449.73615976644965,
+        "normalized_range_coverage": 1.0,
+        "occupied_source_quantile_bins_5": 5
+      },
+      "radiator_gas_UA_W_K": {
+        "source_min": 1821.7336587379914,
+        "source_max": 5382.228884255279,
+        "production_min": 1821.7336587379914,
+        "production_max": 5382.228884255279,
+        "normalized_range_coverage": 1.0,
+        "occupied_source_quantile_bins_5": 5
+      },
+      "radiator_emissivity": {
+        "source_min": 0.7509961903844508,
+        "source_max": 0.9499309517220772,
+        "production_min": 0.7509961903844508,
+        "production_max": 0.9499309517220772,
+        "normalized_range_coverage": 1.0,
+        "occupied_source_quantile_bins_5": 5
+      },
+      "space_temperature_K": {
+        "source_min": 180.27955216098476,
+        "source_max": 269.59207855687555,
+        "production_min": 180.27955216098476,
+        "production_max": 269.59207855687555,
+        "normalized_range_coverage": 1.0,
+        "occupied_source_quantile_bins_5": 5
+      },
+      "shaft_inertia_kg_m2": {
+        "source_min": 0.01818647160917314,
+        "source_max": 0.07189166493288242,
+        "production_min": 0.01818647160917314,
+        "production_max": 0.07189166493288242,
+        "normalized_range_coverage": 1.0,
+        "occupied_source_quantile_bins_5": 5
+      },
+      "generator_time_constant_s": {
+        "source_min": 0.10366193177666262,
+        "source_max": 0.9935306014158701,
+        "production_min": 0.10366193177666262,
+        "production_max": 0.9935306014158701,
+        "normalized_range_coverage": 1.0,
+        "occupied_source_quantile_bins_5": 5
+      },
+      "generator_efficiency": {
+        "source_min": 0.9005481618715805,
+        "source_max": 0.9893943918474644,
+        "production_min": 0.9005481618715805,
+        "production_max": 0.9893943918474644,
+        "normalized_range_coverage": 1.0,
+        "occupied_source_quantile_bins_5": 5
+      },
+      "generator_load_W": {
+        "source_min": 78697.95000566114,
+        "source_max": 117441.62271999613,
+        "production_min": 78697.95000566114,
+        "production_max": 117441.62271999613,
+        "normalized_range_coverage": 1.0,
+        "occupied_source_quantile_bins_5": 5
+      },
+      "shaft_mechanical_loss_fraction": {
+        "source_min": 0.010466513414925188,
+        "source_max": 0.07981099161335653,
+        "production_min": 0.010466513414925188,
+        "production_max": 0.07981099161335653,
+        "normalized_range_coverage": 1.0,
+        "occupied_source_quantile_bins_5": 5
+      },
+      "thermal_network_model_form_factor": {
+        "source_min": 0.8520256993556168,
+        "source_max": 1.1484171195334993,
+        "production_min": 0.8520256993556168,
+        "production_max": 1.1484171195334993,
+        "normalized_range_coverage": 1.0,
+        "occupied_source_quantile_bins_5": 5
+      },
+      "component_map_model_form_factor": {
+        "source_min": 0.9507427630510278,
+        "source_max": 1.0498537058170185,
+        "production_min": 0.9507427630510278,
+        "production_max": 1.0498537058170185,
+        "normalized_range_coverage": 1.0,
+        "occupied_source_quantile_bins_5": 5
+      }
+    },
+    "forcing_profile_counts": {
+      "combined_opposite": 42,
+      "fission_down": 43,
+      "fission_up": 43,
+      "load_down": 43,
+      "load_up": 43,
+      "combined_same": 42
+    },
+    "split_counts": {
+      "train": 178,
+      "test": 42,
+      "validation": 36
+    },
+    "split_profile_counts": {
+      "train": {
+        "combined_opposite": 29,
+        "fission_down": 30,
+        "fission_up": 30,
+        "load_down": 30,
+        "load_up": 30,
+        "combined_same": 29
+      },
+      "validation": {
+        "fission_down": 6,
+        "load_down": 6,
+        "load_up": 6,
+        "combined_same": 6,
+        "combined_opposite": 6,
+        "fission_up": 6
+      },
+      "test": {
+        "fission_down": 7,
+        "combined_opposite": 7,
+        "load_down": 7,
+        "combined_same": 7,
+        "fission_up": 7,
+        "load_up": 7
+      }
+    },
+    "horizon_acceptance": {
+      "2.0": {
+        "accepted": 256,
+        "rejected": 0,
+        "failure_categories": {}
+      },
+      "5.0": {
+        "accepted": 252,
+        "rejected": 4,
+        "failure_categories": {
+          "component_map_boundary": 4
+        }
+      }
+    },
+    "split_leakage_detected": false,
+    "duplicate_sample_time_rows": false,
+    "monotonic_time_per_trajectory": true,
+    "exported_unique_trajectories": 256,
+    "exported_time_state_rows": 3305
+  },
+  "model_interpretation": "emulator dataset for documented reduced-order reference model, not experimentally validated plant truth",
+  "physical_validation": "NOT ESTABLISHED",
+  "certified_safety_limits": "NOT ESTABLISHED",
+  "elapsed_wall_time_s": 1484.2683129310608,
+  "limitations": [
+    "Synthetic scenarios preserve approximate rank dependence and empirical marginal ranges; they are not independent measurements or new physics evidence.",
+    "Gaussian-copula dependence is an approximation based on 128 Stage 6B samples.",
+    "The 26 kW term is a fixed diagnostic discrepancy, not a stochastic heat-loss model.",
+    "The 1.099704 multiplier mapping to block-coolant conductance is an analyst-selected sensitivity proxy; its physical mapping is not uniquely established and may overlap with thermal-network model-form uncertainty.",
+    "The 1.099704 +/-5% variation is a sensitivity design, not a measured probability law.",
+    "The dataset emulates File 74 and does not establish physical plant validation, rated equilibrium, or nuclear safety certification.",
+    "Model-map coordinate bounds are numerical admissibility limits, not certified hardware safety limits."
+  ]
+}

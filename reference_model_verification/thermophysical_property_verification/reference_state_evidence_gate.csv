@@ -1,0 +1,5 @@
+state,T_K,P_MPa,x_He,hurly_TP_envelope,hurly_composition_bracket,qiu_TP_envelope,qiu_composition_bracket,BHe_within_tabulated_coefficient_range,BXe_within_tabulated_coefficient_range,CXe_within_tabulated_coefficient_range,B12_within_tabulated_coefficient_range,all_coefficients_within_source_data_ranges,evidence_gate,direct_target_composition_measurement,validated_for_control
+compressor_inlet,304.8,1.5,0.71720255,True,True,False,True,True,True,True,True,True,SOURCE_RANGE_SUPPORTED_WITH_INTERPOLATED_COMPOSITION,False,False
+compressor_outlet,427.4,2.79,0.71720255,False,True,True,True,False,True,True,False,False,QIU_DATA_ENVELOPE_ONLY_COEFFICIENT_EXTRAPOLATION,False,False
+turbine_outlet,887.8,1.51,0.71720255,False,True,False,True,False,True,False,False,False,HIGH_T_EXTRAPOLATION_NO_DIRECT_MIXTURE_DENSITY_DATA,False,False
+turbine_inlet,1111.7,2.74,0.71720255,False,True,False,True,False,False,False,False,False,HIGH_T_EXTRAPOLATION_NO_DIRECT_MIXTURE_DENSITY_DATA,False,False

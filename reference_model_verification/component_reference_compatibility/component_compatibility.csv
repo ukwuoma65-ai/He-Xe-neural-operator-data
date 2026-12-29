@@ -1,0 +1,12 @@
+component,evidence_sources,status,reason
+point_kinetics,A/B/C/D,RETAIN_VERIFY,Paper 1 six-group kinetics can be retained; preserve OpenMC parameter provenance
+core_thermal_feedback,A/B/C,RETAIN_VERIFY,Paper 1 core physics; source-specific geometric/thermal data must remain consistent
+He_Xe_gas_properties,A/B/C/D,BLOCK_PARAMETERIZATION,Paper 1 fixed caloric treatment is not full off-design nonideal enthalpy closure
+compressor_map,A/C/B,BLOCK,File 01-03 polynomial reconstruction not validated; mismatched C30/NGST provenance
+turbine_map,A/C/B,BLOCK,File 01-03 high/low ratio results unphysical at investigated candidate point
+shaft_inertia,C/B/A,BLOCK_TARGET_VALUE,Dynamic equation available; matching machine inertia not yet demonstrated
+pressure_inventory,C/A,BLOCK_TARGET_VALUE,"Gas inventory and volume constraints exist for Sandia reference, not target plant"
+recuperator_dynamics,B/C/D,CONDITIONAL,Energy-balance equations available; matching geometry and capacitances not established
+cooler_radiator,B/C/D,CONDITIONAL,Distinct heat-rejection architectures; target geometry/thermal parameters unknown
+generator_load_actuator,A/B/C/D,BLOCK,Load balance known; admissible torque/efficiency/rate model missing
+safety_operating_constraints,A/B/C/D,BLOCK,No agreed set of target operating envelope and limits from source evidence

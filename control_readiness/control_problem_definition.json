@@ -1,0 +1,675 @@
+{
+  "stage": "9A",
+  "status": "MPC_INTERFACE_DEFINED_WITH_EXPLICIT_EVIDENCE_LIMITS",
+  "project": "HeXe_Space_Reactor_Risk_MPC",
+  "interface_version": 2,
+  "control_formulation_decision": "GENERATOR_SIDE_MODEL_LEVEL_CANDIDATE_SURROGATE_GATE_PASSED_PHYSICAL_ACTUATOR_PENDING",
+  "stage9C_promoted_surrogate": {
+    "report_sha256": "a18451af56eb300281174dfbc96eaeb3484385ef995d852ebe27c426505719fd",
+    "checkpoint_sha256": "7606a02b35fa4703ed0289cbf36f6c645b1ee6cf05751269e1ca3bf7e049be7e",
+    "checkpoint_path": "stage9_data/conditional_fno_state_conditioned.pt",
+    "report_status": "CONTROL_ORIENTED_CANDIDATE_ACCEPTED",
+    "validation_limitation": "Held-out Stage9C test results were used for promotion, so a new independent controller-evaluation set is needed",
+    "new_candidate_specific_uncertainty_calibrated": false
+  },
+  "File74_control_topology": {
+    "File74_sha256": "dc05253177bbdf15ec6d49d987806249d1e0166b9d4e7fdb6c232fdd77cc94f8",
+    "generator_power_state_equation": "dPgen/dt = (generator_load_W - Pgen)/generator_time_constant_s",
+    "generator_power_equation_direct_reactor_input": false,
+    "generator_power_equation_direct_external_reactivity_input": false,
+    "shaft_speed_state_equation": "domega/dt = (Pshaft_net - Pgen/generator_efficiency)/(shaft_inertia*omega)",
+    "external_reactivity_input_enters": "reactor point kinetics; thermal/shaft pathway",
+    "fission_power_multiplier_enters": "reactor fuel-heat source proxy, not reactor actuator",
+    "mass_flow_override": "explicit override of coupled map/flow closure; not an established actuator",
+    "generator_load_command": "exogenous generator electrical loading command; Pgen state tracks it directly",
+    "interpretation": "Source-level model topology, not an independent physical validation or actuator specification"
+  },
+  "frozen_assets": {
+    "hashes": {
+      "file74_sha256": "dc05253177bbdf15ec6d49d987806249d1e0166b9d4e7fdb6c232fdd77cc94f8",
+      "stage8A_dataset_sha256": "53ce7423f01242ad71223372ceb9ff83819458526c1991adec4eacb38e932cc3",
+      "stage8C_conditional_fno_checkpoint_sha256": "6177690219f3b005229e1440c19f7356e3ef46ce6bb5c5ec3dbeaaaee73e59ac",
+      "stage8E_uncertainty_report_sha256": "32b45fe69ab66a487bad152ee7f25ba67dfbe796b7b2eb302768f45f9b9a4383",
+      "stage6_operating_limits_sha256": "b79c63ce3009cdbd5c0112c28b0ec13f8fb10ac1cdeb929e172d6a8b75c4c5f4",
+      "stage7_production_manifest_sha256": "56eccba6e5ec7ce0fadf7f1a4b1796dc69651594071f2cc91be723f7aed05b33"
+    },
+    "file74_hash_matches_stage7_generation": true,
+    "stage8A_shape_X": [
+      256,
+      13,
+      52
+    ],
+    "stage8A_shape_Y": [
+      256,
+      13,
+      19
+    ],
+    "stage8A_valid_rows": 3305,
+    "stage8C_selected_model": "conditional_fno",
+    "stage8D_report_frozen": "stage8_data/stage8D_generalization/stage8D_validation_report.json",
+    "stage8E_report_frozen": "stage8_data/stage8E_uncertainty/stage8E_uncertainty_evidence_report.json",
+    "test_split_reused_in_stage9A": false
+  },
+  "mpc_definition": {
+    "controller_scope": "Conditional MODEL-LEVEL electrical-power tracking study; shaft speed and thermal states are secondary monitored outputs; no physical actuator or nuclear safety certification",
+    "measured_or_estimated_state_vector": [
+      "reactor_power_state",
+      "delayed_precursor_group_1",
+      "delayed_precursor_group_2",
+      "delayed_precursor_group_3",
+      "delayed_precursor_group_4",
+      "delayed_precursor_group_5",
+      "delayed_precursor_group_6",
+      "fuel_temperature_K",
+      "block_temperature_1_K",
+      "block_temperature_2_K",
+      "block_temperature_3_K",
+      "core_outlet_temperature_K",
+      "shaft_speed_rad_s",
+      "recuperator_wall_1_K",
+      "recuperator_wall_2_K",
+      "recuperator_wall_3_K",
+      "radiator_temperature_K",
+      "generator_electrical_power_W",
+      "cycle_mass_flow_kg_s"
+    ],
+    "primary_controlled_output": "generator_electrical_power_W",
+    "secondary_performance_outputs": [
+      "shaft_speed_rad_s",
+      "fuel_temperature_K",
+      "core_outlet_temperature_K"
+    ],
+    "monitoring_outputs": [
+      "radiator_temperature_K",
+      "cycle_mass_flow_kg_s",
+      "block_temperature_1_K",
+      "block_temperature_2_K",
+      "block_temperature_3_K"
+    ],
+    "manipulated_variable": {
+      "name": "generator_load_command_W",
+      "role": "Model-level generator electrical loading / torque pathway, source-defined first-order generator state",
+      "physical_actuator_implementation": "NOT ESTABLISHED: no independently documented converter topology, generator torque actuator, time constant or ramp-rate capability",
+      "amplitude_domain_W": {
+        "min": 78697.95000566114,
+        "max": 123094.18539838048
+      },
+      "amplitude_domain_class": "EMPIRICAL STAGE7/8 SURROGATE INPUT SUPPORT ONLY; NOT actuator or plant safety limits",
+      "local_training_perturbation_ratios": [
+        -0.02,
+        0.02
+      ],
+      "training_perturbation_ratios": [
+        -0.02,
+        0.02
+      ],
+      "surrogate_ready_for_held_command_screening": true,
+      "surrogate_ready_for_arbitrary_control_histories": false,
+      "hardware_or_safety_limit": false,
+      "physical_controller_optimization_allowed": false,
+      "conditional_model_level_optimization_allowed": true
+    },
+    "measured_disturbance_and_power_reference": {
+      "name": "synthetic_electrical_demand_reference_W",
+      "role": "Held-out, independently frozen numerical reference obtained from Stage7 forcing at initial time; not equated with optimized generator command",
+      "physical_demand_response_model": "NOT ESTABLISHED"
+    },
+    "setpoints_and_objective_roles": {
+      "generator_electrical_power_W": "PRIMARY tracking objective against the independently frozen synthetic electrical-service reference; this is a model-level research objective, not validated physical demand response",
+      "shaft_speed_rad_s": "SECONDARY monitored/performance output; retain surrogate-support guards, but no certified numerical plant safety bound is available",
+      "generator_load_command_W": "Regularized model-level decision variable; restrict candidate perturbations to the locally trained \u00b12% response envelope and empirical Stage7/8 input support; neither is a certified actuator limit",
+      "thermal_outputs": "Monitor only; NO CERTIFIED LIMITS"
+    },
+    "horizons": {
+      "sampling_time_s": 0.5,
+      "prediction_horizon_s": 5.0,
+      "control_update_s": 0.5,
+      "free_control_moves": 1,
+      "candidate_hold_s": 5.0,
+      "status": "MODEL-LEVEL held-command surrogate training available; multi-update switched-control-history validity PENDING"
+    },
+    "exogenous_electrical_demand_reference": {
+      "name": "Stage7 scenario effective load forcing frozen independently of MPC candidate",
+      "role": "Synthetic, externally specified comparison reference ONLY; not a separate state/input in File 74 and not a physical consumer-load dynamics model",
+      "DO_NOT_OPTIMIZE_REFERENCE_TO_MATCH_CONTROL": true
+    },
+    "external_reactivity_candidate": {
+      "name": "external_reactivity",
+      "role": "Separate reactor-side model input; not trained or validated for current FNO",
+      "actuator_validated": false,
+      "surrogate_ready": false
+    },
+    "previous_fission_power_proxy": {
+      "name": "fission_power_multiplier_command",
+      "status": "RETIRED_FROM_MPC_MANIPULATED_VARIABLE"
+    }
+  },
+  "constraints": {
+    "certified_or_source_supported_plant_safety_constraints": {
+      "status": "NOT_ESTABLISHED",
+      "numeric_limits": {},
+      "reason": "Populate only from an authoritative NuHeXSys design/safety document or approved design basis. Do not use melting points or generic reactor limits as substitutes.",
+      "policy": "Do not invent fuel/coolant/shaft/generator/radiator safety bounds from reference values, melting points, trajectory extrema, or surrogate uncertainty."
+    },
+    "surrogate_input_support_constraints": {
+      "global_observed_physical_units": {
+        "fission_power_multiplier_command": {
+          "min": 0.9318310173039542,
+          "max": 1.068341290546028
+        },
+        "generator_load_command_W": {
+          "min": 78697.95000566114,
+          "max": 123094.18539838048
+        }
+      },
+      "relative_to_scenario_baseline": {
+        "fission_power_multiplier_command_ratio": {
+          "min": 0.9800298971972874,
+          "max": 1.01984902905646
+        },
+        "generator_load_command_ratio": {
+          "min": 0.9504478739773488,
+          "max": 1.0497295446601096
+        }
+      },
+      "designed_amplitude_ranges_from_stage7_manifest": {
+        "load_fraction": [
+          0.02,
+          0.05
+        ],
+        "fission_fraction": [
+          0.01,
+          0.02
+        ],
+        "onset_s": [
+          0.5,
+          1.5
+        ],
+        "recovery_s": [
+          3.5,
+          4.8
+        ]
+      },
+      "interpretation": "These ranges define the forcing support represented in the Stage 7/8 training design. They are not hardware actuator limits or certified safety limits."
+    },
+    "static_parameter_support": {
+      "ranges": {
+        "fission_power_multiplier": {
+          "min": 0.95044828768938,
+          "max": 1.0495319979047286
+        },
+        "G_fuel_coolant_W_K": {
+          "min": 1102.4716111256068,
+          "max": 4397.361511215206
+        },
+        "G_fuel_block_W_K": {
+          "min": 125.90852564588164,
+          "max": 497.2779926318687
+        },
+        "G_block_radial_W_K": {
+          "min": 60.3275423217105,
+          "max": 238.87147103744007
+        },
+        "G_block_coolant_W_K_each": {
+          "min": 330.1649126938367,
+          "max": 1298.9775622036211
+        },
+        "mass_flow_kg_s": {
+          "min": 2.980590664757898,
+          "max": 3.6376980996260793
+        },
+        "compressor_inlet_pressure_MPa": {
+          "min": 1.470219277303335,
+          "max": 1.529751672927721
+        },
+        "shaft_speed_reference_rad_s": {
+          "min": 5702.060335276159,
+          "max": 6297.156553336186
+        },
+        "compressor_map_flow_scale": {
+          "min": 1.0037994809445323,
+          "max": 1.1079466492532195
+        },
+        "turbine_map_flow_scale": {
+          "min": 0.8283475895476342,
+          "max": 0.9143796077934688
+        },
+        "compressor_isentropic_efficiency": {
+          "min": 0.6505719898223239,
+          "max": 0.779361771558882
+        },
+        "turbine_isentropic_efficiency": {
+          "min": 0.9001287040036219,
+          "max": 0.9695260250176414
+        },
+        "recuperator_UA_W_K": {
+          "min": 14994.458125756306,
+          "max": 44408.60968228524
+        },
+        "recuperator_mass_kg": {
+          "min": 70.57685326182137,
+          "max": 209.41345240461703
+        },
+        "recuperator_cp_J_kgK": {
+          "min": 500.8974309988327,
+          "max": 798.0347104568696
+        },
+        "radiator_mass_kg": {
+          "min": 434.1103795504996,
+          "max": 1277.2227534103577
+        },
+        "radiator_cp_J_kgK": {
+          "min": 505.4284361813308,
+          "max": 1496.256625024601
+        },
+        "radiator_area_m2": {
+          "min": 150.99826574253524,
+          "max": 449.7361597664497
+        },
+        "radiator_gas_UA_W_K": {
+          "min": 1821.7336587379916,
+          "max": 5382.228884255279
+        },
+        "radiator_emissivity": {
+          "min": 0.7509961903844508,
+          "max": 0.9499309517220772
+        },
+        "space_temperature_K": {
+          "min": 180.2795521609848,
+          "max": 269.59207855687555
+        },
+        "shaft_inertia_kg_m2": {
+          "min": 0.0181864716091731,
+          "max": 0.0718916649328824
+        },
+        "generator_time_constant_s": {
+          "min": 0.1036619317766626,
+          "max": 0.99353060141587
+        },
+        "generator_efficiency": {
+          "min": 0.9005481618715805,
+          "max": 0.9893943918474644
+        },
+        "generator_load_W": {
+          "min": 78697.95000566114,
+          "max": 117441.62271999611
+        },
+        "shaft_mechanical_loss_fraction": {
+          "min": 0.0104665134149251,
+          "max": 0.0798109916133565
+        },
+        "thermal_network_model_form_factor": {
+          "min": 0.8520256993556168,
+          "max": 1.1484171195334991
+        },
+        "component_map_model_form_factor": {
+          "min": 0.9507427630510278,
+          "max": 1.0498537058170183
+        },
+        "legacy_convection_multiplier": {
+          "min": 1.0447381660607908,
+          "max": 1.1546026896512271
+        },
+        "unallocated_boundary_term_W": {
+          "min": 26000.0,
+          "max": 26000.0
+        }
+      },
+      "class": "STAGE7/8 SCENARIO-DESIGN SUPPORT, NOT SAFETY LIMITS"
+    },
+    "training_initial_state_support": {
+      "ranges": {
+        "reactor_power_state": {
+          "min": 1.0,
+          "max": 1.0
+        },
+        "delayed_precursor_group_1": {
+          "min": 48586.71786061955,
+          "max": 48586.71786061955
+        },
+        "delayed_precursor_group_2": {
+          "min": 130693.2392905031,
+          "max": 130693.2392905031
+        },
+        "delayed_precursor_group_3": {
+          "min": 23785.74145906121,
+          "max": 23785.74145906121
+        },
+        "delayed_precursor_group_4": {
+          "min": 27118.17730181381,
+          "max": 27118.17730181381
+        },
+        "delayed_precursor_group_5": {
+          "min": 4348.602402465524,
+          "max": 4348.602402465524
+        },
+        "delayed_precursor_group_6": {
+          "min": 587.0291661350047,
+          "max": 587.0291661350047
+        },
+        "fuel_temperature_K": {
+          "min": 1056.0,
+          "max": 1056.0
+        },
+        "block_temperature_1_K": {
+          "min": 960.0,
+          "max": 960.0
+        },
+        "block_temperature_2_K": {
+          "min": 960.0,
+          "max": 960.0
+        },
+        "block_temperature_3_K": {
+          "min": 960.0,
+          "max": 960.0
+        },
+        "core_outlet_temperature_K": {
+          "min": 960.0,
+          "max": 974.8311822954928
+        },
+        "shaft_speed_rad_s": {
+          "min": 5702.060335276159,
+          "max": 6297.156553336186
+        },
+        "recuperator_wall_1_K": {
+          "min": 831.09144115,
+          "max": 831.09144115
+        },
+        "recuperator_wall_2_K": {
+          "min": 657.0,
+          "max": 657.0
+        },
+        "recuperator_wall_3_K": {
+          "min": 473.15420217,
+          "max": 473.15420217
+        },
+        "radiator_temperature_K": {
+          "min": 306.83223542,
+          "max": 306.83223542
+        },
+        "generator_electrical_power_W": {
+          "min": 79289.12248382483,
+          "max": 117441.62271999611
+        },
+        "cycle_mass_flow_kg_s": {
+          "min": 2.748257532085685,
+          "max": 3.9764813652160806
+        }
+      },
+      "class": "TRAINING INITIAL-CONDITION SUPPORT ONLY",
+      "important_limitation": "Most Stage 8A initial-state channels were conditioned only at trajectory t=0. Mid-transient state reconditioning for receding-horizon MPC is not yet validated."
+    },
+    "training_trajectory_state_support": {
+      "ranges": {
+        "reactor_power_state": {
+          "min": 0.9952766739957488,
+          "max": 1.0047175198520442
+        },
+        "delayed_precursor_group_1": {
+          "min": 48585.07909299875,
+          "max": 48596.99682907825
+        },
+        "delayed_precursor_group_2": {
+          "min": 130681.74375388963,
+          "max": 130758.17856580392
+        },
+        "delayed_precursor_group_3": {
+          "min": 23776.524091407377,
+          "max": 23821.94576265094
+        },
+        "delayed_precursor_group_4": {
+          "min": 27088.61865811264,
+          "max": 27192.2755857549
+        },
+        "delayed_precursor_group_5": {
+          "min": 4337.264028351861,
+          "max": 4365.272652580261
+        },
+        "delayed_precursor_group_6": {
+          "min": 584.6809212151128,
+          "max": 589.6060103819843
+        },
+        "fuel_temperature_K": {
+          "min": 1055.102796797676,
+          "max": 1064.9124153458313
+        },
+        "block_temperature_1_K": {
+          "min": 957.9219491797934,
+          "max": 964.4652637201352
+        },
+        "block_temperature_2_K": {
+          "min": 957.9219491797934,
+          "max": 964.4652637201352
+        },
+        "block_temperature_3_K": {
+          "min": 957.9219491797934,
+          "max": 964.4652637201352
+        },
+        "core_outlet_temperature_K": {
+          "min": 907.6900018846612,
+          "max": 997.9199699514356
+        },
+        "shaft_speed_rad_s": {
+          "min": 4096.675382753139,
+          "max": 8123.3444712386545
+        },
+        "recuperator_wall_1_K": {
+          "min": 721.5609695276504,
+          "max": 831.09144115
+        },
+        "recuperator_wall_2_K": {
+          "min": 643.2542905130915,
+          "max": 665.7676156375094
+        },
+        "recuperator_wall_3_K": {
+          "min": 473.0632570221393,
+          "max": 536.4407637174882
+        },
+        "radiator_temperature_K": {
+          "min": 306.7977492861333,
+          "max": 311.9990925283658
+        },
+        "generator_electrical_power_W": {
+          "min": 79289.12248382483,
+          "max": 123040.4401456726
+        },
+        "cycle_mass_flow_kg_s": {
+          "min": 2.1644578173011624,
+          "max": 5.333413396191324
+        }
+      },
+      "class": "TRAINING RESPONSE SUPPORT; OOD GUARD ONLY, NOT SAFETY LIMIT"
+    },
+    "component_map_support": {
+      "compressor": {
+        "x": {
+          "lower_open": 0.0,
+          "upper": 0.08
+        },
+        "y": {
+          "lower_open": 0.0,
+          "upper": 0.45
+        }
+      },
+      "turbine": {
+        "x": {
+          "lower_open": 0.0,
+          "upper": 0.045
+        },
+        "y": {
+          "lower_open": 0.0,
+          "upper": 0.3
+        }
+      },
+      "class": "COMPARISON-MAP POLYNOMIAL SUPPORT; MODEL VALIDITY, NOT HARDWARE SAFETY",
+      "implementation_note": "The Conditional FNO does not predict map coordinates directly. Stage 9C must apply a domain guard/reference diagnostic before accepting candidate trajectories near or outside the map-support region."
+    }
+  },
+  "uncertainty_interface": {
+    "surrogate_residual_uncertainty": {
+      "source": "stage8_data/stage8E_uncertainty/stage8E_uncertainty_evidence_report.json",
+      "status": "HISTORICAL_STAGE8C_RETROSPECTIVE_ONLY_NOT_APPLICABLE_TO_CURRENT_STAGE9C",
+      "nominal_levels": [
+        "90%",
+        "95%"
+      ],
+      "independent_guarantee": false,
+      "state_summary": {
+        "reactor_power_state": {
+          "minimum_calibration_scenarios_across_bins": 35,
+          "median_90pct_half_width_across_time_bins": 0.0002491603356400418,
+          "median_95pct_half_width_across_time_bins": 0.0007334684455677642,
+          "maximum_95pct_half_width_across_time_bins": 0.0007635735393929366
+        },
+        "delayed_precursor_group_1": {
+          "minimum_calibration_scenarios_across_bins": 35,
+          "median_90pct_half_width_across_time_bins": 0.23023372023453703,
+          "median_95pct_half_width_across_time_bins": 0.49728130274888827,
+          "maximum_95pct_half_width_across_time_bins": 0.8332888897857629
+        },
+        "delayed_precursor_group_2": {
+          "minimum_calibration_scenarios_across_bins": 35,
+          "median_90pct_half_width_across_time_bins": 1.7171239549206803,
+          "median_95pct_half_width_across_time_bins": 3.224585760253831,
+          "maximum_95pct_half_width_across_time_bins": 5.654492900110199
+        },
+        "delayed_precursor_group_3": {
+          "minimum_calibration_scenarios_across_bins": 35,
+          "median_90pct_half_width_across_time_bins": 1.021787389388919,
+          "median_95pct_half_width_across_time_bins": 1.6443765059593716,
+          "maximum_95pct_half_width_across_time_bins": 3.347065527286759
+        },
+        "delayed_precursor_group_4": {
+          "minimum_calibration_scenarios_across_bins": 35,
+          "median_90pct_half_width_across_time_bins": 2.5283693051242153,
+          "median_95pct_half_width_across_time_bins": 4.161599041835871,
+          "maximum_95pct_half_width_across_time_bins": 7.297092612767301
+        },
+        "delayed_precursor_group_5": {
+          "minimum_calibration_scenarios_across_bins": 35,
+          "median_90pct_half_width_across_time_bins": 0.8733620014845656,
+          "median_95pct_half_width_across_time_bins": 1.5368225518959662,
+          "maximum_95pct_half_width_across_time_bins": 2.1600563979654908
+        },
+        "delayed_precursor_group_6": {
+          "minimum_calibration_scenarios_across_bins": 35,
+          "median_90pct_half_width_across_time_bins": 0.11959346613218713,
+          "median_95pct_half_width_across_time_bins": 0.3094111396513881,
+          "maximum_95pct_half_width_across_time_bins": 0.35115614567223474
+        },
+        "fuel_temperature_K": {
+          "minimum_calibration_scenarios_across_bins": 35,
+          "median_90pct_half_width_across_time_bins": 0.2728541553794912,
+          "median_95pct_half_width_across_time_bins": 0.57544223852301,
+          "maximum_95pct_half_width_across_time_bins": 0.5851459844309375
+        },
+        "block_temperature_1_K": {
+          "minimum_calibration_scenarios_across_bins": 35,
+          "median_90pct_half_width_across_time_bins": 0.20974887039176338,
+          "median_95pct_half_width_across_time_bins": 0.2540760589583897,
+          "maximum_95pct_half_width_across_time_bins": 0.7643390621989283
+        },
+        "block_temperature_2_K": {
+          "minimum_calibration_scenarios_across_bins": 35,
+          "median_90pct_half_width_across_time_bins": 0.23133470456536998,
+          "median_95pct_half_width_across_time_bins": 0.2730755833981675,
+          "maximum_95pct_half_width_across_time_bins": 0.8326090546919431
+        },
+        "block_temperature_3_K": {
+          "minimum_calibration_scenarios_across_bins": 35,
+          "median_90pct_half_width_across_time_bins": 0.19331918982038587,
+          "median_95pct_half_width_across_time_bins": 0.2795198729546655,
+          "maximum_95pct_half_width_across_time_bins": 0.7825706060599487
+        },
+        "core_outlet_temperature_K": {
+          "minimum_calibration_scenarios_across_bins": 35,
+          "median_90pct_half_width_across_time_bins": 4.872060107073821,
+          "median_95pct_half_width_across_time_bins": 7.151177773967447,
+          "maximum_95pct_half_width_across_time_bins": 14.664328206180926
+        },
+        "shaft_speed_rad_s": {
+          "minimum_calibration_scenarios_across_bins": 35,
+          "median_90pct_half_width_across_time_bins": 333.48883715696957,
+          "median_95pct_half_width_across_time_bins": 434.1907423902103,
+          "maximum_95pct_half_width_across_time_bins": 1333.6447811092135
+        },
+        "recuperator_wall_1_K": {
+          "minimum_calibration_scenarios_across_bins": 35,
+          "median_90pct_half_width_across_time_bins": 3.5744381358477995,
+          "median_95pct_half_width_across_time_bins": 4.277279865783271,
+          "maximum_95pct_half_width_across_time_bins": 9.003195315248718
+        },
+        "recuperator_wall_2_K": {
+          "minimum_calibration_scenarios_across_bins": 35,
+          "median_90pct_half_width_across_time_bins": 0.9163856369744963,
+          "median_95pct_half_width_across_time_bins": 1.2569120993573506,
+          "maximum_95pct_half_width_across_time_bins": 2.202629565148868
+        },
+        "recuperator_wall_3_K": {
+          "minimum_calibration_scenarios_across_bins": 35,
+          "median_90pct_half_width_across_time_bins": 2.5660161981053875,
+          "median_95pct_half_width_across_time_bins": 3.035501555386247,
+          "maximum_95pct_half_width_across_time_bins": 8.873962284515414
+        },
+        "radiator_temperature_K": {
+          "minimum_calibration_scenarios_across_bins": 35,
+          "median_90pct_half_width_across_time_bins": 0.19033656428132417,
+          "median_95pct_half_width_across_time_bins": 0.3451865141855137,
+          "maximum_95pct_half_width_across_time_bins": 0.8011582049021513
+        },
+        "generator_electrical_power_W": {
+          "minimum_calibration_scenarios_across_bins": 35,
+          "median_90pct_half_width_across_time_bins": 2887.009801677181,
+          "median_95pct_half_width_across_time_bins": 3686.7434794863802,
+          "maximum_95pct_half_width_across_time_bins": 5594.406360345194
+        },
+        "cycle_mass_flow_kg_s": {
+          "minimum_calibration_scenarios_across_bins": 35,
+          "median_90pct_half_width_across_time_bins": 0.2540696617250817,
+          "median_95pct_half_width_across_time_bins": 0.3284564074632712,
+          "maximum_95pct_half_width_across_time_bins": 0.6496494737157952
+        }
+      },
+      "stage9A_policy": "HISTORIC Stage8C residual evidence ONLY. Do NOT transfer intervals to retrained Stage9C checkpoint."
+    },
+    "parameter_uncertainty": {
+      "status": "represented_only_to_the_extent_encoded_in_stage8A_scenario_inputs",
+      "source": "Stage 7/8 static scenario conditioning sampled from the Stage 6 screening domain",
+      "stage9A_policy": "Do not add an independent Gaussian parameter-noise term on top of the existing sampled inputs without a separate justified model."
+    },
+    "structural_model_discrepancy": {
+      "known_reference_boundary_term_W": 26000.0,
+      "status": "UNQUANTIFIED_STATEWISE_EFFECT",
+      "allocation": "NONE",
+      "probability_distribution": "NONE",
+      "stage9A_policy": "Keep separate from surrogate residual intervals. Do not convert to Gaussian noise, a heat-transfer multiplier, or an invented state-wise bias."
+    }
+  },
+  "receding_horizon_surrogate_readiness": {
+    "status": "HELD_COMMAND_VALIDATION_PASSED_LIMITED; MULTI_UPDATE_CLOSED_LOOP_NOT_VALIDATED",
+    "reason": "Stage9C control-labelled trajectories begin at 0.5 s with generator command held 5 s; arbitrary switched commands and repeated receding-horizon reconditioning remain unverified",
+    "surrogate_checkpoint": "stage9_data/conditional_fno_state_conditioned.pt",
+    "candidate_specific_uncertainty_calibrated": false,
+    "test_split_used_in_checkpoint_selection_gate": true,
+    "further_independent_validation_required": true,
+    "legacy_FNO_checkpoint_valid_for_original_transients": true
+  },
+  "fallback_policy": {
+    "trigger_conditions": [
+      "manipulated command outside Stage 7/8 forcing support",
+      "electrical load disturbance outside Stage 7/8 forcing support",
+      "current conditioning state outside the established surrogate initial-state support",
+      "predicted trajectory leaves the training-response support materially",
+      "component-map/domain guard fails",
+      "non-finite surrogate prediction or optimizer infeasibility"
+    ],
+    "research_simulation_action": "Reject the surrogate candidate action, retain/return to the last model-admissible command in simulation, and evaluate the case with the frozen File 74 reference model/domain diagnostics. This is a numerical research fallback, not a certified plant safety action.",
+    "revised_control_guard": "No physical deployment; conditional numerical closed-loop candidate only within source map and training-design support"
+  },
+  "stage9B_entry": {
+    "ready": true,
+    "control_revision": "Stage9C generator command retrained: old Stage8E residuals DO NOT transfer. Preserve physical actuator and uncertainty limitations.",
+    "next_task": "Define uncertainty interfaces and robust/tightening logic while preserving separate treatment of surrogate residual uncertainty, sampled parameter uncertainty, and the unquantified 26 kW model-form discrepancy.",
+    "important": "No numerical plant-safety limits have been fabricated. Stage 9C closed-loop use remains conditional on the targeted shifted-window/reconditioning compatibility test."
+  }
+}

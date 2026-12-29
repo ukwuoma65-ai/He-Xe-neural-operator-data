@@ -1,0 +1,1464 @@
+{
+  "stage": "8E predictive uncertainty estimation and retrospective validation calibration",
+  "status": "COMPUTATION_COMPLETE_WITH_EXPLICIT_LIMITATIONS",
+  "model": "Existing Stage 8C Conditional FNO; checkpoint loaded unchanged",
+  "dataset": "Existing Stage 8A dataset; loaded read-only",
+  "evaluation_split": "validation only; test split not loaded or evaluated",
+  "validation_scenarios": 36,
+  "validation_valid_time_rows": 461,
+  "target_states": [
+    "reactor_power_state",
+    "delayed_precursor_group_1",
+    "delayed_precursor_group_2",
+    "delayed_precursor_group_3",
+    "delayed_precursor_group_4",
+    "delayed_precursor_group_5",
+    "delayed_precursor_group_6",
+    "fuel_temperature_K",
+    "block_temperature_1_K",
+    "block_temperature_2_K",
+    "block_temperature_3_K",
+    "core_outlet_temperature_K",
+    "shaft_speed_rad_s",
+    "recuperator_wall_1_K",
+    "recuperator_wall_2_K",
+    "recuperator_wall_3_K",
+    "radiator_temperature_K",
+    "generator_electrical_power_W",
+    "cycle_mass_flow_kg_s"
+  ],
+  "calibration_method": {
+    "method": "trajectory-level maximum absolute residual calibration",
+    "grouping": "separate for each state and 1-second horizon bin",
+    "nominal_levels": [
+      "90%",
+      "95%"
+    ],
+    "quantile": "finite-sample order statistic ceil((n+1)*(1-alpha)); no interpolation",
+    "interval_form": "prediction +/- calibrated half-width in original physical units",
+    "dependence_unit": "scenario trajectory, not individual time point",
+    "independent_guarantee": false,
+    "reason": "Validation trajectories were previously used for architecture selection and Stage 8D diagnostics; this is retrospective calibration, not untouched conformal calibration."
+  },
+  "state_time_calibration": {
+    "reactor_power_state": {
+      "0-1s": {
+        "calibration_scenarios": 36,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 0.00022702629810722463,
+          "95": 0.0007574581053368945
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9666666666666667,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "1-2s": {
+        "calibration_scenarios": 36,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 0.00015214281286191067,
+          "95": 0.0006978904323067248
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9555555555555556,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "2-3s": {
+        "calibration_scenarios": 36,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 0.0002491603356400418,
+          "95": 0.0007635735393929366
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.971830985915493,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "3-4s": {
+        "calibration_scenarios": 35,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 0.0003434555279442364,
+          "95": 0.00040812667505862876
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9438202247191011,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "4-5s": {
+        "calibration_scenarios": 35,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 0.0005783718443640451,
+          "95": 0.0007334684455677642
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9834710743801653,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      }
+    },
+    "delayed_precursor_group_1": {
+      "0-1s": {
+        "calibration_scenarios": 36,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 0.23023372023453703,
+          "95": 0.5735218046465889
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9666666666666667,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "1-2s": {
+        "calibration_scenarios": 36,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 0.23013894200266805,
+          "95": 0.49728130274888827
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9555555555555556,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "2-3s": {
+        "calibration_scenarios": 36,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 0.21535737758676987,
+          "95": 0.2220508866448654
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9577464788732394,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "3-4s": {
+        "calibration_scenarios": 35,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 0.38292068807641044,
+          "95": 0.49136757393716834
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9775280898876404,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "4-5s": {
+        "calibration_scenarios": 35,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 0.7717072063460364,
+          "95": 0.8332888897857629
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9834710743801653,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      }
+    },
+    "delayed_precursor_group_2": {
+      "0-1s": {
+        "calibration_scenarios": 36,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 1.7171239549206803,
+          "95": 3.475125585740898
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9666666666666667,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "1-2s": {
+        "calibration_scenarios": 36,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 1.5047827789530857,
+          "95": 3.224585760253831
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9555555555555556,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "2-3s": {
+        "calibration_scenarios": 36,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 1.3650409506226424,
+          "95": 1.74619624450861
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9577464788732394,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "3-4s": {
+        "calibration_scenarios": 35,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 2.469574051647214,
+          "95": 3.0784553055709694
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9775280898876404,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "4-5s": {
+        "calibration_scenarios": 35,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 4.503672919599921,
+          "95": 5.654492900110199
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9834710743801653,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      }
+    },
+    "delayed_precursor_group_3": {
+      "0-1s": {
+        "calibration_scenarios": 36,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 1.021787389388919,
+          "95": 1.6443765059593716
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9666666666666667,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "1-2s": {
+        "calibration_scenarios": 36,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 0.9932473940170894,
+          "95": 1.74341533457482
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9777777777777777,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "2-3s": {
+        "calibration_scenarios": 36,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 0.8497519556804036,
+          "95": 0.8975925815320807
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9577464788732394,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "3-4s": {
+        "calibration_scenarios": 35,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 1.4086809798645845,
+          "95": 1.636996373115835
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9662921348314607,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "4-5s": {
+        "calibration_scenarios": 35,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 2.779391323128948,
+          "95": 3.347065527286759
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9834710743801653,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      }
+    },
+    "delayed_precursor_group_4": {
+      "0-1s": {
+        "calibration_scenarios": 36,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 2.5283693051242153,
+          "95": 4.161599041835871
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9777777777777777,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "1-2s": {
+        "calibration_scenarios": 36,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 2.2902927626601013,
+          "95": 2.5244302052014973
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9777777777777777,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "2-3s": {
+        "calibration_scenarios": 36,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 2.1835321058533737,
+          "95": 3.3869109403676703
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9577464788732394,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "3-4s": {
+        "calibration_scenarios": 35,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 3.5781119700477575,
+          "95": 4.965475310138572
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9550561797752809,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "4-5s": {
+        "calibration_scenarios": 35,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 6.375566800539673,
+          "95": 7.297092612767301
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9752066115702479,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      }
+    },
+    "delayed_precursor_group_5": {
+      "0-1s": {
+        "calibration_scenarios": 36,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 0.8733620014845656,
+          "95": 1.7296289439636894
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9777777777777777,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "1-2s": {
+        "calibration_scenarios": 36,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 0.6155308719062305,
+          "95": 0.7355408739658742
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9777777777777777,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "2-3s": {
+        "calibration_scenarios": 36,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 0.5711257565926644,
+          "95": 1.5368225518959662
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9577464788732394,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "3-4s": {
+        "calibration_scenarios": 35,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 0.9942250174844958,
+          "95": 1.4735519006626419
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9550561797752809,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "4-5s": {
+        "calibration_scenarios": 35,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 1.7923403750701254,
+          "95": 2.1600563979654908
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9752066115702479,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      }
+    },
+    "delayed_precursor_group_6": {
+      "0-1s": {
+        "calibration_scenarios": 36,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 0.11959346613218713,
+          "95": 0.32166604166513935
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9777777777777777,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "1-2s": {
+        "calibration_scenarios": 36,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 0.08288431899313764,
+          "95": 0.2653776456190826
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9555555555555556,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "2-3s": {
+        "calibration_scenarios": 36,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 0.102654623178978,
+          "95": 0.3094111396513881
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.971830985915493,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "3-4s": {
+        "calibration_scenarios": 35,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 0.18318162846628638,
+          "95": 0.20247155579386344
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9662921348314607,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "4-5s": {
+        "calibration_scenarios": 35,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 0.3202819178907248,
+          "95": 0.35115614567223474
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9834710743801653,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      }
+    },
+    "fuel_temperature_K": {
+      "0-1s": {
+        "calibration_scenarios": 36,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 0.222688386485288,
+          "95": 0.581852693508381
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9666666666666667,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "1-2s": {
+        "calibration_scenarios": 36,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 0.21680102264622292,
+          "95": 0.5851459844309375
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9555555555555556,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "2-3s": {
+        "calibration_scenarios": 36,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 0.2728541553794912,
+          "95": 0.4501185244344015
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9577464788732394,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "3-4s": {
+        "calibration_scenarios": 35,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 0.3882636153871317,
+          "95": 0.44941114719722464
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9662921348314607,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "4-5s": {
+        "calibration_scenarios": 35,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 0.5049159795726155,
+          "95": 0.57544223852301
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9834710743801653,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      }
+    },
+    "block_temperature_1_K": {
+      "0-1s": {
+        "calibration_scenarios": 36,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 0.10422777521932858,
+          "95": 0.17493982756252535
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9777777777777777,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "1-2s": {
+        "calibration_scenarios": 36,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 0.143176865176315,
+          "95": 0.15817358800438797
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9777777777777777,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "2-3s": {
+        "calibration_scenarios": 36,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 0.20974887039176338,
+          "95": 0.2540760589583897
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9577464788732394,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "3-4s": {
+        "calibration_scenarios": 35,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 0.2896625394420198,
+          "95": 0.33648458003813175
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9662921348314607,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "4-5s": {
+        "calibration_scenarios": 35,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 0.461988688352335,
+          "95": 0.7643390621989283
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9752066115702479,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      }
+    },
+    "block_temperature_2_K": {
+      "0-1s": {
+        "calibration_scenarios": 36,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 0.10728847167899858,
+          "95": 0.16499288244915533
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9777777777777777,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "1-2s": {
+        "calibration_scenarios": 36,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 0.1561616010517355,
+          "95": 0.177127360008285
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9777777777777777,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "2-3s": {
+        "calibration_scenarios": 36,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 0.23133470456536998,
+          "95": 0.2730755833981675
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9577464788732394,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "3-4s": {
+        "calibration_scenarios": 35,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 0.31860883211732016,
+          "95": 0.37723719446353243
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9662921348314607,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "4-5s": {
+        "calibration_scenarios": 35,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 0.5007984279454831,
+          "95": 0.8326090546919431
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9752066115702479,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      }
+    },
+    "block_temperature_3_K": {
+      "0-1s": {
+        "calibration_scenarios": 36,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 0.12518399455723284,
+          "95": 0.14985967468055605
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9777777777777777,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "1-2s": {
+        "calibration_scenarios": 36,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 0.13988394562477424,
+          "95": 0.1593166795981915
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9777777777777777,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "2-3s": {
+        "calibration_scenarios": 36,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 0.19331918982038587,
+          "95": 0.2795198729546655
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9436619718309859,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "3-4s": {
+        "calibration_scenarios": 35,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 0.2820234863396536,
+          "95": 0.41406628988113425
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9550561797752809,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "4-5s": {
+        "calibration_scenarios": 35,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 0.5365761253108303,
+          "95": 0.7825706060599487
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9834710743801653,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      }
+    },
+    "core_outlet_temperature_K": {
+      "0-1s": {
+        "calibration_scenarios": 36,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 3.5951429991609984,
+          "95": 6.532568377383768
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9777777777777777,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "1-2s": {
+        "calibration_scenarios": 36,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 3.5242990915115797,
+          "95": 4.792697299571273
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9777777777777777,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "2-3s": {
+        "calibration_scenarios": 36,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 4.872060107073821,
+          "95": 7.151177773967447
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9577464788732394,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "3-4s": {
+        "calibration_scenarios": 35,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 7.265683150441191,
+          "95": 10.551183340174134
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9550561797752809,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "4-5s": {
+        "calibration_scenarios": 35,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 10.453897814883476,
+          "95": 14.664328206180926
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9504132231404959,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      }
+    },
+    "shaft_speed_rad_s": {
+      "0-1s": {
+        "calibration_scenarios": 36,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 78.69580298659821,
+          "95": 97.61484976738575
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9777777777777777,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "1-2s": {
+        "calibration_scenarios": 36,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 154.43439796580788,
+          "95": 262.9257176759929
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9555555555555556,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "2-3s": {
+        "calibration_scenarios": 36,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 333.48883715696957,
+          "95": 434.1907423902103
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9577464788732394,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "3-4s": {
+        "calibration_scenarios": 35,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 499.4815986822541,
+          "95": 591.2526995846547
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9662921348314607,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "4-5s": {
+        "calibration_scenarios": 35,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 673.731665772425,
+          "95": 1333.6447811092135
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9504132231404959,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      }
+    },
+    "recuperator_wall_1_K": {
+      "0-1s": {
+        "calibration_scenarios": 36,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 2.7411679160186395,
+          "95": 3.076462164799864
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9777777777777777,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "1-2s": {
+        "calibration_scenarios": 36,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 3.2348338058104673,
+          "95": 3.978692001539571
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9666666666666667,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "2-3s": {
+        "calibration_scenarios": 36,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 3.5744381358477995,
+          "95": 4.277279865783271
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9577464788732394,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "3-4s": {
+        "calibration_scenarios": 35,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 4.544374176125871,
+          "95": 6.915789635809801
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9662921348314607,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "4-5s": {
+        "calibration_scenarios": 35,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 6.978648821387765,
+          "95": 9.003195315248718
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9669421487603306,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      }
+    },
+    "recuperator_wall_2_K": {
+      "0-1s": {
+        "calibration_scenarios": 36,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 0.4513057695246516,
+          "95": 1.2569120993573506
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9666666666666667,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "1-2s": {
+        "calibration_scenarios": 36,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 0.7096619484473194,
+          "95": 0.8469785405224002
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9777777777777777,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "2-3s": {
+        "calibration_scenarios": 36,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 0.9163856369744963,
+          "95": 0.9899056853852244
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.971830985915493,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "3-4s": {
+        "calibration_scenarios": 35,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 1.2858059035172573,
+          "95": 1.3153175602589045
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9775280898876404,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "4-5s": {
+        "calibration_scenarios": 35,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 1.904403988498757,
+          "95": 2.202629565148868
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9752066115702479,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      }
+    },
+    "recuperator_wall_3_K": {
+      "0-1s": {
+        "calibration_scenarios": 36,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 1.2339326436333522,
+          "95": 1.689555512739048
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9777777777777777,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "1-2s": {
+        "calibration_scenarios": 36,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 2.0226683406756365,
+          "95": 2.9275084240769615
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9666666666666667,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "2-3s": {
+        "calibration_scenarios": 36,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 2.5660161981053875,
+          "95": 3.035501555386247
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9577464788732394,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "3-4s": {
+        "calibration_scenarios": 35,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 3.701207338612562,
+          "95": 4.741496583031676
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9550561797752809,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "4-5s": {
+        "calibration_scenarios": 35,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 6.398446555617227,
+          "95": 8.873962284515414
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9752066115702479,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      }
+    },
+    "radiator_temperature_K": {
+      "0-1s": {
+        "calibration_scenarios": 36,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 0.08276198474976582,
+          "95": 0.11879723730959313
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9666666666666667,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "1-2s": {
+        "calibration_scenarios": 36,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 0.11864340199952039,
+          "95": 0.26411546034239564
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9555555555555556,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "2-3s": {
+        "calibration_scenarios": 36,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 0.19033656428132417,
+          "95": 0.3451865141855137
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9577464788732394,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "3-4s": {
+        "calibration_scenarios": 35,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 0.3183473989949448,
+          "95": 0.4875110396480409
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9438202247191011,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "4-5s": {
+        "calibration_scenarios": 35,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 0.41017863341176053,
+          "95": 0.8011582049021513
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9504132231404959,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      }
+    },
+    "generator_electrical_power_W": {
+      "0-1s": {
+        "calibration_scenarios": 36,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 2755.7619701563817,
+          "95": 3230.577841651393
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9777777777777777,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "1-2s": {
+        "calibration_scenarios": 36,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 2742.9913129113993,
+          "95": 4029.7486341452895
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9666666666666667,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "2-3s": {
+        "calibration_scenarios": 36,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 2887.009801677181,
+          "95": 3456.466252415543
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9577464788732394,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "3-4s": {
+        "calibration_scenarios": 35,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 3277.5147598388285,
+          "95": 3686.7434794863802
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9662921348314607,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "4-5s": {
+        "calibration_scenarios": 35,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 3288.4054894287838,
+          "95": 5594.406360345194
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9504132231404959,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      }
+    },
+    "cycle_mass_flow_kg_s": {
+      "0-1s": {
+        "calibration_scenarios": 36,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 0.07472757027700849,
+          "95": 0.09555143309927683
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9777777777777777,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "1-2s": {
+        "calibration_scenarios": 36,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 0.19411665456147498,
+          "95": 0.25924937040260865
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9777777777777777,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "2-3s": {
+        "calibration_scenarios": 36,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 0.2540696617250817,
+          "95": 0.3284564074632712
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9577464788732394,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "3-4s": {
+        "calibration_scenarios": 35,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 0.3133205685127112,
+          "95": 0.43560983732813163
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9438202247191011,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      },
+      "4-5s": {
+        "calibration_scenarios": 35,
+        "calibration_score": "per-trajectory maximum absolute residual within this state/time bin",
+        "interval_half_width_physical_units": {
+          "90": 0.5213762176126995,
+          "95": 0.6496494737157952
+        },
+        "empirical_pointwise_coverage_on_same_validation_data": {
+          "90": 0.9834710743801653,
+          "95": 1.0
+        },
+        "note": "Retrospective calibration; same validation trajectories were previously used in model selection/diagnostics."
+      }
+    }
+  },
+  "state_summary": {
+    "reactor_power_state": {
+      "minimum_calibration_scenarios_across_bins": 35,
+      "median_90pct_half_width_across_time_bins": 0.0002491603356400418,
+      "median_95pct_half_width_across_time_bins": 0.0007334684455677642,
+      "maximum_95pct_half_width_across_time_bins": 0.0007635735393929366
+    },
+    "delayed_precursor_group_1": {
+      "minimum_calibration_scenarios_across_bins": 35,
+      "median_90pct_half_width_across_time_bins": 0.23023372023453703,
+      "median_95pct_half_width_across_time_bins": 0.49728130274888827,
+      "maximum_95pct_half_width_across_time_bins": 0.8332888897857629
+    },
+    "delayed_precursor_group_2": {
+      "minimum_calibration_scenarios_across_bins": 35,
+      "median_90pct_half_width_across_time_bins": 1.7171239549206803,
+      "median_95pct_half_width_across_time_bins": 3.224585760253831,
+      "maximum_95pct_half_width_across_time_bins": 5.654492900110199
+    },
+    "delayed_precursor_group_3": {
+      "minimum_calibration_scenarios_across_bins": 35,
+      "median_90pct_half_width_across_time_bins": 1.021787389388919,
+      "median_95pct_half_width_across_time_bins": 1.6443765059593716,
+      "maximum_95pct_half_width_across_time_bins": 3.347065527286759
+    },
+    "delayed_precursor_group_4": {
+      "minimum_calibration_scenarios_across_bins": 35,
+      "median_90pct_half_width_across_time_bins": 2.5283693051242153,
+      "median_95pct_half_width_across_time_bins": 4.161599041835871,
+      "maximum_95pct_half_width_across_time_bins": 7.297092612767301
+    },
+    "delayed_precursor_group_5": {
+      "minimum_calibration_scenarios_across_bins": 35,
+      "median_90pct_half_width_across_time_bins": 0.8733620014845656,
+      "median_95pct_half_width_across_time_bins": 1.5368225518959662,
+      "maximum_95pct_half_width_across_time_bins": 2.1600563979654908
+    },
+    "delayed_precursor_group_6": {
+      "minimum_calibration_scenarios_across_bins": 35,
+      "median_90pct_half_width_across_time_bins": 0.11959346613218713,
+      "median_95pct_half_width_across_time_bins": 0.3094111396513881,
+      "maximum_95pct_half_width_across_time_bins": 0.35115614567223474
+    },
+    "fuel_temperature_K": {
+      "minimum_calibration_scenarios_across_bins": 35,
+      "median_90pct_half_width_across_time_bins": 0.2728541553794912,
+      "median_95pct_half_width_across_time_bins": 0.57544223852301,
+      "maximum_95pct_half_width_across_time_bins": 0.5851459844309375
+    },
+    "block_temperature_1_K": {
+      "minimum_calibration_scenarios_across_bins": 35,
+      "median_90pct_half_width_across_time_bins": 0.20974887039176338,
+      "median_95pct_half_width_across_time_bins": 0.2540760589583897,
+      "maximum_95pct_half_width_across_time_bins": 0.7643390621989283
+    },
+    "block_temperature_2_K": {
+      "minimum_calibration_scenarios_across_bins": 35,
+      "median_90pct_half_width_across_time_bins": 0.23133470456536998,
+      "median_95pct_half_width_across_time_bins": 0.2730755833981675,
+      "maximum_95pct_half_width_across_time_bins": 0.8326090546919431
+    },
+    "block_temperature_3_K": {
+      "minimum_calibration_scenarios_across_bins": 35,
+      "median_90pct_half_width_across_time_bins": 0.19331918982038587,
+      "median_95pct_half_width_across_time_bins": 0.2795198729546655,
+      "maximum_95pct_half_width_across_time_bins": 0.7825706060599487
+    },
+    "core_outlet_temperature_K": {
+      "minimum_calibration_scenarios_across_bins": 35,
+      "median_90pct_half_width_across_time_bins": 4.872060107073821,
+      "median_95pct_half_width_across_time_bins": 7.151177773967447,
+      "maximum_95pct_half_width_across_time_bins": 14.664328206180926
+    },
+    "shaft_speed_rad_s": {
+      "minimum_calibration_scenarios_across_bins": 35,
+      "median_90pct_half_width_across_time_bins": 333.48883715696957,
+      "median_95pct_half_width_across_time_bins": 434.1907423902103,
+      "maximum_95pct_half_width_across_time_bins": 1333.6447811092135
+    },
+    "recuperator_wall_1_K": {
+      "minimum_calibration_scenarios_across_bins": 35,
+      "median_90pct_half_width_across_time_bins": 3.5744381358477995,
+      "median_95pct_half_width_across_time_bins": 4.277279865783271,
+      "maximum_95pct_half_width_across_time_bins": 9.003195315248718
+    },
+    "recuperator_wall_2_K": {
+      "minimum_calibration_scenarios_across_bins": 35,
+      "median_90pct_half_width_across_time_bins": 0.9163856369744963,
+      "median_95pct_half_width_across_time_bins": 1.2569120993573506,
+      "maximum_95pct_half_width_across_time_bins": 2.202629565148868
+    },
+    "recuperator_wall_3_K": {
+      "minimum_calibration_scenarios_across_bins": 35,
+      "median_90pct_half_width_across_time_bins": 2.5660161981053875,
+      "median_95pct_half_width_across_time_bins": 3.035501555386247,
+      "maximum_95pct_half_width_across_time_bins": 8.873962284515414
+    },
+    "radiator_temperature_K": {
+      "minimum_calibration_scenarios_across_bins": 35,
+      "median_90pct_half_width_across_time_bins": 0.19033656428132417,
+      "median_95pct_half_width_across_time_bins": 0.3451865141855137,
+      "maximum_95pct_half_width_across_time_bins": 0.8011582049021513
+    },
+    "generator_electrical_power_W": {
+      "minimum_calibration_scenarios_across_bins": 35,
+      "median_90pct_half_width_across_time_bins": 2887.009801677181,
+      "median_95pct_half_width_across_time_bins": 3686.7434794863802,
+      "maximum_95pct_half_width_across_time_bins": 5594.406360345194
+    },
+    "cycle_mass_flow_kg_s": {
+      "minimum_calibration_scenarios_across_bins": 35,
+      "median_90pct_half_width_across_time_bins": 0.2540696617250817,
+      "median_95pct_half_width_across_time_bins": 0.3284564074632712,
+      "maximum_95pct_half_width_across_time_bins": 0.6496494737157952
+    }
+  },
+  "uncertainty_decomposition": {
+    "surrogate_prediction_error": {
+      "status": "empirically_calibrated_on_existing_validation_split",
+      "description": "Conditional FNO residual uncertainty represented by state- and horizon-specific empirical interval half-widths."
+    },
+    "plant_model_form_discrepancy": {
+      "status": "UNQUANTIFIED_AND_NOT_ABSORBED_IN_INTERVALS",
+      "known_issue": "Previously identified approximately 26 kW integrated energy-balance boundary discrepancy remains unallocated.",
+      "treatment": "Kept as a separate structural model-discrepancy ledger item. No arbitrary state-wise allocation, heat-transfer multiplier, or fabricated probability distribution is applied.",
+      "consequence": "The intervals quantify surrogate-to-reference-model error only; they do not bound the true-plant prediction error."
+    },
+    "parameter_uncertainty": {
+      "status": "represented_only_to_the_extent_encoded_in_stage8A_scenario_inputs",
+      "description": "The Stage 8A uncertain inputs and sampled scenarios are propagated through the reference trajectories; this is not a complete posterior over all uncertain plant physics."
+    }
+  },
+  "limitations": [
+    "The validation split is small (36 scenarios) and previously used for model selection and diagnostics.",
+    "The 95% finite-sample order statistic may be governed by the largest calibration score and is therefore conservative.",
+    "No independent calibration set remains; nominal coverage is descriptive, not a formal independent guarantee.",
+    "The 26 kW plant-model discrepancy is not numerically bounded or corrected.",
+    "Reference trajectories come from the reduced-order File 74 model, not experimental plant measurements.",
+    "These intervals are not safety limits and cannot certify MPC constraint satisfaction."
+  ],
+  "decision": {
+    "stage8E_computation": "complete_if_script_finishes_without_error",
+    "surrogate_status": "candidate_with_retrospective_uncertainty_bounds",
+    "plant_model_status": "structural_discrepancy_remains_open",
+    "MPC_use": "uncertainty information may inform research-stage robust MPC formulation, but must not be represented as validated plant-safety assurance"
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "study": "Paper2 Stage6 final operating-envelope characterization",
+  "corrected_file74_sha256": "dc05253177bbdf15ec6d49d987806249d1e0166b9d4e7fdb6c232fdd77cc94f8",
+  "stage6b_initial_total": 128,
+  "stage6b_initial_valid": 128,
+  "stage6d_10sec_total": 16,
+  "stage6d_10sec_prior_valid": 13,
+  "stage6d_10sec_prior_failures": 3,
+  "rechecked_failed_cases": 3,
+  "recheck_cause_counts": {
+    "nonphysical_component_polynomial_output": 2,
+    "compressor_coordinate_boundary": 1
+  },
+  "map_coordinate_support_not_safety_limits": {
+    "compressor": {
+      "x_low_open": 0.0,
+      "x_high": 0.08,
+      "y_low_open": 0.0,
+      "y_high": 0.45
+    },
+    "turbine": {
+      "x_low_open": 0.0,
+      "x_high": 0.045,
+      "y_low_open": 0.0,
+      "y_high": 0.3
+    }
+  },
+  "sampled_parameter_ranges": {
+    "G_block_coolant_W_K_each": {
+      "minimum": 330.1649126938367,
+      "maximum": 1298.9775622036213
+    },
+    "G_block_radial_W_K": {
+      "minimum": 60.3275423217105,
+      "maximum": 238.87147103744007
+    },
+    "G_fuel_block_W_K": {
+      "minimum": 125.90852564588165,
+      "maximum": 497.2779926318687
+    },
+    "G_fuel_coolant_W_K": {
+      "minimum": 1102.4716111256068,
+      "maximum": 4397.361511215206
+    },
+    "compressor_inlet_pressure_MPa": {
+      "minimum": 1.470219277303335,
+      "maximum": 1.529751672927721
+    },
+    "compressor_isentropic_efficiency": {
+      "minimum": 0.6505719898223239,
+      "maximum": 0.779361771558882
+    },
+    "compressor_map_flow_scale": {
+      "minimum": 1.0037994809445325,
+      "maximum": 1.1079466492532195
+    },
+    "generator_efficiency": {
+      "minimum": 0.9005481618715805,
+      "maximum": 0.9893943918474644
+    },
+    "generator_load_W": {
+      "minimum": 78697.95000566114,
+      "maximum": 117441.62271999613
+    },
+    "generator_time_constant_s": {
+      "minimum": 0.10366193177666262,
+      "maximum": 0.9935306014158701
+    },
+    "mass_flow_kg_s": {
+      "minimum": 2.980590664757898,
+      "maximum": 3.6376980996260793
+    },
+    "radiator_area_m2": {
+      "minimum": 150.99826574253524,
+      "maximum": 449.73615976644965
+    },
+    "radiator_cp_J_kgK": {
+      "minimum": 505.42843618133077,
+      "maximum": 1496.256625024601
+    },
+    "radiator_emissivity": {
+      "minimum": 0.7509961903844508,
+      "maximum": 0.9499309517220772
+    },
+    "radiator_gas_UA_W_K": {
+      "minimum": 1821.7336587379914,
+      "maximum": 5382.228884255279
+    },
+    "radiator_mass_kg": {
+      "minimum": 434.1103795504996,
+      "maximum": 1277.2227534103577
+    },
+    "recuperator_UA_W_K": {
+      "minimum": 14994.458125756306,
+      "maximum": 44408.60968228524
+    },
+    "recuperator_cp_J_kgK": {
+      "minimum": 500.89743099883265,
+      "maximum": 798.0347104568696
+    },
+    "recuperator_mass_kg": {
+      "minimum": 70.57685326182137,
+      "maximum": 209.41345240461706
+    },
+    "shaft_inertia_kg_m2": {
+      "minimum": 0.01818647160917314,
+      "maximum": 0.07189166493288242
+    },
+    "shaft_mechanical_loss_fraction": {
+      "minimum": 0.010466513414925188,
+      "maximum": 0.07981099161335653
+    },
+    "shaft_speed_reference_rad_s": {
+      "minimum": 5702.060335276159,
+      "maximum": 6297.156553336186
+    },
+    "space_temperature_K": {
+      "minimum": 180.27955216098476,
+      "maximum": 269.59207855687555
+    },
+    "turbine_isentropic_efficiency": {
+      "minimum": 0.9001287040036219,
+      "maximum": 0.9695260250176414
+    },
+    "turbine_map_flow_scale": {
+      "minimum": 0.8283475895476342,
+      "maximum": 0.9143796077934689
+    }
+  },
+  "literature_and_limit_status": {
+    "compressor_map": "C-30 comparison map polynomial, not NuHeXSys-certified operating range",
+    "turbine_map": "C-30 comparison map polynomial, not NuHeXSys-certified operating range",
+    "500K_heat_pipe_reference": "Liu et al. (2025), water heat pipe only: NOT directly represented in 18-state File 74; do not apply to lumped radiator temperature",
+    "shaft_6000rad_s": "comparison speed, not an allowable overspeed threshold",
+    "generator_98kWe": "reference electric output, not protection threshold",
+    "independent_caloric": "cross-model enthalpy comparison only; experimental validation not established",
+    "core_416vs390kW": "26kW unallocated source boundary; physical cause unresolved"
+  },
+  "user_limits_file_detected": true,
+  "user_limits_approval_status": null,
+  "safety_limit_decision": "NOT APPROVED unless source-supported, architecture-compatible and reviewed",
+  "thermophysical_evidence": {
+    "Qiu_2026": "published density tables, composition-specific; not caloric experimental data",
+    "Zhao_2026_EMD": "416 supplied numerical points, computational cross-model comparison; non-peer-reviewed preprint",
+    "experimental_caloric_validation": "not established",
+    "temperature_pressure_extrapolation": "not justified by EOS density comparisons alone"
+  },
+  "physical_validation": "NOT ESTABLISHED",
+  "scientific_stage6_closeout": "CONDITIONAL SCREENING FREEZE ONLY",
+  "notes": [
+    "128 initial samples are all numerically evaluable after the bounded root-search fix.",
+    "Published comparative map domain is a model-validity boundary, not a nuclear safety limit.",
+    "Only 13/16 original Stage6D 10-second trajectories succeeded; follow-up rechecks record failure mechanisms.",
+    "A failing BDF step is not necessarily a physical instability.",
+    "A 10-second successful model trajectory is not evidence of a rated thermal equilibrium.",
+    "Do not rerun EOS validation or repeat Stage6A-E; preserve outputs and archive scripts."
+  ]
+}

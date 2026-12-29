@@ -1,0 +1,4000 @@
+{
+  "stage": "9C_joint_electrical_power_control_authority_assessment",
+  "created_utc": "2026-12-01T12:43:10.450124+00:00",
+  "status": "COMPLETE_NUMERICALLY_AND_DOMAIN_VALID",
+  "objective_hierarchy": {
+    "primary": "generator_electrical_power_W",
+    "secondary_constrained": [
+      "shaft_speed_rad_s",
+      "reactor_power_state",
+      "fuel_temperature_K",
+      "block_temperature_mean_K",
+      "core_outlet_temperature_K",
+      "radiator_temperature_K"
+    ]
+  },
+  "scientific_scope": "Open-loop factorial sensitivity of generator electrical power and coupled reactor/thermal/shaft states to external reactivity and generator-load-command perturbations in frozen File 74, under six held-out Stage 7 disturbance scenarios.",
+  "frozen_assets": {
+    "File74_sha256": "dc05253177bbdf15ec6d49d987806249d1e0166b9d4e7fdb6c232fdd77cc94f8",
+    "File74_modified": false,
+    "Stage7_data_modified": false,
+    "Stage8_data_or_checkpoints_modified": false,
+    "Stage9A_or_Stage9B_modified": false,
+    "surrogate_retrained": false
+  },
+  "design": {
+    "scenario_count": 6,
+    "scenarios": [
+      {
+        "sample_id": "89",
+        "forcing_profile": "load_up",
+        "scenario_origin": "original_stage6b",
+        "split": "test"
+      },
+      {
+        "sample_id": "S7P_SYN_0008",
+        "forcing_profile": "load_down",
+        "scenario_origin": "synthetic_gaussian_copula",
+        "split": "test"
+      },
+      {
+        "sample_id": "51",
+        "forcing_profile": "fission_up",
+        "scenario_origin": "original_stage6b",
+        "split": "test"
+      },
+      {
+        "sample_id": "S7P_SYN_0073",
+        "forcing_profile": "fission_down",
+        "scenario_origin": "synthetic_gaussian_copula",
+        "split": "test"
+      },
+      {
+        "sample_id": "46",
+        "forcing_profile": "combined_same",
+        "scenario_origin": "original_stage6b",
+        "split": "test"
+      },
+      {
+        "sample_id": "S7P_SYN_0085",
+        "forcing_profile": "combined_opposite",
+        "scenario_origin": "synthetic_gaussian_copula",
+        "split": "test"
+      }
+    ],
+    "start_time_s": 0.5,
+    "horizon_s": 5.0,
+    "reactivity_probes_delta_k_over_k": [
+      -0.0001,
+      0.0,
+      0.0001
+    ],
+    "generator_load_command_scale": [
+      0.98,
+      1.0,
+      1.02
+    ],
+    "factorial_design": "3x3 full factorial, including reactivity-only, generator-load-only and combined in-phase/opposed perturbations",
+    "solvers": [
+      "BDF",
+      "Radau"
+    ],
+    "rtol": 1e-07,
+    "atol": 1e-09,
+    "max_step_s": 0.25,
+    "output_interval_s": 0.05,
+    "interpretation_of_probes": "Analyst-selected numerical perturbations only. Reactivity values are not rod-worth or actuator limits; generator-load scaling is not a generator/converter rating or qualified actuator range."
+  },
+  "aggregate": {
+    "expected_integrations": 108,
+    "successful_integrations": 108,
+    "failed_integrations": 0,
+    "all_integrations_successful": true,
+    "all_model_domain_checks_passed": true,
+    "elapsed_wall_time_s": 1266.5668172836304
+  },
+  "factorial_contrasts": {
+    "reactor_power_state": [
+      {
+        "sample_id": "89",
+        "reactivity_minus_peak_delta": 0.03165187915308132,
+        "reactivity_plus_peak_delta": 0.03353219755498138,
+        "generator_load_minus2pct_peak_delta": 2.037641619578867e-05,
+        "generator_load_plus2pct_peak_delta": 2.0473429346856697e-05,
+        "combined_minus_minus_peak_delta": 0.031632542559345334,
+        "combined_plus_plus_peak_delta": 0.03351060297051078,
+        "combined_opposed_minus_plus_peak_delta": 0.03167131177892135,
+        "combined_opposed_plus_minus_peak_delta": 0.0335536863994319
+      },
+      {
+        "sample_id": "S7P_SYN_0008",
+        "reactivity_minus_peak_delta": 0.03169360215184569,
+        "reactivity_plus_peak_delta": 0.03357715339223344,
+        "generator_load_minus2pct_peak_delta": 5.466772444628898e-05,
+        "generator_load_plus2pct_peak_delta": 5.515402488220911e-05,
+        "combined_minus_minus_peak_delta": 0.03164170901157737,
+        "combined_plus_plus_peak_delta": 0.033518983599636454,
+        "combined_opposed_minus_plus_peak_delta": 0.031745957353119025,
+        "combined_opposed_plus_minus_peak_delta": 0.0336348117092643
+      },
+      {
+        "sample_id": "51",
+        "reactivity_minus_peak_delta": 0.031601926589912344,
+        "reactivity_plus_peak_delta": 0.03347860933012303,
+        "generator_load_minus2pct_peak_delta": 3.414220005104607e-05,
+        "generator_load_plus2pct_peak_delta": 3.4326250865301944e-05,
+        "combined_minus_minus_peak_delta": 0.03156953028866727,
+        "combined_plus_plus_peak_delta": 0.03344239251779946,
+        "combined_opposed_minus_plus_peak_delta": 0.031634519081222834,
+        "combined_opposed_plus_minus_peak_delta": 0.03351460896805969
+      },
+      {
+        "sample_id": "S7P_SYN_0073",
+        "reactivity_minus_peak_delta": 0.03170026076038024,
+        "reactivity_plus_peak_delta": 0.033584505947247156,
+        "generator_load_minus2pct_peak_delta": 3.4095431047043157e-05,
+        "generator_load_plus2pct_peak_delta": 3.430763235712231e-05,
+        "combined_minus_minus_peak_delta": 0.031667893837015515,
+        "combined_plus_plus_peak_delta": 0.03354832625205739,
+        "combined_opposed_minus_plus_peak_delta": 0.03173283831495666,
+        "combined_opposed_plus_minus_peak_delta": 0.0336204549152429
+      },
+      {
+        "sample_id": "46",
+        "reactivity_minus_peak_delta": 0.031490539477488255,
+        "reactivity_plus_peak_delta": 0.03335717083004097,
+        "generator_load_minus2pct_peak_delta": 2.9958420386555495e-05,
+        "generator_load_plus2pct_peak_delta": 3.017571701102728e-05,
+        "combined_minus_minus_peak_delta": 0.0314621029250427,
+        "combined_plus_plus_peak_delta": 0.033325345129459616,
+        "combined_opposed_minus_plus_peak_delta": 0.03151918616482963,
+        "combined_opposed_plus_minus_peak_delta": 0.0333887659442772
+      },
+      {
+        "sample_id": "S7P_SYN_0085",
+        "reactivity_minus_peak_delta": 0.03160944257434839,
+        "reactivity_plus_peak_delta": 0.03348767698947541,
+        "generator_load_minus2pct_peak_delta": 3.626598447281637e-05,
+        "generator_load_plus2pct_peak_delta": 3.6552789046351286e-05,
+        "combined_minus_minus_peak_delta": 0.0315750258802594,
+        "combined_plus_plus_peak_delta": 0.03344911570509712,
+        "combined_opposed_minus_plus_peak_delta": 0.03164414414143979,
+        "combined_opposed_plus_minus_peak_delta": 0.03352592430728629
+      }
+    ],
+    "fuel_temperature_K": [
+      {
+        "sample_id": "89",
+        "reactivity_minus_peak_delta": 0.32920785076203174,
+        "reactivity_plus_peak_delta": 0.34543366128377784,
+        "generator_load_minus2pct_peak_delta": 0.013635123980748176,
+        "generator_load_plus2pct_peak_delta": 0.013710107937185967,
+        "combined_minus_minus_peak_delta": 0.3428409681107496,
+        "combined_plus_plus_peak_delta": 0.3591454566542325,
+        "combined_opposed_minus_plus_peak_delta": 0.31550047291307237,
+        "combined_opposed_plus_minus_peak_delta": 0.3317962140124564
+      },
+      {
+        "sample_id": "S7P_SYN_0008",
+        "reactivity_minus_peak_delta": 0.328530208527809,
+        "reactivity_plus_peak_delta": 0.3447391799061279,
+        "generator_load_minus2pct_peak_delta": 0.03253271268772551,
+        "generator_load_plus2pct_peak_delta": 0.032860120441455365,
+        "combined_minus_minus_peak_delta": 0.3610597710312504,
+        "combined_plus_plus_peak_delta": 0.37760239189560707,
+        "combined_opposed_minus_plus_peak_delta": 0.29567366009473517,
+        "combined_opposed_plus_minus_peak_delta": 0.31220316144776916
+      },
+      {
+        "sample_id": "51",
+        "reactivity_minus_peak_delta": 0.3244049248985448,
+        "reactivity_plus_peak_delta": 0.34037901875831267,
+        "generator_load_minus2pct_peak_delta": 0.017137974311026483,
+        "generator_load_plus2pct_peak_delta": 0.017250758496857088,
+        "combined_minus_minus_peak_delta": 0.34154237148231914,
+        "combined_plus_plus_peak_delta": 0.3576300436409383,
+        "combined_opposed_minus_plus_peak_delta": 0.3071527128990965,
+        "combined_opposed_plus_minus_peak_delta": 0.3232431518354133
+      },
+      {
+        "sample_id": "S7P_SYN_0073",
+        "reactivity_minus_peak_delta": 0.32939878809384027,
+        "reactivity_plus_peak_delta": 0.34564287247712855,
+        "generator_load_minus2pct_peak_delta": 0.012705459379048989,
+        "generator_load_plus2pct_peak_delta": 0.012799248522469497,
+        "combined_minus_minus_peak_delta": 0.3421094895022634,
+        "combined_plus_plus_peak_delta": 0.3584364588232347,
+        "combined_opposed_minus_plus_peak_delta": 0.3165981894287597,
+        "combined_opposed_plus_minus_peak_delta": 0.3329391298300379
+      },
+      {
+        "sample_id": "46",
+        "reactivity_minus_peak_delta": 0.3391100027399716,
+        "reactivity_plus_peak_delta": 0.3557756249765589,
+        "generator_load_minus2pct_peak_delta": 0.011833671568865611,
+        "generator_load_plus2pct_peak_delta": 0.011930108986916821,
+        "combined_minus_minus_peak_delta": 0.35094671207548345,
+        "combined_plus_plus_peak_delta": 0.3677026723769359,
+        "combined_opposed_minus_plus_peak_delta": 0.32717670718352565,
+        "combined_opposed_plus_minus_peak_delta": 0.3439451542922143
+      },
+      {
+        "sample_id": "S7P_SYN_0085",
+        "reactivity_minus_peak_delta": 0.3137584711873842,
+        "reactivity_plus_peak_delta": 0.32924209771454116,
+        "generator_load_minus2pct_peak_delta": 0.013099722610604658,
+        "generator_load_plus2pct_peak_delta": 0.013220609995869381,
+        "combined_minus_minus_peak_delta": 0.3268610223572068,
+        "combined_plus_plus_peak_delta": 0.34245968986556363,
+        "combined_opposed_minus_plus_peak_delta": 0.300535211867782,
+        "combined_opposed_plus_minus_peak_delta": 0.31614523878943146
+      }
+    ],
+    "block_temperature_mean_K": [
+      {
+        "sample_id": "89",
+        "reactivity_minus_peak_delta": 0.00401745762178507,
+        "reactivity_plus_peak_delta": 0.004198262429781607,
+        "generator_load_minus2pct_peak_delta": 0.010387901170133773,
+        "generator_load_plus2pct_peak_delta": 0.010444736129102239,
+        "combined_minus_minus_peak_delta": 0.014400949875607694,
+        "combined_plus_plus_peak_delta": 0.014647537191194715,
+        "combined_opposed_minus_plus_peak_delta": 0.0064224188317894,
+        "combined_opposed_plus_minus_peak_delta": 0.00619454167110689
+      },
+      {
+        "sample_id": "S7P_SYN_0008",
+        "reactivity_minus_peak_delta": 0.0074270069729891475,
+        "reactivity_plus_peak_delta": 0.007758782397900177,
+        "generator_load_minus2pct_peak_delta": 0.033178421711795636,
+        "generator_load_plus2pct_peak_delta": 0.033511658900351904,
+        "combined_minus_minus_peak_delta": 0.04059208652881807,
+        "combined_plus_plus_peak_delta": 0.04128448795233908,
+        "combined_opposed_minus_plus_peak_delta": 0.026070802877825372,
+        "combined_opposed_plus_minus_peak_delta": 0.02543385402111653
+      },
+      {
+        "sample_id": "51",
+        "reactivity_minus_peak_delta": 0.005751110403593884,
+        "reactivity_plus_peak_delta": 0.005998563793923495,
+        "generator_load_minus2pct_peak_delta": 0.023976251003546167,
+        "generator_load_plus2pct_peak_delta": 0.024127678935087715,
+        "combined_minus_minus_peak_delta": 0.02971444848697047,
+        "combined_plus_plus_peak_delta": 0.030139439066374507,
+        "combined_opposed_minus_plus_peak_delta": 0.018372866685695044,
+        "combined_opposed_plus_minus_peak_delta": 0.017981097334654805
+      },
+      {
+        "sample_id": "S7P_SYN_0073",
+        "reactivity_minus_peak_delta": 0.0039015305801513023,
+        "reactivity_plus_peak_delta": 0.004075448984167451,
+        "generator_load_minus2pct_peak_delta": 0.030080873468591562,
+        "generator_load_plus2pct_peak_delta": 0.030295606286244947,
+        "combined_minus_minus_peak_delta": 0.03397701504559336,
+        "combined_plus_plus_peak_delta": 0.03437653846890498,
+        "combined_opposed_minus_plus_peak_delta": 0.026387217608544233,
+        "combined_opposed_plus_minus_peak_delta": 0.02601235207271202
+      },
+      {
+        "sample_id": "46",
+        "reactivity_minus_peak_delta": 0.0034445382117382906,
+        "reactivity_plus_peak_delta": 0.003595860533096129,
+        "generator_load_minus2pct_peak_delta": 0.024963626637713787,
+        "generator_load_plus2pct_peak_delta": 0.025166796921894274,
+        "combined_minus_minus_peak_delta": 0.028402084598383226,
+        "combined_plus_plus_peak_delta": 0.028769653787890093,
+        "combined_opposed_minus_plus_peak_delta": 0.02171691697208189,
+        "combined_opposed_plus_minus_peak_delta": 0.021373902622713103
+      },
+      {
+        "sample_id": "S7P_SYN_0085",
+        "reactivity_minus_peak_delta": 0.006867706797265782,
+        "reactivity_plus_peak_delta": 0.007172211492502356,
+        "generator_load_minus2pct_peak_delta": 0.03194522378180409,
+        "generator_load_plus2pct_peak_delta": 0.03223997676900581,
+        "combined_minus_minus_peak_delta": 0.038803030219696666,
+        "combined_plus_plus_peak_delta": 0.039422856464170764,
+        "combined_opposed_minus_plus_peak_delta": 0.025364321155620928,
+        "combined_opposed_plus_minus_peak_delta": 0.024781458115285204
+      }
+    ],
+    "core_outlet_temperature_K": [
+      {
+        "sample_id": "89",
+        "reactivity_minus_peak_delta": 0.12505092312210309,
+        "reactivity_plus_peak_delta": 0.1311912000206803,
+        "generator_load_minus2pct_peak_delta": 0.5473807171996441,
+        "generator_load_plus2pct_peak_delta": 0.5522453766566287,
+        "combined_minus_minus_peak_delta": 0.6721127312590625,
+        "combined_plus_plus_peak_delta": 0.6837728814734874,
+        "combined_opposed_minus_plus_peak_delta": 0.42687361820139813,
+        "combined_opposed_plus_minus_peak_delta": 0.4165201846431046
+      },
+      {
+        "sample_id": "S7P_SYN_0008",
+        "reactivity_minus_peak_delta": 0.1322309550719183,
+        "reactivity_plus_peak_delta": 0.1387446174348952,
+        "generator_load_minus2pct_peak_delta": 0.9796813374010753,
+        "generator_load_plus2pct_peak_delta": 0.9991540516688246,
+        "combined_minus_minus_peak_delta": 1.1113839014101359,
+        "combined_plus_plus_peak_delta": 1.1384598851284409,
+        "combined_opposed_minus_plus_peak_delta": 0.866385383285774,
+        "combined_opposed_plus_minus_peak_delta": 0.8414911670680567
+      },
+      {
+        "sample_id": "51",
+        "reactivity_minus_peak_delta": 0.10674840699664401,
+        "reactivity_plus_peak_delta": 0.11181614767667725,
+        "generator_load_minus2pct_peak_delta": 0.7840595053093011,
+        "generator_load_plus2pct_peak_delta": 0.7928330555920411,
+        "combined_minus_minus_peak_delta": 0.8903951376152008,
+        "combined_plus_plus_peak_delta": 0.9050740589625548,
+        "combined_opposed_minus_plus_peak_delta": 0.685740379848653,
+        "combined_opposed_plus_minus_peak_delta": 0.6725898027581252
+      },
+      {
+        "sample_id": "S7P_SYN_0073",
+        "reactivity_minus_peak_delta": 0.0715158533612339,
+        "reactivity_plus_peak_delta": 0.07495546465509051,
+        "generator_load_minus2pct_peak_delta": 0.8564977403568719,
+        "generator_load_plus2pct_peak_delta": 0.866188094740437,
+        "combined_minus_minus_peak_delta": 0.9277461303826158,
+        "combined_plus_plus_peak_delta": 0.9414233112033799,
+        "combined_opposed_minus_plus_peak_delta": 0.7944823580010052,
+        "combined_opposed_plus_minus_peak_delta": 0.7817340403983053
+      },
+      {
+        "sample_id": "46",
+        "reactivity_minus_peak_delta": 0.08701667053321671,
+        "reactivity_plus_peak_delta": 0.09125451575118859,
+        "generator_load_minus2pct_peak_delta": 0.8405298509171644,
+        "generator_load_plus2pct_peak_delta": 0.8532808865232937,
+        "combined_minus_minus_peak_delta": 0.9272553480554961,
+        "combined_plus_plus_peak_delta": 0.9448435068266008,
+        "combined_opposed_minus_plus_peak_delta": 0.7659772717788655,
+        "combined_opposed_plus_minus_peak_delta": 0.7495692807993919
+      },
+      {
+        "sample_id": "S7P_SYN_0085",
+        "reactivity_minus_peak_delta": 0.08095150456279043,
+        "reactivity_plus_peak_delta": 0.08489143255155795,
+        "generator_load_minus2pct_peak_delta": 0.5880060404994083,
+        "generator_load_plus2pct_peak_delta": 0.5986534515516269,
+        "combined_minus_minus_peak_delta": 0.668714613594716,
+        "combined_plus_plus_peak_delta": 0.6838048915230956,
+        "combined_opposed_minus_plus_peak_delta": 0.5174828321750056,
+        "combined_opposed_plus_minus_peak_delta": 0.5033428872808372
+      }
+    ],
+    "shaft_speed_rad_s": [
+      {
+        "sample_id": "89",
+        "reactivity_minus_peak_delta": 0.5514462669543718,
+        "reactivity_plus_peak_delta": 0.5758085278575891,
+        "generator_load_minus2pct_peak_delta": 40.69229597647427,
+        "generator_load_plus2pct_peak_delta": 41.153863272294984,
+        "combined_minus_minus_peak_delta": 40.14226031867838,
+        "combined_plus_plus_peak_delta": 40.576575131833124,
+        "combined_opposed_minus_plus_peak_delta": 41.70666222396085,
+        "combined_opposed_plus_minus_peak_delta": 41.26677717358507
+      },
+      {
+        "sample_id": "S7P_SYN_0008",
+        "reactivity_minus_peak_delta": 0.8383689230413438,
+        "reactivity_plus_peak_delta": 0.8753189747658325,
+        "generator_load_minus2pct_peak_delta": 99.34038132506612,
+        "generator_load_plus2pct_peak_delta": 102.63920610728383,
+        "combined_minus_minus_peak_delta": 98.50975333481438,
+        "combined_plus_plus_peak_delta": 101.75526747271397,
+        "combined_opposed_minus_plus_peak_delta": 103.4856025310728,
+        "combined_opposed_plus_minus_peak_delta": 100.20771005546794
+      },
+      {
+        "sample_id": "51",
+        "reactivity_minus_peak_delta": 0.3123465121989284,
+        "reactivity_plus_peak_delta": 0.3343873721860291,
+        "generator_load_minus2pct_peak_delta": 68.80336778241872,
+        "generator_load_plus2pct_peak_delta": 69.99206535991107,
+        "combined_minus_minus_peak_delta": 68.48823718951462,
+        "combined_plus_plus_peak_delta": 69.65972507062452,
+        "combined_opposed_minus_plus_peak_delta": 70.30663020483098,
+        "combined_opposed_plus_minus_peak_delta": 69.1346317553016
+      },
+      {
+        "sample_id": "S7P_SYN_0073",
+        "reactivity_minus_peak_delta": 0.33080208901083097,
+        "reactivity_plus_peak_delta": 0.34691581083097844,
+        "generator_load_minus2pct_peak_delta": 49.44917763475769,
+        "generator_load_plus2pct_peak_delta": 50.24266020959112,
+        "combined_minus_minus_peak_delta": 49.11892889748833,
+        "combined_plus_plus_peak_delta": 49.89503746243372,
+        "combined_opposed_minus_plus_peak_delta": 50.57532118186646,
+        "combined_opposed_plus_minus_peak_delta": 49.79411932113908
+      },
+      {
+        "sample_id": "46",
+        "reactivity_minus_peak_delta": 0.18650516480738588,
+        "reactivity_plus_peak_delta": 0.19589739654475125,
+        "generator_load_minus2pct_peak_delta": 63.94174813626887,
+        "generator_load_plus2pct_peak_delta": 65.05778392796674,
+        "combined_minus_minus_peak_delta": 63.75529757101958,
+        "combined_plus_plus_peak_delta": 64.86222441757764,
+        "combined_opposed_minus_plus_peak_delta": 65.24480828072865,
+        "combined_opposed_plus_minus_peak_delta": 64.13756592318987
+      },
+      {
+        "sample_id": "S7P_SYN_0085",
+        "reactivity_minus_peak_delta": 0.2844670217064049,
+        "reactivity_plus_peak_delta": 0.29949076311459066,
+        "generator_load_minus2pct_peak_delta": 88.0131293740751,
+        "generator_load_plus2pct_peak_delta": 90.10392750578649,
+        "combined_minus_minus_peak_delta": 87.728463318178,
+        "combined_plus_plus_peak_delta": 89.80485686485372,
+        "combined_opposed_minus_plus_peak_delta": 90.39048105592792,
+        "combined_opposed_plus_minus_peak_delta": 88.31079791744287
+      }
+    ],
+    "radiator_temperature_K": [
+      {
+        "sample_id": "89",
+        "reactivity_minus_peak_delta": 3.804200503054744e-05,
+        "reactivity_plus_peak_delta": 3.8246556357535155e-05,
+        "generator_load_minus2pct_peak_delta": 0.00727098328871989,
+        "generator_load_plus2pct_peak_delta": 0.007307051610325743,
+        "combined_minus_minus_peak_delta": 0.007232102991906686,
+        "combined_plus_plus_peak_delta": 0.007269297229015592,
+        "combined_opposed_minus_plus_peak_delta": 0.007344234193055854,
+        "combined_opposed_plus_minus_peak_delta": 0.007309720120474594
+      },
+      {
+        "sample_id": "S7P_SYN_0008",
+        "reactivity_minus_peak_delta": 7.050393725194226e-05,
+        "reactivity_plus_peak_delta": 7.341721538978163e-05,
+        "generator_load_minus2pct_peak_delta": 0.014147375249365268,
+        "generator_load_plus2pct_peak_delta": 0.01431426246705314,
+        "combined_minus_minus_peak_delta": 0.014076318780325892,
+        "combined_plus_plus_peak_delta": 0.014241376194888744,
+        "combined_opposed_minus_plus_peak_delta": 0.014384067196999695,
+        "combined_opposed_plus_minus_peak_delta": 0.01422148385950095
+      },
+      {
+        "sample_id": "51",
+        "reactivity_minus_peak_delta": 1.2302932759666874e-05,
+        "reactivity_plus_peak_delta": 1.060499084815092e-05,
+        "generator_load_minus2pct_peak_delta": 0.007690300642082093,
+        "generator_load_plus2pct_peak_delta": 0.007758544183104732,
+        "combined_minus_minus_peak_delta": 0.007698724866202156,
+        "combined_plus_plus_peak_delta": 0.0077682941272883,
+        "combined_opposed_minus_plus_peak_delta": 0.00774819521268455,
+        "combined_opposed_plus_minus_peak_delta": 0.007682325348525865
+      },
+      {
+        "sample_id": "S7P_SYN_0073",
+        "reactivity_minus_peak_delta": 3.082170246671012e-05,
+        "reactivity_plus_peak_delta": 3.164643334230277e-05,
+        "generator_load_minus2pct_peak_delta": 0.007887667722570768,
+        "generator_load_plus2pct_peak_delta": 0.007923682141552035,
+        "combined_minus_minus_peak_delta": 0.007856680403619976,
+        "combined_plus_plus_peak_delta": 0.007892154453827516,
+        "combined_opposed_minus_plus_peak_delta": 0.007953930732639947,
+        "combined_opposed_plus_minus_peak_delta": 0.007919847182904505
+      },
+      {
+        "sample_id": "46",
+        "reactivity_minus_peak_delta": 8.803215962416289e-06,
+        "reactivity_plus_peak_delta": 9.116413593801553e-06,
+        "generator_load_minus2pct_peak_delta": 0.0033269054766833506,
+        "generator_load_plus2pct_peak_delta": 0.0033610313250278523,
+        "combined_minus_minus_peak_delta": 0.0033353294759876917,
+        "combined_plus_plus_peak_delta": 0.0033705599104791872,
+        "combined_opposed_minus_plus_peak_delta": 0.0033519513019086844,
+        "combined_opposed_plus_minus_peak_delta": 0.003318085575301666
+      },
+      {
+        "sample_id": "S7P_SYN_0085",
+        "reactivity_minus_peak_delta": 5.323532320744562e-06,
+        "reactivity_plus_peak_delta": 5.261819580937299e-06,
+        "generator_load_minus2pct_peak_delta": 0.00504470939301882,
+        "generator_load_plus2pct_peak_delta": 0.005119242530724932,
+        "combined_minus_minus_peak_delta": 0.005049218426222524,
+        "combined_plus_plus_peak_delta": 0.005124952211644995,
+        "combined_opposed_minus_plus_peak_delta": 0.005113846452559301,
+        "combined_opposed_plus_minus_peak_delta": 0.0050399897272654925
+      }
+    ],
+    "generator_electrical_power_W": [
+      {
+        "sample_id": "89",
+        "reactivity_minus_peak_delta": 0.02976936496270355,
+        "reactivity_plus_peak_delta": 0.0316449709207518,
+        "generator_load_minus2pct_peak_delta": 1667.7416510494368,
+        "generator_load_plus2pct_peak_delta": 1667.7618028622383,
+        "combined_minus_minus_peak_delta": 1667.7591046727612,
+        "combined_plus_plus_peak_delta": 1667.766825997649,
+        "combined_opposed_minus_plus_peak_delta": 1667.7637018110254,
+        "combined_opposed_plus_minus_peak_delta": 1667.759052228721
+      },
+      {
+        "sample_id": "S7P_SYN_0008",
+        "reactivity_minus_peak_delta": 0.0156840585405007,
+        "reactivity_plus_peak_delta": 0.017860336432931945,
+        "generator_load_minus2pct_peak_delta": 1892.9304289758002,
+        "generator_load_plus2pct_peak_delta": 1892.9290771350643,
+        "combined_minus_minus_peak_delta": 1892.9299993259774,
+        "combined_plus_plus_peak_delta": 1892.9292453605303,
+        "combined_opposed_minus_plus_peak_delta": 1892.9301530671655,
+        "combined_opposed_plus_minus_peak_delta": 1892.9306181565044
+      },
+      {
+        "sample_id": "51",
+        "reactivity_minus_peak_delta": 0.0,
+        "reactivity_plus_peak_delta": 0.0,
+        "generator_load_minus2pct_peak_delta": 2169.0258971283765,
+        "generator_load_plus2pct_peak_delta": 2169.0260397182283,
+        "combined_minus_minus_peak_delta": 2169.02563696829,
+        "combined_plus_plus_peak_delta": 2169.025637225044,
+        "combined_opposed_minus_plus_peak_delta": 2169.0256373280426,
+        "combined_opposed_plus_minus_peak_delta": 2169.025637014289
+      },
+      {
+        "sample_id": "S7P_SYN_0073",
+        "reactivity_minus_peak_delta": 0.0,
+        "reactivity_plus_peak_delta": 0.0,
+        "generator_load_minus2pct_peak_delta": 2139.166364869059,
+        "generator_load_plus2pct_peak_delta": 2139.167020435809,
+        "combined_minus_minus_peak_delta": 2139.1613210408395,
+        "combined_plus_plus_peak_delta": 2139.1631544366537,
+        "combined_opposed_minus_plus_peak_delta": 2139.1620905293094,
+        "combined_opposed_plus_minus_peak_delta": 2139.1622956428473
+      },
+      {
+        "sample_id": "46",
+        "reactivity_minus_peak_delta": 0.004693756200140342,
+        "reactivity_plus_peak_delta": 0.004521708164247684,
+        "generator_load_minus2pct_peak_delta": 2231.288234501073,
+        "generator_load_plus2pct_peak_delta": 2231.2892395237723,
+        "combined_minus_minus_peak_delta": 2231.2925103460875,
+        "combined_plus_plus_peak_delta": 2231.2885144970787,
+        "combined_opposed_minus_plus_peak_delta": 2231.288507075413,
+        "combined_opposed_plus_minus_peak_delta": 2231.29232116777
+      },
+      {
+        "sample_id": "S7P_SYN_0085",
+        "reactivity_minus_peak_delta": 0.008011643978534266,
+        "reactivity_plus_peak_delta": 0.019438032191828825,
+        "generator_load_minus2pct_peak_delta": 2126.722327458323,
+        "generator_load_plus2pct_peak_delta": 2126.7275713800627,
+        "combined_minus_minus_peak_delta": 2126.7282345895073,
+        "combined_plus_plus_peak_delta": 2126.7282551777025,
+        "combined_opposed_minus_plus_peak_delta": 2126.7281492526818,
+        "combined_opposed_plus_minus_peak_delta": 2126.723880732432
+      }
+    ]
+  },
+  "decision": {
+    "electrical_power_control_authority": "Evaluate from measured generator-power response to generator-load command; this model-level direct pathway does not certify physical actuator implementation.",
+    "reactivity_role": "Potential slower reactor-side coordination input; assess its influence on electrical output and thermal constraints separately from direct generator-load effects.",
+    "combined_control": "Factorial contrasts quantify whether combined inputs are additive, reinforcing or opposing within the tested model and horizon.",
+    "physical_actuator_dynamics_and_limits": "NOT ESTABLISHED",
+    "authoritative_plant_safety_limits": "NOT ESTABLISHED",
+    "surrogate_candidate_uncertainty_for_this_control_domain": "NOT CALIBRATED",
+    "MPC_authorization": "NOT ESTABLISHED BY THIS OPEN-LOOP ASSESSMENT",
+    "26_kW_thermal_reference_difference": "Unresolved and kept separate from these input-response results."
+  },
+  "scenario_results": [
+    {
+      "sample_id": "89",
+      "forcing_profile": "load_up",
+      "scenario_origin": "original_stage6b",
+      "split": "test",
+      "baseline_available": true,
+      "factorial_responses": {
+        "rho=-1.0e-04|load_scale=0.980": {
+          "reactor_power_state": {
+            "final_delta": -0.031632542559345334,
+            "peak_abs_delta": 0.031632542559345334,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 3.1718839935677066
+          },
+          "fuel_temperature_K": {
+            "final_delta": -0.3428409681107496,
+            "peak_abs_delta": 0.3428409681107496,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.03226245788063298
+          },
+          "block_temperature_mean_K": {
+            "final_delta": -0.014400949875607694,
+            "peak_abs_delta": 0.014400949875607694,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0014988933746308895
+          },
+          "core_outlet_temperature_K": {
+            "final_delta": -0.6721127312590625,
+            "peak_abs_delta": 0.6721127312590625,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.07081877688526862
+          },
+          "shaft_speed_rad_s": {
+            "final_delta": 40.14226031867838,
+            "peak_abs_delta": 40.14226031867838,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.6231731627206792
+          },
+          "radiator_temperature_K": {
+            "final_delta": 0.007232102991906686,
+            "peak_abs_delta": 0.007232102991906686,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0023432599304075413
+          },
+          "generator_electrical_power_W": {
+            "final_delta": -1651.858209084021,
+            "peak_abs_delta": 1667.7591046727612,
+            "time_of_peak_s": 4.2799295724,
+            "peak_percent_of_baseline": 1.981562212202148
+          }
+        },
+        "rho=-1.0e-04|load_scale=1.000": {
+          "reactor_power_state": {
+            "final_delta": -0.03165187915308132,
+            "peak_abs_delta": 0.03165187915308132,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 3.1738229281963797
+          },
+          "fuel_temperature_K": {
+            "final_delta": -0.32920785076203174,
+            "peak_abs_delta": 0.32920785076203174,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.03097953689056433
+          },
+          "block_temperature_mean_K": {
+            "final_delta": -0.00401745762178507,
+            "peak_abs_delta": 0.00401745762178507,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.00041814884880292695
+          },
+          "core_outlet_temperature_K": {
+            "final_delta": -0.12505092312210309,
+            "peak_abs_delta": 0.12505092312210309,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.013176291732030316
+          },
+          "shaft_speed_rad_s": {
+            "final_delta": -0.5514462669543718,
+            "peak_abs_delta": 0.5514462669543718,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.008560716599422966
+          },
+          "radiator_temperature_K": {
+            "final_delta": -3.804200503054744e-05,
+            "peak_abs_delta": 3.804200503054744e-05,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 1.2325917670171658e-05
+          },
+          "generator_electrical_power_W": {
+            "final_delta": -0.005686837175744586,
+            "peak_abs_delta": 0.02976936496270355,
+            "time_of_peak_s": 0.15000000000000002,
+            "peak_percent_of_baseline": 3.629656666449446e-05
+          }
+        },
+        "rho=-1.0e-04|load_scale=1.020": {
+          "reactor_power_state": {
+            "final_delta": -0.03167131177892135,
+            "peak_abs_delta": 0.03167131177892135,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 3.175771492234169
+          },
+          "fuel_temperature_K": {
+            "final_delta": -0.31550047291307237,
+            "peak_abs_delta": 0.31550047291307237,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.029689627744224747
+          },
+          "block_temperature_mean_K": {
+            "final_delta": 0.0064224188317894,
+            "peak_abs_delta": 0.0064224188317894,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0006684643109812621
+          },
+          "core_outlet_temperature_K": {
+            "final_delta": 0.42687361820139813,
+            "peak_abs_delta": 0.42687361820139813,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.04497856701654994
+          },
+          "shaft_speed_rad_s": {
+            "final_delta": -41.70666222396085,
+            "peak_abs_delta": 41.70666222396085,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.6474591215914981
+          },
+          "radiator_temperature_K": {
+            "final_delta": -0.007344234193055854,
+            "peak_abs_delta": 0.007344234193055854,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0023795913475479435
+          },
+          "generator_electrical_power_W": {
+            "final_delta": 1651.844914401241,
+            "peak_abs_delta": 1667.7637018110254,
+            "time_of_peak_s": 4.2799295724,
+            "peak_percent_of_baseline": 1.9815676743312067
+          }
+        },
+        "rho=+0.0e+00|load_scale=0.980": {
+          "reactor_power_state": {
+            "final_delta": 2.037641619578867e-05,
+            "peak_abs_delta": 2.037641619578867e-05,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0020432005507126545
+          },
+          "fuel_temperature_K": {
+            "final_delta": -0.013635123980748176,
+            "peak_abs_delta": 0.013635123980748176,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0012831098207142875
+          },
+          "block_temperature_mean_K": {
+            "final_delta": -0.010387901170133773,
+            "peak_abs_delta": 0.010387901170133773,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0010812034188527398
+          },
+          "core_outlet_temperature_K": {
+            "final_delta": -0.5473807171996441,
+            "peak_abs_delta": 0.5473807171996441,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.05767608777480248
+          },
+          "shaft_speed_rad_s": {
+            "final_delta": 40.69229597647427,
+            "peak_abs_delta": 40.69229597647427,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.6317119808578912
+          },
+          "radiator_temperature_K": {
+            "final_delta": 0.00727098328871989,
+            "peak_abs_delta": 0.00727098328871989,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0023558574614032544
+          },
+          "generator_electrical_power_W": {
+            "final_delta": -1651.8428456630936,
+            "peak_abs_delta": 1667.7416510494368,
+            "time_of_peak_s": 4.2799295724,
+            "peak_percent_of_baseline": 1.981541474530653
+          }
+        },
+        "rho=+0.0e+00|load_scale=1.000": {
+          "reactor_power_state": {
+            "final_delta": 0.0,
+            "peak_abs_delta": 0.0,
+            "time_of_peak_s": 0.0,
+            "peak_percent_of_baseline": 0.0
+          },
+          "fuel_temperature_K": {
+            "final_delta": 0.0,
+            "peak_abs_delta": 0.0,
+            "time_of_peak_s": 0.0,
+            "peak_percent_of_baseline": 0.0
+          },
+          "block_temperature_mean_K": {
+            "final_delta": 0.0,
+            "peak_abs_delta": 0.0,
+            "time_of_peak_s": 0.0,
+            "peak_percent_of_baseline": 0.0
+          },
+          "core_outlet_temperature_K": {
+            "final_delta": 0.0,
+            "peak_abs_delta": 0.0,
+            "time_of_peak_s": 0.0,
+            "peak_percent_of_baseline": 0.0
+          },
+          "shaft_speed_rad_s": {
+            "final_delta": 0.0,
+            "peak_abs_delta": 0.0,
+            "time_of_peak_s": 0.0,
+            "peak_percent_of_baseline": 0.0
+          },
+          "radiator_temperature_K": {
+            "final_delta": 0.0,
+            "peak_abs_delta": 0.0,
+            "time_of_peak_s": 0.0,
+            "peak_percent_of_baseline": 0.0
+          },
+          "generator_electrical_power_W": {
+            "final_delta": 0.0,
+            "peak_abs_delta": 0.0,
+            "time_of_peak_s": 0.0,
+            "peak_percent_of_baseline": 0.0
+          }
+        },
+        "rho=+0.0e+00|load_scale=1.020": {
+          "reactor_power_state": {
+            "final_delta": -2.0473429346856697e-05,
+            "peak_abs_delta": 2.0473429346856697e-05,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0020529283321725524
+          },
+          "fuel_temperature_K": {
+            "final_delta": 0.013710107937185967,
+            "peak_abs_delta": 0.013710107937185967,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0012901660565825632
+          },
+          "block_temperature_mean_K": {
+            "final_delta": 0.010444736129102239,
+            "peak_abs_delta": 0.010444736129102239,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0010871189691588725
+          },
+          "core_outlet_temperature_K": {
+            "final_delta": 0.5522453766566287,
+            "peak_abs_delta": 0.5522453766566287,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.058188664336269534
+          },
+          "shaft_speed_rad_s": {
+            "final_delta": -41.153863272294984,
+            "peak_abs_delta": 41.153863272294984,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.6388774057557808
+          },
+          "radiator_temperature_K": {
+            "final_delta": -0.007307051610325743,
+            "peak_abs_delta": 0.007307051610325743,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0023675438896621757
+          },
+          "generator_electrical_power_W": {
+            "final_delta": 1651.8520262601232,
+            "peak_abs_delta": 1667.7618028622383,
+            "time_of_peak_s": 4.2799295724,
+            "peak_percent_of_baseline": 1.9815654180790006
+          }
+        },
+        "rho=+1.0e-04|load_scale=0.980": {
+          "reactor_power_state": {
+            "final_delta": 0.0335536863994319,
+            "peak_abs_delta": 0.0335536863994319,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 3.3645224886959304
+          },
+          "fuel_temperature_K": {
+            "final_delta": 0.3317962140124564,
+            "peak_abs_delta": 0.3317962140124564,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.03122311034914711
+          },
+          "block_temperature_mean_K": {
+            "final_delta": -0.00619454167110689,
+            "peak_abs_delta": 0.00619454167110689,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0006447461834044657
+          },
+          "core_outlet_temperature_K": {
+            "final_delta": -0.4165201846431046,
+            "peak_abs_delta": 0.4165201846431046,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.043887652550776146
+          },
+          "shaft_speed_rad_s": {
+            "final_delta": 41.26677717358507,
+            "peak_abs_delta": 41.26677717358507,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.6406302944178408
+          },
+          "radiator_temperature_K": {
+            "final_delta": 0.007309720120474594,
+            "peak_abs_delta": 0.007309720120474594,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0023684085085583233
+          },
+          "generator_electrical_power_W": {
+            "final_delta": -1651.850140605151,
+            "peak_abs_delta": 1667.759052228721,
+            "time_of_peak_s": 4.2799295724,
+            "peak_percent_of_baseline": 1.9815621498903142
+          }
+        },
+        "rho=+1.0e-04|load_scale=1.000": {
+          "reactor_power_state": {
+            "final_delta": 0.03353219755498138,
+            "peak_abs_delta": 0.03353219755498138,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 3.362367741835952
+          },
+          "fuel_temperature_K": {
+            "final_delta": 0.34543366128377784,
+            "peak_abs_delta": 0.34543366128377784,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.03250643879911296
+          },
+          "block_temperature_mean_K": {
+            "final_delta": 0.004198262429781607,
+            "peak_abs_delta": 0.004198262429781607,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0004369675469546684
+          },
+          "core_outlet_temperature_K": {
+            "final_delta": 0.1311912000206803,
+            "peak_abs_delta": 0.1311912000206803,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.013823276797883054
+          },
+          "shaft_speed_rad_s": {
+            "final_delta": 0.5758085278575891,
+            "peak_abs_delta": 0.5758085278575891,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.008938919198318974
+          },
+          "radiator_temperature_K": {
+            "final_delta": 3.8246556357535155e-05,
+            "peak_abs_delta": 3.8246556357535155e-05,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 1.2392193956443907e-05
+          },
+          "generator_electrical_power_W": {
+            "final_delta": 0.0015225751121761277,
+            "peak_abs_delta": 0.0316449709207518,
+            "time_of_peak_s": 1.5,
+            "peak_percent_of_baseline": 3.7812629801614394e-05
+          }
+        },
+        "rho=+1.0e-04|load_scale=1.020": {
+          "reactor_power_state": {
+            "final_delta": 0.03351060297051078,
+            "peak_abs_delta": 0.03351060297051078,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 3.3602023921268187
+          },
+          "fuel_temperature_K": {
+            "final_delta": 0.3591454566542325,
+            "peak_abs_delta": 0.3591454566542325,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.03379676364869234
+          },
+          "block_temperature_mean_K": {
+            "final_delta": 0.014647537191194715,
+            "peak_abs_delta": 0.014647537191194715,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0015245589103624905
+          },
+          "core_outlet_temperature_K": {
+            "final_delta": 0.6837728814734874,
+            "peak_abs_delta": 0.6837728814734874,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.07204737669907842
+          },
+          "shaft_speed_rad_s": {
+            "final_delta": -40.576575131833124,
+            "peak_abs_delta": 40.576575131833124,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.6299155168776559
+          },
+          "radiator_temperature_K": {
+            "final_delta": -0.007269297229015592,
+            "peak_abs_delta": 0.007269297229015592,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0023553111644064087
+          },
+          "generator_electrical_power_W": {
+            "final_delta": 1651.855162661086,
+            "peak_abs_delta": 1667.766825997649,
+            "time_of_peak_s": 4.2799295724,
+            "peak_percent_of_baseline": 1.9815713863602042
+          }
+        }
+      },
+      "solver_comparison": {
+        "rho=-1.0e-04|load_scale=0.980": {
+          "generator_electrical_power_W": {
+            "max_abs_difference": 0.04808117279026192,
+            "max_relative_difference_percent": 5.8617593093765734e-05
+          },
+          "shaft_speed_rad_s": {
+            "max_abs_difference": 0.0002984103584822151,
+            "max_relative_difference_percent": 4.629068065870125e-06
+          },
+          "fuel_temperature_K": {
+            "max_abs_difference": 9.071393378690118e-07,
+            "max_relative_difference_percent": 8.544253858787173e-08
+          },
+          "core_outlet_temperature_K": {
+            "max_abs_difference": 6.48069180897437e-06,
+            "max_relative_difference_percent": 6.821882961749974e-07
+          }
+        },
+        "rho=-1.0e-04|load_scale=1.000": {
+          "generator_electrical_power_W": {
+            "max_abs_difference": 0.05389811117493082,
+            "max_relative_difference_percent": 6.440464232667234e-05
+          },
+          "shaft_speed_rad_s": {
+            "max_abs_difference": 0.00035038717214774806,
+            "max_relative_difference_percent": 5.4655388316631865e-06
+          },
+          "fuel_temperature_K": {
+            "max_abs_difference": 8.721121957933065e-07,
+            "max_relative_difference_percent": 8.21426389216923e-08
+          },
+          "core_outlet_temperature_K": {
+            "max_abs_difference": 7.450040925505164e-06,
+            "max_relative_difference_percent": 7.838452451350866e-07
+          }
+        },
+        "rho=-1.0e-04|load_scale=1.020": {
+          "generator_electrical_power_W": {
+            "max_abs_difference": 0.06307640457816888,
+            "max_relative_difference_percent": 7.390477198028497e-05
+          },
+          "shaft_speed_rad_s": {
+            "max_abs_difference": 0.0003466715570539236,
+            "max_relative_difference_percent": 5.4380612719425735e-06
+          },
+          "fuel_temperature_K": {
+            "max_abs_difference": 8.952304142439971e-07,
+            "max_relative_difference_percent": 8.431935024714672e-08
+          },
+          "core_outlet_temperature_K": {
+            "max_abs_difference": 7.4782674346352e-06,
+            "max_relative_difference_percent": 7.86429842786132e-07
+          }
+        },
+        "rho=+0.0e+00|load_scale=0.980": {
+          "generator_electrical_power_W": {
+            "max_abs_difference": 0.05940787566942163,
+            "max_relative_difference_percent": 7.247208116625431e-05
+          },
+          "shaft_speed_rad_s": {
+            "max_abs_difference": 0.0002730873884502216,
+            "max_relative_difference_percent": 4.235964299982263e-06
+          },
+          "fuel_temperature_K": {
+            "max_abs_difference": 2.7121529910800746e-06,
+            "max_relative_difference_percent": 2.5659720640678486e-07
+          },
+          "core_outlet_temperature_K": {
+            "max_abs_difference": 1.8181760310653772e-05,
+            "max_relative_difference_percent": 1.8820433140909984e-06
+          }
+        },
+        "rho=+0.0e+00|load_scale=1.000": {
+          "generator_electrical_power_W": {
+            "max_abs_difference": 0.043675603286828846,
+            "max_relative_difference_percent": 5.218942813146965e-05
+          },
+          "shaft_speed_rad_s": {
+            "max_abs_difference": 0.0003043365704797907,
+            "max_relative_difference_percent": 4.746895718142928e-06
+          },
+          "fuel_temperature_K": {
+            "max_abs_difference": 2.752327418420464e-06,
+            "max_relative_difference_percent": 2.591692399423431e-07
+          },
+          "core_outlet_temperature_K": {
+            "max_abs_difference": 2.118102486292628e-05,
+            "max_relative_difference_percent": 2.1915079799001105e-06
+          }
+        },
+        "rho=+0.0e+00|load_scale=1.020": {
+          "generator_electrical_power_W": {
+            "max_abs_difference": 0.05040070753602777,
+            "max_relative_difference_percent": 5.905302958894743e-05
+          },
+          "shaft_speed_rad_s": {
+            "max_abs_difference": 0.0003223161729692947,
+            "max_relative_difference_percent": 5.055667793793934e-06
+          },
+          "fuel_temperature_K": {
+            "max_abs_difference": 2.229572146461578e-06,
+            "max_relative_difference_percent": 2.0994281732526937e-07
+          },
+          "core_outlet_temperature_K": {
+            "max_abs_difference": 1.0995738307428837e-05,
+            "max_relative_difference_percent": 1.156200521984612e-06
+          }
+        },
+        "rho=+1.0e-04|load_scale=0.980": {
+          "generator_electrical_power_W": {
+            "max_abs_difference": 0.0332766636274755,
+            "max_relative_difference_percent": 4.056885095251891e-05
+          },
+          "shaft_speed_rad_s": {
+            "max_abs_difference": 0.00024059845691226656,
+            "max_relative_difference_percent": 3.731755707782872e-06
+          },
+          "fuel_temperature_K": {
+            "max_abs_difference": 1.0074211331811966e-06,
+            "max_relative_difference_percent": 9.483747883067724e-08
+          },
+          "core_outlet_temperature_K": {
+            "max_abs_difference": 9.54182530676917e-06,
+            "max_relative_difference_percent": 9.870250279057117e-07
+          }
+        },
+        "rho=+1.0e-04|load_scale=1.000": {
+          "generator_electrical_power_W": {
+            "max_abs_difference": 0.041018681484274566,
+            "max_relative_difference_percent": 4.901458405356443e-05
+          },
+          "shaft_speed_rad_s": {
+            "max_abs_difference": 0.00032201399790210417,
+            "max_relative_difference_percent": 5.022267023902134e-06
+          },
+          "fuel_temperature_K": {
+            "max_abs_difference": 9.65338131209137e-07,
+            "max_relative_difference_percent": 9.087502713927085e-08
+          },
+          "core_outlet_temperature_K": {
+            "max_abs_difference": 8.889395530786715e-06,
+            "max_relative_difference_percent": 9.195363846754385e-07
+          }
+        },
+        "rho=+1.0e-04|load_scale=1.020": {
+          "generator_electrical_power_W": {
+            "max_abs_difference": 0.044953042626730166,
+            "max_relative_difference_percent": 5.267016050321423e-05
+          },
+          "shaft_speed_rad_s": {
+            "max_abs_difference": 0.00029641235232702456,
+            "max_relative_difference_percent": 4.649026295836339e-06
+          },
+          "fuel_temperature_K": {
+            "max_abs_difference": 9.465900348004652e-07,
+            "max_relative_difference_percent": 8.910932481228123e-08
+          },
+          "core_outlet_temperature_K": {
+            "max_abs_difference": 8.148404390340147e-06,
+            "max_relative_difference_percent": 8.461158825849358e-07
+          }
+        }
+      }
+    },
+    {
+      "sample_id": "S7P_SYN_0008",
+      "forcing_profile": "load_down",
+      "scenario_origin": "synthetic_gaussian_copula",
+      "split": "test",
+      "baseline_available": true,
+      "factorial_responses": {
+        "rho=-1.0e-04|load_scale=0.980": {
+          "reactor_power_state": {
+            "final_delta": -0.03164170901157737,
+            "peak_abs_delta": 0.03164170901157737,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 3.170234007996239
+          },
+          "fuel_temperature_K": {
+            "final_delta": -0.3610597710312504,
+            "peak_abs_delta": 0.3610597710312504,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.03404209146513616
+          },
+          "block_temperature_mean_K": {
+            "final_delta": -0.04059208652881807,
+            "peak_abs_delta": 0.04059208652881807,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.004217285550552381
+          },
+          "core_outlet_temperature_K": {
+            "final_delta": -1.1113839014101359,
+            "peak_abs_delta": 1.1113839014101359,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.11431989210714724
+          },
+          "shaft_speed_rad_s": {
+            "final_delta": 98.50975333481438,
+            "peak_abs_delta": 98.50975333481438,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 1.9499172876125168
+          },
+          "radiator_temperature_K": {
+            "final_delta": 0.014076318780325892,
+            "peak_abs_delta": 0.014076318780325892,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.004567579133212319
+          },
+          "generator_electrical_power_W": {
+            "final_delta": -1892.9299993259774,
+            "peak_abs_delta": 1892.9299993259774,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 1.9972094722043856
+          }
+        },
+        "rho=-1.0e-04|load_scale=1.000": {
+          "reactor_power_state": {
+            "final_delta": -0.03169360215184569,
+            "peak_abs_delta": 0.03169360215184569,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 3.175433265659602
+          },
+          "fuel_temperature_K": {
+            "final_delta": -0.328530208527809,
+            "peak_abs_delta": 0.328530208527809,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.03097508031930798
+          },
+          "block_temperature_mean_K": {
+            "final_delta": -0.0074270069729891475,
+            "peak_abs_delta": 0.0074270069729891475,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0007716235323060372
+          },
+          "core_outlet_temperature_K": {
+            "final_delta": -0.1322309550719183,
+            "peak_abs_delta": 0.1322309550719183,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.013601626312803877
+          },
+          "shaft_speed_rad_s": {
+            "final_delta": -0.8383689230413438,
+            "peak_abs_delta": 0.8383689230413438,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.016594804078731422
+          },
+          "radiator_temperature_K": {
+            "final_delta": -7.050393725194226e-05,
+            "peak_abs_delta": 7.050393725194226e-05,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 2.287759446392891e-05
+          },
+          "generator_electrical_power_W": {
+            "final_delta": 0.0005595260736299679,
+            "peak_abs_delta": 0.0156840585405007,
+            "time_of_peak_s": 1.7999999999999998,
+            "peak_percent_of_baseline": 1.6999691763297257e-05
+          }
+        },
+        "rho=-1.0e-04|load_scale=1.020": {
+          "reactor_power_state": {
+            "final_delta": -0.031745957353119025,
+            "peak_abs_delta": 0.031745957353119025,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 3.1806788179624657
+          },
+          "fuel_temperature_K": {
+            "final_delta": -0.29567366009473517,
+            "peak_abs_delta": 0.29567366009473517,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.02787723969366108
+          },
+          "block_temperature_mean_K": {
+            "final_delta": 0.026070802877825372,
+            "peak_abs_delta": 0.026070802877825372,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0027086072599371196
+          },
+          "core_outlet_temperature_K": {
+            "final_delta": 0.866385383285774,
+            "peak_abs_delta": 0.866385383285774,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.08911869554235005
+          },
+          "shaft_speed_rad_s": {
+            "final_delta": -103.4856025310728,
+            "peak_abs_delta": 103.4856025310728,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 2.0484100158945617
+          },
+          "radiator_temperature_K": {
+            "final_delta": -0.014384067196999695,
+            "peak_abs_delta": 0.014384067196999695,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.004667439421133836
+          },
+          "generator_electrical_power_W": {
+            "final_delta": 1892.9301530671655,
+            "peak_abs_delta": 1892.9301530671655,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 1.9972096344150099
+          }
+        },
+        "rho=+0.0e+00|load_scale=0.980": {
+          "reactor_power_state": {
+            "final_delta": 5.466772444628898e-05,
+            "peak_abs_delta": 5.466772444628898e-05,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.005477247740189399
+          },
+          "fuel_temperature_K": {
+            "final_delta": -0.03253271268772551,
+            "peak_abs_delta": 0.03253271268772551,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0030673081572100505
+          },
+          "block_temperature_mean_K": {
+            "final_delta": -0.033178421711795636,
+            "peak_abs_delta": 0.033178421711795636,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0034470481919167137
+          },
+          "core_outlet_temperature_K": {
+            "final_delta": -0.9796813374010753,
+            "peak_abs_delta": 0.9796813374010753,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.10077261749875409
+          },
+          "shaft_speed_rad_s": {
+            "final_delta": 99.34038132506612,
+            "peak_abs_delta": 99.34038132506612,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 1.9663588664708238
+          },
+          "radiator_temperature_K": {
+            "final_delta": 0.014147375249365268,
+            "peak_abs_delta": 0.014147375249365268,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0045906360169280834
+          },
+          "generator_electrical_power_W": {
+            "final_delta": -1892.9304289758002,
+            "peak_abs_delta": 1892.9304289758002,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 1.9972099255231537
+          }
+        },
+        "rho=+0.0e+00|load_scale=1.000": {
+          "reactor_power_state": {
+            "final_delta": 0.0,
+            "peak_abs_delta": 0.0,
+            "time_of_peak_s": 0.0,
+            "peak_percent_of_baseline": 0.0
+          },
+          "fuel_temperature_K": {
+            "final_delta": 0.0,
+            "peak_abs_delta": 0.0,
+            "time_of_peak_s": 0.0,
+            "peak_percent_of_baseline": 0.0
+          },
+          "block_temperature_mean_K": {
+            "final_delta": 0.0,
+            "peak_abs_delta": 0.0,
+            "time_of_peak_s": 0.0,
+            "peak_percent_of_baseline": 0.0
+          },
+          "core_outlet_temperature_K": {
+            "final_delta": 0.0,
+            "peak_abs_delta": 0.0,
+            "time_of_peak_s": 0.0,
+            "peak_percent_of_baseline": 0.0
+          },
+          "shaft_speed_rad_s": {
+            "final_delta": 0.0,
+            "peak_abs_delta": 0.0,
+            "time_of_peak_s": 0.0,
+            "peak_percent_of_baseline": 0.0
+          },
+          "radiator_temperature_K": {
+            "final_delta": 0.0,
+            "peak_abs_delta": 0.0,
+            "time_of_peak_s": 0.0,
+            "peak_percent_of_baseline": 0.0
+          },
+          "generator_electrical_power_W": {
+            "final_delta": 0.0,
+            "peak_abs_delta": 0.0,
+            "time_of_peak_s": 0.0,
+            "peak_percent_of_baseline": 0.0
+          }
+        },
+        "rho=+0.0e+00|load_scale=1.020": {
+          "reactor_power_state": {
+            "final_delta": -5.515402488220911e-05,
+            "peak_abs_delta": 5.515402488220911e-05,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.005525970967480734
+          },
+          "fuel_temperature_K": {
+            "final_delta": 0.032860120441455365,
+            "peak_abs_delta": 0.032860120441455365,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.003098177408212544
+          },
+          "block_temperature_mean_K": {
+            "final_delta": 0.033511658900351904,
+            "peak_abs_delta": 0.033511658900351904,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0034816696292554257
+          },
+          "core_outlet_temperature_K": {
+            "final_delta": 0.9991540516688246,
+            "peak_abs_delta": 0.9991540516688246,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.10277563247071642
+          },
+          "shaft_speed_rad_s": {
+            "final_delta": -102.63920610728383,
+            "peak_abs_delta": 102.63920610728383,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 2.0316563142249398
+          },
+          "radiator_temperature_K": {
+            "final_delta": -0.01431426246705314,
+            "peak_abs_delta": 0.01431426246705314,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.004644788710185954
+          },
+          "generator_electrical_power_W": {
+            "final_delta": 1892.9290771350643,
+            "peak_abs_delta": 1892.9290771350643,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 1.997208499210969
+          }
+        },
+        "rho=+1.0e-04|load_scale=0.980": {
+          "reactor_power_state": {
+            "final_delta": 0.0336348117092643,
+            "peak_abs_delta": 0.0336348117092643,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 3.3699261912257934
+          },
+          "fuel_temperature_K": {
+            "final_delta": 0.31220316144776916,
+            "peak_abs_delta": 0.31220316144776916,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.02943570408676117
+          },
+          "block_temperature_mean_K": {
+            "final_delta": -0.02543385402111653,
+            "peak_abs_delta": 0.02543385402111653,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0026424319179050707
+          },
+          "core_outlet_temperature_K": {
+            "final_delta": -0.8414911670680567,
+            "peak_abs_delta": 0.8414911670680567,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0865580105184888
+          },
+          "shaft_speed_rad_s": {
+            "final_delta": 100.20771005546794,
+            "peak_abs_delta": 100.20771005546794,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 1.9835269054537805
+          },
+          "radiator_temperature_K": {
+            "final_delta": 0.01422148385950095,
+            "peak_abs_delta": 0.01422148385950095,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.004614683280032143
+          },
+          "generator_electrical_power_W": {
+            "final_delta": -1892.9306181565044,
+            "peak_abs_delta": 1892.9306181565044,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 1.997210125125619
+          }
+        },
+        "rho=+1.0e-04|load_scale=1.000": {
+          "reactor_power_state": {
+            "final_delta": 0.03357715339223344,
+            "peak_abs_delta": 0.03357715339223344,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 3.364149311177115
+          },
+          "fuel_temperature_K": {
+            "final_delta": 0.3447391799061279,
+            "peak_abs_delta": 0.3447391799061279,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.03250332392462713
+          },
+          "block_temperature_mean_K": {
+            "final_delta": 0.007758782397900177,
+            "peak_abs_delta": 0.007758782397900177,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0008060931007652075
+          },
+          "core_outlet_temperature_K": {
+            "final_delta": 0.1387446174348952,
+            "peak_abs_delta": 0.1387446174348952,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.014271638877870814
+          },
+          "shaft_speed_rad_s": {
+            "final_delta": 0.8753189747658325,
+            "peak_abs_delta": 0.8753189747658325,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.017326199115229746
+          },
+          "radiator_temperature_K": {
+            "final_delta": 7.341721538978163e-05,
+            "peak_abs_delta": 7.341721538978163e-05,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 2.382291466016069e-05
+          },
+          "generator_electrical_power_W": {
+            "final_delta": -5.891405453439802e-05,
+            "peak_abs_delta": 0.017860336432931945,
+            "time_of_peak_s": 1.7999999999999998,
+            "peak_percent_of_baseline": 1.9358523392691844e-05
+          }
+        },
+        "rho=+1.0e-04|load_scale=1.020": {
+          "reactor_power_state": {
+            "final_delta": 0.033518983599636454,
+            "peak_abs_delta": 0.033518983599636454,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 3.358321185564128
+          },
+          "fuel_temperature_K": {
+            "final_delta": 0.37760239189560707,
+            "peak_abs_delta": 0.37760239189560707,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.03560179281577142
+          },
+          "block_temperature_mean_K": {
+            "final_delta": 0.04128448795233908,
+            "peak_abs_delta": 0.04128448795233908,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.004289222097015051
+          },
+          "core_outlet_temperature_K": {
+            "final_delta": 1.1384598851284409,
+            "peak_abs_delta": 1.1384598851284409,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.11710499951552712
+          },
+          "shaft_speed_rad_s": {
+            "final_delta": -101.75526747271397,
+            "peak_abs_delta": 101.75526747271397,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 2.0141594962309064
+          },
+          "radiator_temperature_K": {
+            "final_delta": -0.014241376194888744,
+            "peak_abs_delta": 0.014241376194888744,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.004621138079574985
+          },
+          "generator_electrical_power_W": {
+            "final_delta": 1892.9292453605303,
+            "peak_abs_delta": 1892.9292453605303,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 1.9972086767037949
+          }
+        }
+      },
+      "solver_comparison": {
+        "rho=-1.0e-04|load_scale=0.980": {
+          "generator_electrical_power_W": {
+            "max_abs_difference": 0.051914237934397534,
+            "max_relative_difference_percent": 5.589038540435487e-05
+          },
+          "shaft_speed_rad_s": {
+            "max_abs_difference": 0.0004019357247670996,
+            "max_relative_difference_percent": 7.536766597589255e-06
+          },
+          "fuel_temperature_K": {
+            "max_abs_difference": 2.710391981963767e-07,
+            "max_relative_difference_percent": 2.5641491637176434e-08
+          },
+          "core_outlet_temperature_K": {
+            "max_abs_difference": 7.114296965937683e-05,
+            "max_relative_difference_percent": 7.29995213680432e-06
+          }
+        },
+        "rho=-1.0e-04|load_scale=1.000": {
+          "generator_electrical_power_W": {
+            "max_abs_difference": 0.053130261178012006,
+            "max_relative_difference_percent": 5.616546201741421e-05
+          },
+          "shaft_speed_rad_s": {
+            "max_abs_difference": 0.0004950295478920452,
+            "max_relative_difference_percent": 9.548080522863651e-06
+          },
+          "fuel_temperature_K": {
+            "max_abs_difference": 2.862573182937922e-07,
+            "max_relative_difference_percent": 2.70811896916294e-08
+          },
+          "core_outlet_temperature_K": {
+            "max_abs_difference": 7.150933242883184e-05,
+            "max_relative_difference_percent": 7.337543911537327e-06
+          }
+        },
+        "rho=-1.0e-04|load_scale=1.020": {
+          "generator_electrical_power_W": {
+            "max_abs_difference": 0.05338094418402761,
+            "max_relative_difference_percent": 5.5218807505158754e-05
+          },
+          "shaft_speed_rad_s": {
+            "max_abs_difference": 0.0006724656223013881,
+            "max_relative_difference_percent": 1.3327351122366091e-05
+          },
+          "fuel_temperature_K": {
+            "max_abs_difference": 4.016849288746016e-07,
+            "max_relative_difference_percent": 3.7882946917524517e-08
+          },
+          "core_outlet_temperature_K": {
+            "max_abs_difference": 7.18446262908401e-05,
+            "max_relative_difference_percent": 7.371947712612889e-06
+          }
+        },
+        "rho=+0.0e+00|load_scale=0.980": {
+          "generator_electrical_power_W": {
+            "max_abs_difference": 0.05148336524143815,
+            "max_relative_difference_percent": 5.542651212954321e-05
+          },
+          "shaft_speed_rad_s": {
+            "max_abs_difference": 0.0005743670699303038,
+            "max_relative_difference_percent": 1.0769131249883267e-05
+          },
+          "fuel_temperature_K": {
+            "max_abs_difference": 3.536042640917003e-07,
+            "max_relative_difference_percent": 3.3340180498779524e-08
+          },
+          "core_outlet_temperature_K": {
+            "max_abs_difference": 0.00019045775422910083,
+            "max_relative_difference_percent": 1.9542786089906005e-05
+          }
+        },
+        "rho=+0.0e+00|load_scale=1.000": {
+          "generator_electrical_power_W": {
+            "max_abs_difference": 0.052570940722944215,
+            "max_relative_difference_percent": 5.546701717017823e-05
+          },
+          "shaft_speed_rad_s": {
+            "max_abs_difference": 0.0006613923287659418,
+            "max_relative_difference_percent": 1.2755387093652189e-05
+          },
+          "fuel_temperature_K": {
+            "max_abs_difference": 4.165872269368265e-07,
+            "max_relative_difference_percent": 3.940985460492862e-08
+          },
+          "core_outlet_temperature_K": {
+            "max_abs_difference": 0.00037595306901039294,
+            "max_relative_difference_percent": 3.857637549056512e-05
+          }
+        },
+        "rho=+0.0e+00|load_scale=1.020": {
+          "generator_electrical_power_W": {
+            "max_abs_difference": 0.05230468545050826,
+            "max_relative_difference_percent": 5.5330145633405916e-05
+          },
+          "shaft_speed_rad_s": {
+            "max_abs_difference": 0.0009957416987163015,
+            "max_relative_difference_percent": 2.0118602013863083e-05
+          },
+          "fuel_temperature_K": {
+            "max_abs_difference": 7.016881227173144e-07,
+            "max_relative_difference_percent": 6.615578121245511e-08
+          },
+          "core_outlet_temperature_K": {
+            "max_abs_difference": 0.00019214953931623313,
+            "max_relative_difference_percent": 1.9716376376324196e-05
+          }
+        },
+        "rho=+1.0e-04|load_scale=0.980": {
+          "generator_electrical_power_W": {
+            "max_abs_difference": 0.051295570185175166,
+            "max_relative_difference_percent": 5.522433383128322e-05
+          },
+          "shaft_speed_rad_s": {
+            "max_abs_difference": 0.0004406828029459575,
+            "max_relative_difference_percent": 8.261870118620933e-06
+          },
+          "fuel_temperature_K": {
+            "max_abs_difference": 2.4359837880183477e-07,
+            "max_relative_difference_percent": 2.2960625056256106e-08
+          },
+          "core_outlet_temperature_K": {
+            "max_abs_difference": 6.753181071417202e-05,
+            "max_relative_difference_percent": 6.92940590892073e-06
+          }
+        },
+        "rho=+1.0e-04|load_scale=1.000": {
+          "generator_electrical_power_W": {
+            "max_abs_difference": 0.052511708810925484,
+            "max_relative_difference_percent": 5.540452227042404e-05
+          },
+          "shaft_speed_rad_s": {
+            "max_abs_difference": 0.0005075495992059587,
+            "max_relative_difference_percent": 9.719814023988786e-06
+          },
+          "fuel_temperature_K": {
+            "max_abs_difference": 3.4314507502131164e-07,
+            "max_relative_difference_percent": 3.2342513247987266e-08
+          },
+          "core_outlet_temperature_K": {
+            "max_abs_difference": 6.790238398934889e-05,
+            "max_relative_difference_percent": 6.967429714048837e-06
+          }
+        },
+        "rho=+1.0e-04|load_scale=1.020": {
+          "generator_electrical_power_W": {
+            "max_abs_difference": 0.05247322469949722,
+            "max_relative_difference_percent": 5.427983647261632e-05
+          },
+          "shaft_speed_rad_s": {
+            "max_abs_difference": 0.0007118835983419558,
+            "max_relative_difference_percent": 1.4115712375881227e-05
+          },
+          "fuel_temperature_K": {
+            "max_abs_difference": 5.1718893701036e-07,
+            "max_relative_difference_percent": 4.874519018990707e-08
+          },
+          "core_outlet_temperature_K": {
+            "max_abs_difference": 6.824455783771555e-05,
+            "max_relative_difference_percent": 7.002539462537989e-06
+          }
+        }
+      }
+    },
+    {
+      "sample_id": "51",
+      "forcing_profile": "fission_up",
+      "scenario_origin": "original_stage6b",
+      "split": "test",
+      "baseline_available": true,
+      "factorial_responses": {
+        "rho=-1.0e-04|load_scale=0.980": {
+          "reactor_power_state": {
+            "final_delta": -0.03156953028866727,
+            "peak_abs_delta": 0.03156953028866727,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 3.1688132520793384
+          },
+          "fuel_temperature_K": {
+            "final_delta": -0.34154237148231914,
+            "peak_abs_delta": 0.34154237148231914,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.03212885465069146
+          },
+          "block_temperature_mean_K": {
+            "final_delta": -0.02971444848697047,
+            "peak_abs_delta": 0.02971444848697047,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.003090305890981433
+          },
+          "core_outlet_temperature_K": {
+            "final_delta": -0.8903951376152008,
+            "peak_abs_delta": 0.8903951376152008,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.092763673688808
+          },
+          "shaft_speed_rad_s": {
+            "final_delta": 68.48823718951462,
+            "peak_abs_delta": 68.48823718951462,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 1.3178057244177552
+          },
+          "radiator_temperature_K": {
+            "final_delta": 0.007698724866202156,
+            "peak_abs_delta": 0.007698724866202156,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0025065263668707974
+          },
+          "generator_electrical_power_W": {
+            "final_delta": -2169.025636806313,
+            "peak_abs_delta": 2169.02563696829,
+            "time_of_peak_s": 4.85,
+            "peak_percent_of_baseline": 2.000000000247907
+          }
+        },
+        "rho=-1.0e-04|load_scale=1.000": {
+          "reactor_power_state": {
+            "final_delta": -0.031601926589912344,
+            "peak_abs_delta": 0.031601926589912344,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 3.1720650530331396
+          },
+          "fuel_temperature_K": {
+            "final_delta": -0.3244049248985448,
+            "peak_abs_delta": 0.3244049248985448,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.030516736868688592
+          },
+          "block_temperature_mean_K": {
+            "final_delta": -0.005751110403593884,
+            "peak_abs_delta": 0.005751110403593884,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0005981161106760558
+          },
+          "core_outlet_temperature_K": {
+            "final_delta": -0.10674840699664401,
+            "peak_abs_delta": 0.10674840699664401,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.011121325774485788
+          },
+          "shaft_speed_rad_s": {
+            "final_delta": -0.3123465121989284,
+            "peak_abs_delta": 0.3123465121989284,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0060099666551307425
+          },
+          "radiator_temperature_K": {
+            "final_delta": 1.0245694852528686e-05,
+            "peak_abs_delta": 1.2302932759666874e-05,
+            "time_of_peak_s": 4.15,
+            "peak_percent_of_baseline": 4.0060581855846525e-06
+          },
+          "generator_electrical_power_W": {
+            "final_delta": 0.0,
+            "peak_abs_delta": 0.0,
+            "time_of_peak_s": 0.0,
+            "peak_percent_of_baseline": 0.0
+          }
+        },
+        "rho=-1.0e-04|load_scale=1.020": {
+          "reactor_power_state": {
+            "final_delta": -0.031634519081222834,
+            "peak_abs_delta": 0.031634519081222834,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 3.175336546699298
+          },
+          "fuel_temperature_K": {
+            "final_delta": -0.3071527128990965,
+            "peak_abs_delta": 0.3071527128990965,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.028893823116208885
+          },
+          "block_temperature_mean_K": {
+            "final_delta": 0.018372866685695044,
+            "peak_abs_delta": 0.018372866685695044,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0019107801438050073
+          },
+          "core_outlet_temperature_K": {
+            "final_delta": 0.685740379848653,
+            "peak_abs_delta": 0.685740379848653,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.07144221047960236
+          },
+          "shaft_speed_rad_s": {
+            "final_delta": -70.30663020483098,
+            "peak_abs_delta": 70.30663020483098,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 1.3527940497588553
+          },
+          "radiator_temperature_K": {
+            "final_delta": -0.00774819521268455,
+            "peak_abs_delta": 0.00774819521268455,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0025226327650070286
+          },
+          "generator_electrical_power_W": {
+            "final_delta": 2169.025636749575,
+            "peak_abs_delta": 2169.0256373280426,
+            "time_of_peak_s": 4.8,
+            "peak_percent_of_baseline": 2.0000000005796252
+          }
+        },
+        "rho=+0.0e+00|load_scale=0.980": {
+          "reactor_power_state": {
+            "final_delta": 3.414220005104607e-05,
+            "peak_abs_delta": 3.414220005104607e-05,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.003427046743731136
+          },
+          "fuel_temperature_K": {
+            "final_delta": -0.017137974311026483,
+            "peak_abs_delta": 0.017137974311026483,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.001612167425249486
+          },
+          "block_temperature_mean_K": {
+            "final_delta": -0.023976251003546167,
+            "peak_abs_delta": 0.023976251003546167,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.002493532725414634
+          },
+          "core_outlet_temperature_K": {
+            "final_delta": -0.7840595053093011,
+            "peak_abs_delta": 0.7840595053093011,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.08168535185167722
+          },
+          "shaft_speed_rad_s": {
+            "final_delta": 68.80336778241872,
+            "peak_abs_delta": 68.80336778241872,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 1.3238692605271614
+          },
+          "radiator_temperature_K": {
+            "final_delta": 0.007690300642082093,
+            "peak_abs_delta": 0.007690300642082093,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0025037836347632943
+          },
+          "generator_electrical_power_W": {
+            "final_delta": -2169.0256367282127,
+            "peak_abs_delta": 2169.0258971283765,
+            "time_of_peak_s": 3.2,
+            "peak_percent_of_baseline": 2.0000002401345016
+          }
+        },
+        "rho=+0.0e+00|load_scale=1.000": {
+          "reactor_power_state": {
+            "final_delta": 0.0,
+            "peak_abs_delta": 0.0,
+            "time_of_peak_s": 0.0,
+            "peak_percent_of_baseline": 0.0
+          },
+          "fuel_temperature_K": {
+            "final_delta": 0.0,
+            "peak_abs_delta": 0.0,
+            "time_of_peak_s": 0.0,
+            "peak_percent_of_baseline": 0.0
+          },
+          "block_temperature_mean_K": {
+            "final_delta": 0.0,
+            "peak_abs_delta": 0.0,
+            "time_of_peak_s": 0.0,
+            "peak_percent_of_baseline": 0.0
+          },
+          "core_outlet_temperature_K": {
+            "final_delta": 0.0,
+            "peak_abs_delta": 0.0,
+            "time_of_peak_s": 0.0,
+            "peak_percent_of_baseline": 0.0
+          },
+          "shaft_speed_rad_s": {
+            "final_delta": 0.0,
+            "peak_abs_delta": 0.0,
+            "time_of_peak_s": 0.0,
+            "peak_percent_of_baseline": 0.0
+          },
+          "radiator_temperature_K": {
+            "final_delta": 0.0,
+            "peak_abs_delta": 0.0,
+            "time_of_peak_s": 0.0,
+            "peak_percent_of_baseline": 0.0
+          },
+          "generator_electrical_power_W": {
+            "final_delta": 0.0,
+            "peak_abs_delta": 0.0,
+            "time_of_peak_s": 0.0,
+            "peak_percent_of_baseline": 0.0
+          }
+        },
+        "rho=+0.0e+00|load_scale=1.020": {
+          "reactor_power_state": {
+            "final_delta": -3.4326250865301944e-05,
+            "peak_abs_delta": 3.4326250865301944e-05,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.003445520970428116
+          },
+          "fuel_temperature_K": {
+            "final_delta": 0.017250758496857088,
+            "peak_abs_delta": 0.017250758496857088,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.001622777021645158
+          },
+          "block_temperature_mean_K": {
+            "final_delta": 0.024127678935087715,
+            "peak_abs_delta": 0.024127678935087715,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.002509281246848817
+          },
+          "core_outlet_temperature_K": {
+            "final_delta": 0.7928330555920411,
+            "peak_abs_delta": 0.7928330555920411,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.08259940306460305
+          },
+          "shaft_speed_rad_s": {
+            "final_delta": -69.99206535991107,
+            "peak_abs_delta": 69.99206535991107,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 1.34674139940097
+          },
+          "radiator_temperature_K": {
+            "final_delta": -0.007758544183104732,
+            "peak_abs_delta": 0.007758544183104732,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.002526002149895951
+          },
+          "generator_electrical_power_W": {
+            "final_delta": 2169.0256366941467,
+            "peak_abs_delta": 2169.0260397182283,
+            "time_of_peak_s": 3.15,
+            "peak_percent_of_baseline": 2.0000003716127552
+          }
+        },
+        "rho=+1.0e-04|load_scale=0.980": {
+          "reactor_power_state": {
+            "final_delta": 0.03351460896805969,
+            "peak_abs_delta": 0.03351460896805969,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 3.36405185839488
+          },
+          "fuel_temperature_K": {
+            "final_delta": 0.3232431518354133,
+            "peak_abs_delta": 0.3232431518354133,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.030407448999893748
+          },
+          "block_temperature_mean_K": {
+            "final_delta": -0.017981097334654805,
+            "peak_abs_delta": 0.017981097334654805,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0018700360884692168
+          },
+          "core_outlet_temperature_K": {
+            "final_delta": -0.6725898027581252,
+            "peak_abs_delta": 0.6725898027581252,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0700721492668777
+          },
+          "shaft_speed_rad_s": {
+            "final_delta": 69.1346317553016,
+            "peak_abs_delta": 69.1346317553016,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 1.3302432245489022
+          },
+          "radiator_temperature_K": {
+            "final_delta": 0.007682325348525865,
+            "peak_abs_delta": 0.007682325348525865,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.002501187064041566
+          },
+          "generator_electrical_power_W": {
+            "final_delta": -2169.025636822582,
+            "peak_abs_delta": 2169.025637014289,
+            "time_of_peak_s": 4.85,
+            "peak_percent_of_baseline": 2.000000000290321
+          }
+        },
+        "rho=+1.0e-04|load_scale=1.000": {
+          "reactor_power_state": {
+            "final_delta": 0.03347860933012303,
+            "peak_abs_delta": 0.03347860933012303,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 3.3604383700496103
+          },
+          "fuel_temperature_K": {
+            "final_delta": 0.34037901875831267,
+            "peak_abs_delta": 0.34037901875831267,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.03201941818336569
+          },
+          "block_temperature_mean_K": {
+            "final_delta": 0.005998563793923495,
+            "peak_abs_delta": 0.005998563793923495,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0006238512903215485
+          },
+          "core_outlet_temperature_K": {
+            "final_delta": 0.11181614767667725,
+            "peak_abs_delta": 0.11181614767667725,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.011649296136095359
+          },
+          "shaft_speed_rad_s": {
+            "final_delta": 0.3343873721860291,
+            "peak_abs_delta": 0.3343873721860291,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.006434062421849328
+          },
+          "radiator_temperature_K": {
+            "final_delta": -7.959482559272146e-06,
+            "peak_abs_delta": 1.060499084815092e-05,
+            "time_of_peak_s": 4.0,
+            "peak_percent_of_baseline": 3.4532606399777078e-06
+          },
+          "generator_electrical_power_W": {
+            "final_delta": 0.0,
+            "peak_abs_delta": 0.0,
+            "time_of_peak_s": 0.0,
+            "peak_percent_of_baseline": 0.0
+          }
+        },
+        "rho=+1.0e-04|load_scale=1.020": {
+          "reactor_power_state": {
+            "final_delta": 0.03344239251779946,
+            "peak_abs_delta": 0.03344239251779946,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 3.356803082676323
+          },
+          "fuel_temperature_K": {
+            "final_delta": 0.3576300436409383,
+            "peak_abs_delta": 0.3576300436409383,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.03364222026389183
+          },
+          "block_temperature_mean_K": {
+            "final_delta": 0.030139439066374507,
+            "peak_abs_delta": 0.030139439066374507,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.003134504957698751
+          },
+          "core_outlet_temperature_K": {
+            "final_delta": 0.9050740589625548,
+            "peak_abs_delta": 0.9050740589625548,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.09429296176827423
+          },
+          "shaft_speed_rad_s": {
+            "final_delta": -69.65972507062452,
+            "peak_abs_delta": 69.65972507062452,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 1.340346725605168
+          },
+          "radiator_temperature_K": {
+            "final_delta": -0.0077682941272883,
+            "peak_abs_delta": 0.0077682941272883,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.002529176505727125
+          },
+          "generator_electrical_power_W": {
+            "final_delta": 2169.0256367408583,
+            "peak_abs_delta": 2169.025637225044,
+            "time_of_peak_s": 4.8,
+            "peak_percent_of_baseline": 2.000000000484653
+          }
+        }
+      },
+      "solver_comparison": {
+        "rho=-1.0e-04|load_scale=0.980": {
+          "generator_electrical_power_W": {
+            "max_abs_difference": 0.08991600543959066,
+            "max_relative_difference_percent": 8.451738223286003e-05
+          },
+          "shaft_speed_rad_s": {
+            "max_abs_difference": 0.003371450680788257,
+            "max_relative_difference_percent": 6.402744312269433e-05
+          },
+          "fuel_temperature_K": {
+            "max_abs_difference": 2.106015926983673e-06,
+            "max_relative_difference_percent": 1.98374246068296e-07
+          },
+          "core_outlet_temperature_K": {
+            "max_abs_difference": 8.008287920802104e-05,
+            "max_relative_difference_percent": 8.357100698830872e-06
+          }
+        },
+        "rho=-1.0e-04|load_scale=1.000": {
+          "generator_electrical_power_W": {
+            "max_abs_difference": 0.0,
+            "max_relative_difference_percent": 0.0
+          },
+          "shaft_speed_rad_s": {
+            "max_abs_difference": 0.003821224594503292,
+            "max_relative_difference_percent": 7.352986157380903e-05
+          },
+          "fuel_temperature_K": {
+            "max_abs_difference": 1.5206328498607036e-06,
+            "max_relative_difference_percent": 1.4333319847547465e-07
+          },
+          "core_outlet_temperature_K": {
+            "max_abs_difference": 7.728060109002399e-05,
+            "max_relative_difference_percent": 8.06055529386471e-06
+          }
+        },
+        "rho=-1.0e-04|load_scale=1.020": {
+          "generator_electrical_power_W": {
+            "max_abs_difference": 0.09166318411007524,
+            "max_relative_difference_percent": 8.294179906188174e-05
+          },
+          "shaft_speed_rad_s": {
+            "max_abs_difference": 0.004130202959458984,
+            "max_relative_difference_percent": 8.056040787489144e-05
+          },
+          "fuel_temperature_K": {
+            "max_abs_difference": 1.6501310255989665e-06,
+            "max_relative_difference_percent": 1.555386030289275e-07
+          },
+          "core_outlet_temperature_K": {
+            "max_abs_difference": 8.010654880763468e-05,
+            "max_relative_difference_percent": 8.350935340338164e-06
+          }
+        },
+        "rho=+0.0e+00|load_scale=0.980": {
+          "generator_electrical_power_W": {
+            "max_abs_difference": 0.09511302510509267,
+            "max_relative_difference_percent": 8.94023697223532e-05
+          },
+          "shaft_speed_rad_s": {
+            "max_abs_difference": 0.0046901099685783265,
+            "max_relative_difference_percent": 8.906483643618057e-05
+          },
+          "fuel_temperature_K": {
+            "max_abs_difference": 2.7475671231513843e-06,
+            "max_relative_difference_percent": 2.5893514278082776e-07
+          },
+          "core_outlet_temperature_K": {
+            "max_abs_difference": 0.00012883867691471096,
+            "max_relative_difference_percent": 1.3443984859945046e-05
+          }
+        },
+        "rho=+0.0e+00|load_scale=1.000": {
+          "generator_electrical_power_W": {
+            "max_abs_difference": 0.0,
+            "max_relative_difference_percent": 0.0
+          },
+          "shaft_speed_rad_s": {
+            "max_abs_difference": 0.008058124058152316,
+            "max_relative_difference_percent": 0.0001550488957367985
+          },
+          "fuel_temperature_K": {
+            "max_abs_difference": 5.286687155603431e-06,
+            "max_relative_difference_percent": 4.999027283844317e-07
+          },
+          "core_outlet_temperature_K": {
+            "max_abs_difference": 0.0001587523369153132,
+            "max_relative_difference_percent": 1.6547164549970935e-05
+          }
+        },
+        "rho=+0.0e+00|load_scale=1.020": {
+          "generator_electrical_power_W": {
+            "max_abs_difference": 0.0974839001573855,
+            "max_relative_difference_percent": 8.820869197759573e-05
+          },
+          "shaft_speed_rad_s": {
+            "max_abs_difference": 0.006284527679781604,
+            "max_relative_difference_percent": 0.00012257335620801727
+          },
+          "fuel_temperature_K": {
+            "max_abs_difference": 2.2367435121850576e-06,
+            "max_relative_difference_percent": 2.1079172759265266e-07
+          },
+          "core_outlet_temperature_K": {
+            "max_abs_difference": 0.0001384905756367516,
+            "max_relative_difference_percent": 1.4436222433817274e-05
+          }
+        },
+        "rho=+1.0e-04|load_scale=0.980": {
+          "generator_electrical_power_W": {
+            "max_abs_difference": 0.09755726222647354,
+            "max_relative_difference_percent": 9.169985343492161e-05
+          },
+          "shaft_speed_rad_s": {
+            "max_abs_difference": 0.0037581959795716102,
+            "max_relative_difference_percent": 7.136338308865185e-05
+          },
+          "fuel_temperature_K": {
+            "max_abs_difference": 1.2549157872854266e-06,
+            "max_relative_difference_percent": 1.182418485344272e-07
+          },
+          "core_outlet_temperature_K": {
+            "max_abs_difference": 8.99209306908233e-05,
+            "max_relative_difference_percent": 9.382246308626623e-06
+          }
+        },
+        "rho=+1.0e-04|load_scale=1.000": {
+          "generator_electrical_power_W": {
+            "max_abs_difference": 0.0,
+            "max_relative_difference_percent": 0.0
+          },
+          "shaft_speed_rad_s": {
+            "max_abs_difference": 0.004111625751647807,
+            "max_relative_difference_percent": 7.910805260210722e-05
+          },
+          "fuel_temperature_K": {
+            "max_abs_difference": 8.624440397397848e-07,
+            "max_relative_difference_percent": 8.12615129328155e-08
+          },
+          "core_outlet_temperature_K": {
+            "max_abs_difference": 8.791595223556214e-05,
+            "max_relative_difference_percent": 9.168394341779092e-06
+          }
+        },
+        "rho=+1.0e-04|load_scale=1.020": {
+          "generator_electrical_power_W": {
+            "max_abs_difference": 0.09967758414859418,
+            "max_relative_difference_percent": 9.017581501213644e-05
+          },
+          "shaft_speed_rad_s": {
+            "max_abs_difference": 0.004530307624008856,
+            "max_relative_difference_percent": 8.835337144068306e-05
+          },
+          "fuel_temperature_K": {
+            "max_abs_difference": 7.736321094853338e-07,
+            "max_relative_difference_percent": 7.289299697214844e-08
+          },
+          "core_outlet_temperature_K": {
+            "max_abs_difference": 8.915592957237095e-05,
+            "max_relative_difference_percent": 9.292837287938957e-06
+          }
+        }
+      }
+    },
+    {
+      "sample_id": "S7P_SYN_0073",
+      "forcing_profile": "fission_down",
+      "scenario_origin": "synthetic_gaussian_copula",
+      "split": "test",
+      "baseline_available": true,
+      "factorial_responses": {
+        "rho=-1.0e-04|load_scale=0.980": {
+          "reactor_power_state": {
+            "final_delta": -0.031667893837015515,
+            "peak_abs_delta": 0.031667893837015515,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 3.172516789020743
+          },
+          "fuel_temperature_K": {
+            "final_delta": -0.3421094895022634,
+            "peak_abs_delta": 0.3421094895022634,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.032141172869367365
+          },
+          "block_temperature_mean_K": {
+            "final_delta": -0.03397701504559336,
+            "peak_abs_delta": 0.03397701504559336,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.003548249353065798
+          },
+          "core_outlet_temperature_K": {
+            "final_delta": -0.9277461303826158,
+            "peak_abs_delta": 0.9277461303826158,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.10073021981002053
+          },
+          "shaft_speed_rad_s": {
+            "final_delta": 49.11892889748833,
+            "peak_abs_delta": 49.11892889748833,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.8125095305060072
+          },
+          "radiator_temperature_K": {
+            "final_delta": 0.007856680403619976,
+            "peak_abs_delta": 0.007856680403619976,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0025539179341801214
+          },
+          "generator_electrical_power_W": {
+            "final_delta": -2139.1613210408395,
+            "peak_abs_delta": 2139.1613210408395,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 1.9871447714393558
+          }
+        },
+        "rho=-1.0e-04|load_scale=1.000": {
+          "reactor_power_state": {
+            "final_delta": -0.03170026076038024,
+            "peak_abs_delta": 0.03170026076038024,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 3.175759335187912
+          },
+          "fuel_temperature_K": {
+            "final_delta": -0.32939878809384027,
+            "peak_abs_delta": 0.32939878809384027,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.030947002979916417
+          },
+          "block_temperature_mean_K": {
+            "final_delta": -0.0039015305801513023,
+            "peak_abs_delta": 0.0039015305801513023,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.00040744024566053593
+          },
+          "core_outlet_temperature_K": {
+            "final_delta": -0.0715158533612339,
+            "peak_abs_delta": 0.0715158533612339,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.007764847939605345
+          },
+          "shaft_speed_rad_s": {
+            "final_delta": -0.33080208901083097,
+            "peak_abs_delta": 0.33080208901083097,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.00547202180637006
+          },
+          "radiator_temperature_K": {
+            "final_delta": -3.082170246671012e-05,
+            "peak_abs_delta": 3.082170246671012e-05,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 1.0019002256401587e-05
+          },
+          "generator_electrical_power_W": {
+            "final_delta": 0.0,
+            "peak_abs_delta": 0.0,
+            "time_of_peak_s": 0.0,
+            "peak_percent_of_baseline": 0.0
+          }
+        },
+        "rho=-1.0e-04|load_scale=1.020": {
+          "reactor_power_state": {
+            "final_delta": -0.03173283831495666,
+            "peak_abs_delta": 0.03173283831495666,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 3.1790229825706793
+          },
+          "fuel_temperature_K": {
+            "final_delta": -0.3165981894287597,
+            "peak_abs_delta": 0.3165981894287597,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.029744387246794447
+          },
+          "block_temperature_mean_K": {
+            "final_delta": 0.026387217608544233,
+            "peak_abs_delta": 0.026387217608544233,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.002755640178605584
+          },
+          "core_outlet_temperature_K": {
+            "final_delta": 0.7944823580010052,
+            "peak_abs_delta": 0.7944823580010052,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.08626107933602463
+          },
+          "shaft_speed_rad_s": {
+            "final_delta": -50.57532118186646,
+            "peak_abs_delta": 50.57532118186646,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.8366007034565058
+          },
+          "radiator_temperature_K": {
+            "final_delta": -0.007953930732639947,
+            "peak_abs_delta": 0.007953930732639947,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.002585530440560626
+          },
+          "generator_electrical_power_W": {
+            "final_delta": 2139.1620905293094,
+            "peak_abs_delta": 2139.1620905293094,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 1.9871454862451885
+          }
+        },
+        "rho=+0.0e+00|load_scale=0.980": {
+          "reactor_power_state": {
+            "final_delta": 3.4095431047043157e-05,
+            "peak_abs_delta": 3.4095431047043157e-05,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0034157095505735605
+          },
+          "fuel_temperature_K": {
+            "final_delta": -0.012705459379048989,
+            "peak_abs_delta": 0.012705459379048989,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0011936774010007014
+          },
+          "block_temperature_mean_K": {
+            "final_delta": -0.030080873468591562,
+            "peak_abs_delta": 0.030080873468591562,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0031413718857103375
+          },
+          "core_outlet_temperature_K": {
+            "final_delta": -0.8564977403568719,
+            "peak_abs_delta": 0.8564977403568719,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.09299441175502662
+          },
+          "shaft_speed_rad_s": {
+            "final_delta": 49.44917763475769,
+            "peak_abs_delta": 49.44917763475769,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.8179723989457676
+          },
+          "radiator_temperature_K": {
+            "final_delta": 0.007887667722570768,
+            "peak_abs_delta": 0.007887667722570768,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0025639907722663094
+          },
+          "generator_electrical_power_W": {
+            "final_delta": -2139.166364869059,
+            "peak_abs_delta": 2139.166364869059,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 1.987149456834878
+          }
+        },
+        "rho=+0.0e+00|load_scale=1.000": {
+          "reactor_power_state": {
+            "final_delta": 0.0,
+            "peak_abs_delta": 0.0,
+            "time_of_peak_s": 0.0,
+            "peak_percent_of_baseline": 0.0
+          },
+          "fuel_temperature_K": {
+            "final_delta": 0.0,
+            "peak_abs_delta": 0.0,
+            "time_of_peak_s": 0.0,
+            "peak_percent_of_baseline": 0.0
+          },
+          "block_temperature_mean_K": {
+            "final_delta": 0.0,
+            "peak_abs_delta": 0.0,
+            "time_of_peak_s": 0.0,
+            "peak_percent_of_baseline": 0.0
+          },
+          "core_outlet_temperature_K": {
+            "final_delta": 0.0,
+            "peak_abs_delta": 0.0,
+            "time_of_peak_s": 0.0,
+            "peak_percent_of_baseline": 0.0
+          },
+          "shaft_speed_rad_s": {
+            "final_delta": 0.0,
+            "peak_abs_delta": 0.0,
+            "time_of_peak_s": 0.0,
+            "peak_percent_of_baseline": 0.0
+          },
+          "radiator_temperature_K": {
+            "final_delta": 0.0,
+            "peak_abs_delta": 0.0,
+            "time_of_peak_s": 0.0,
+            "peak_percent_of_baseline": 0.0
+          },
+          "generator_electrical_power_W": {
+            "final_delta": 0.0,
+            "peak_abs_delta": 0.0,
+            "time_of_peak_s": 0.0,
+            "peak_percent_of_baseline": 0.0
+          }
+        },
+        "rho=+0.0e+00|load_scale=1.020": {
+          "reactor_power_state": {
+            "final_delta": -3.430763235712231e-05,
+            "peak_abs_delta": 3.430763235712231e-05,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.003436968059975642
+          },
+          "fuel_temperature_K": {
+            "final_delta": 0.012799248522469497,
+            "peak_abs_delta": 0.012799248522469497,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0012024888872776071
+          },
+          "block_temperature_mean_K": {
+            "final_delta": 0.030295606286244947,
+            "peak_abs_delta": 0.030295606286244947,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0031637966213823266
+          },
+          "core_outlet_temperature_K": {
+            "final_delta": 0.866188094740437,
+            "peak_abs_delta": 0.866188094740437,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.09404654390101677
+          },
+          "shaft_speed_rad_s": {
+            "final_delta": -50.24266020959112,
+            "peak_abs_delta": 50.24266020959112,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.8310979326007895
+          },
+          "radiator_temperature_K": {
+            "final_delta": -0.007923682141552035,
+            "peak_abs_delta": 0.007923682141552035,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0025756977357419978
+          },
+          "generator_electrical_power_W": {
+            "final_delta": 2139.167020435809,
+            "peak_abs_delta": 2139.167020435809,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 1.9871500658146803
+          }
+        },
+        "rho=+1.0e-04|load_scale=0.980": {
+          "reactor_power_state": {
+            "final_delta": 0.0336204549152429,
+            "peak_abs_delta": 0.0336204549152429,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 3.368126033959674
+          },
+          "fuel_temperature_K": {
+            "final_delta": 0.3329391298300379,
+            "peak_abs_delta": 0.3329391298300379,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.03127961794457384
+          },
+          "block_temperature_mean_K": {
+            "final_delta": -0.02601235207271202,
+            "peak_abs_delta": 0.02601235207271202,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0027164926433315625
+          },
+          "core_outlet_temperature_K": {
+            "final_delta": -0.7817340403983053,
+            "peak_abs_delta": 0.7817340403983053,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.08487692822800727
+          },
+          "shaft_speed_rad_s": {
+            "final_delta": 49.79411932113908,
+            "peak_abs_delta": 49.79411932113908,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.8236783134260816
+          },
+          "radiator_temperature_K": {
+            "final_delta": 0.007919847182904505,
+            "peak_abs_delta": 0.007919847182904505,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0025744511316848624
+          },
+          "generator_electrical_power_W": {
+            "final_delta": -2139.1622956428473,
+            "peak_abs_delta": 2139.1622956428473,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 1.9871456767826157
+          }
+        },
+        "rho=+1.0e-04|load_scale=1.000": {
+          "reactor_power_state": {
+            "final_delta": 0.033584505947247156,
+            "peak_abs_delta": 0.033584505947247156,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 3.3645246354864615
+          },
+          "fuel_temperature_K": {
+            "final_delta": 0.34564287247712855,
+            "peak_abs_delta": 0.34564287247712855,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.03247313405867565
+          },
+          "block_temperature_mean_K": {
+            "final_delta": 0.004075448984167451,
+            "peak_abs_delta": 0.004075448984167451,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.00042560269647348844
+          },
+          "core_outlet_temperature_K": {
+            "final_delta": 0.07495546465509051,
+            "peak_abs_delta": 0.07495546465509051,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.008138304416915916
+          },
+          "shaft_speed_rad_s": {
+            "final_delta": 0.34691581083097844,
+            "peak_abs_delta": 0.34691581083097844,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.005738569812294959
+          },
+          "radiator_temperature_K": {
+            "final_delta": 3.164643334230277e-05,
+            "peak_abs_delta": 3.164643334230277e-05,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 1.0287091941337437e-05
+          },
+          "generator_electrical_power_W": {
+            "final_delta": 0.0,
+            "peak_abs_delta": 0.0,
+            "time_of_peak_s": 0.0,
+            "peak_percent_of_baseline": 0.0
+          }
+        },
+        "rho=+1.0e-04|load_scale=1.020": {
+          "reactor_power_state": {
+            "final_delta": 0.03354832625205739,
+            "peak_abs_delta": 0.03354832625205739,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 3.360900122564891
+          },
+          "fuel_temperature_K": {
+            "final_delta": 0.3584364588232347,
+            "peak_abs_delta": 0.3584364588232347,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.03367509098471016
+          },
+          "block_temperature_mean_K": {
+            "final_delta": 0.03437653846890498,
+            "peak_abs_delta": 0.03437653846890498,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.003589971933062829
+          },
+          "core_outlet_temperature_K": {
+            "final_delta": 0.9414233112033799,
+            "peak_abs_delta": 0.9414233112033799,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.10221522242586413
+          },
+          "shaft_speed_rad_s": {
+            "final_delta": -49.89503746243372,
+            "peak_abs_delta": 49.89503746243372,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.8253476688750568
+          },
+          "radiator_temperature_K": {
+            "final_delta": -0.007892154453827516,
+            "peak_abs_delta": 0.007892154453827516,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0025654492436351043
+          },
+          "generator_electrical_power_W": {
+            "final_delta": 2139.1631544366537,
+            "peak_abs_delta": 2139.1631544366537,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 1.9871464745474245
+          }
+        }
+      },
+      "solver_comparison": {
+        "rho=-1.0e-04|load_scale=0.980": {
+          "generator_electrical_power_W": {
+            "max_abs_difference": 0.02379897220816929,
+            "max_relative_difference_percent": 2.2223860008626065e-05
+          },
+          "shaft_speed_rad_s": {
+            "max_abs_difference": 0.0011734254130715271,
+            "max_relative_difference_percent": 1.9212997011254397e-05
+          },
+          "fuel_temperature_K": {
+            "max_abs_difference": 7.54264283386874e-06,
+            "max_relative_difference_percent": 7.102968015805812e-07
+          },
+          "core_outlet_temperature_K": {
+            "max_abs_difference": 0.00014215402393347176,
+            "max_relative_difference_percent": 1.5374344249878724e-05
+          }
+        },
+        "rho=-1.0e-04|load_scale=1.000": {
+          "generator_electrical_power_W": {
+            "max_abs_difference": 0.0,
+            "max_relative_difference_percent": 0.0
+          },
+          "shaft_speed_rad_s": {
+            "max_abs_difference": 0.0014941439821996028,
+            "max_relative_difference_percent": 2.4591719902930324e-05
+          },
+          "fuel_temperature_K": {
+            "max_abs_difference": 7.292879217857262e-06,
+            "max_relative_difference_percent": 6.867736152082632e-07
+          },
+          "core_outlet_temperature_K": {
+            "max_abs_difference": 0.00014991982345691213,
+            "max_relative_difference_percent": 1.6206803716024798e-05
+          }
+        },
+        "rho=-1.0e-04|load_scale=1.020": {
+          "generator_electrical_power_W": {
+            "max_abs_difference": 0.02352864899148699,
+            "max_relative_difference_percent": 2.174299700788245e-05
+          },
+          "shaft_speed_rad_s": {
+            "max_abs_difference": 0.001779072451427055,
+            "max_relative_difference_percent": 2.9489189332248682e-05
+          },
+          "fuel_temperature_K": {
+            "max_abs_difference": 6.9372115376609145e-06,
+            "max_relative_difference_percent": 6.532776151588685e-07
+          },
+          "core_outlet_temperature_K": {
+            "max_abs_difference": 0.0001539479673056121,
+            "max_relative_difference_percent": 1.6634589575830905e-05
+          }
+        },
+        "rho=+0.0e+00|load_scale=0.980": {
+          "generator_electrical_power_W": {
+            "max_abs_difference": 0.05626843581558205,
+            "max_relative_difference_percent": 5.261939816227265e-05
+          },
+          "shaft_speed_rad_s": {
+            "max_abs_difference": 0.00109020325999154,
+            "max_relative_difference_percent": 1.78874740096829e-05
+          },
+          "fuel_temperature_K": {
+            "max_abs_difference": 5.529955615202198e-06,
+            "max_relative_difference_percent": 5.206613739725494e-07
+          },
+          "core_outlet_temperature_K": {
+            "max_abs_difference": 8.909488565223e-05,
+            "max_relative_difference_percent": 9.635401359138553e-06
+          }
+        },
+        "rho=+0.0e+00|load_scale=1.000": {
+          "generator_electrical_power_W": {
+            "max_abs_difference": 0.0,
+            "max_relative_difference_percent": 0.0
+          },
+          "shaft_speed_rad_s": {
+            "max_abs_difference": 0.0020496495826591854,
+            "max_relative_difference_percent": 3.3904632956262835e-05
+          },
+          "fuel_temperature_K": {
+            "max_abs_difference": 9.157650083579938e-06,
+            "max_relative_difference_percent": 8.662092084237292e-07
+          },
+          "core_outlet_temperature_K": {
+            "max_abs_difference": 0.0003568777381133259,
+            "max_relative_difference_percent": 3.776373072373242e-05
+          }
+        },
+        "rho=+0.0e+00|load_scale=1.020": {
+          "generator_electrical_power_W": {
+            "max_abs_difference": 0.05272450025950093,
+            "max_relative_difference_percent": 4.865442449013162e-05
+          },
+          "shaft_speed_rad_s": {
+            "max_abs_difference": 0.0017188700230690301,
+            "max_relative_difference_percent": 2.867127352901997e-05
+          },
+          "fuel_temperature_K": {
+            "max_abs_difference": 4.919778575640521e-06,
+            "max_relative_difference_percent": 4.632077275595715e-07
+          },
+          "core_outlet_temperature_K": {
+            "max_abs_difference": 0.0001007958694572153,
+            "max_relative_difference_percent": 1.0890815528334497e-05
+          }
+        },
+        "rho=+1.0e-04|load_scale=0.980": {
+          "generator_electrical_power_W": {
+            "max_abs_difference": 0.01901805098168552,
+            "max_relative_difference_percent": 1.7759359479434908e-05
+          },
+          "shaft_speed_rad_s": {
+            "max_abs_difference": 0.0008565614725739579,
+            "max_relative_difference_percent": 1.3987015248023278e-05
+          },
+          "fuel_temperature_K": {
+            "max_abs_difference": 4.01533520744124e-06,
+            "max_relative_difference_percent": 3.7798036661683015e-07
+          },
+          "core_outlet_temperature_K": {
+            "max_abs_difference": 0.00010303042824943986,
+            "max_relative_difference_percent": 1.11419496384842e-05
+          }
+        },
+        "rho=+1.0e-04|load_scale=1.000": {
+          "generator_electrical_power_W": {
+            "max_abs_difference": 0.0,
+            "max_relative_difference_percent": 0.0
+          },
+          "shaft_speed_rad_s": {
+            "max_abs_difference": 0.0010984915807057405,
+            "max_relative_difference_percent": 1.808548226278883e-05
+          },
+          "fuel_temperature_K": {
+            "max_abs_difference": 3.8010550724720815e-06,
+            "max_relative_difference_percent": 3.5780784898082156e-07
+          },
+          "core_outlet_temperature_K": {
+            "max_abs_difference": 0.00010736649983300595,
+            "max_relative_difference_percent": 1.1605538387566359e-05
+          }
+        },
+        "rho=+1.0e-04|load_scale=1.020": {
+          "generator_electrical_power_W": {
+            "max_abs_difference": 0.018850544540327974,
+            "max_relative_difference_percent": 1.7419927143867614e-05
+          },
+          "shaft_speed_rad_s": {
+            "max_abs_difference": 0.0013555409886976122,
+            "max_relative_difference_percent": 2.2430619582635828e-05
+          },
+          "fuel_temperature_K": {
+            "max_abs_difference": 3.559140395736904e-06,
+            "max_relative_difference_percent": 3.350341528118468e-07
+          },
+          "core_outlet_temperature_K": {
+            "max_abs_difference": 0.00011085251946951757,
+            "max_relative_difference_percent": 1.1976828457640052e-05
+          }
+        }
+      }
+    },
+    {
+      "sample_id": "46",
+      "forcing_profile": "combined_same",
+      "scenario_origin": "original_stage6b",
+      "split": "test",
+      "baseline_available": true,
+      "factorial_responses": {
+        "rho=-1.0e-04|load_scale=0.980": {
+          "reactor_power_state": {
+            "final_delta": -0.0314621029250427,
+            "peak_abs_delta": 0.0314621029250427,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 3.1639817699346335
+          },
+          "fuel_temperature_K": {
+            "final_delta": -0.35094671207548345,
+            "peak_abs_delta": 0.35094671207548345,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.03290838051180876
+          },
+          "block_temperature_mean_K": {
+            "final_delta": -0.028402084598383226,
+            "peak_abs_delta": 0.028402084598383226,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0029601869606043427
+          },
+          "core_outlet_temperature_K": {
+            "final_delta": -0.9272553480554961,
+            "peak_abs_delta": 0.9272553480554961,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.09753584183969176
+          },
+          "shaft_speed_rad_s": {
+            "final_delta": 63.75529757101958,
+            "peak_abs_delta": 63.75529757101958,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 1.3668304250652195
+          },
+          "radiator_temperature_K": {
+            "final_delta": 0.0033353294759876917,
+            "peak_abs_delta": 0.0033353294759876917,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0010857670043563344
+          },
+          "generator_electrical_power_W": {
+            "final_delta": -2130.029457257304,
+            "peak_abs_delta": 2231.2925103460875,
+            "time_of_peak_s": 2.75,
+            "peak_percent_of_baseline": 2.000004221517522
+          }
+        },
+        "rho=-1.0e-04|load_scale=1.000": {
+          "reactor_power_state": {
+            "final_delta": -0.031490539477488255,
+            "peak_abs_delta": 0.031490539477488255,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 3.166841487663988
+          },
+          "fuel_temperature_K": {
+            "final_delta": -0.3391100027399716,
+            "peak_abs_delta": 0.3391100027399716,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.031798448657718845
+          },
+          "block_temperature_mean_K": {
+            "final_delta": -0.0034445382117382906,
+            "peak_abs_delta": 0.0034445382117382906,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0003590045323740609
+          },
+          "core_outlet_temperature_K": {
+            "final_delta": -0.08701667053321671,
+            "peak_abs_delta": 0.08701667053321671,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.00915308197719495
+          },
+          "shaft_speed_rad_s": {
+            "final_delta": -0.18650516480738588,
+            "peak_abs_delta": 0.18650516480738588,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.003998427478227537
+          },
+          "radiator_temperature_K": {
+            "final_delta": 8.803215962416289e-06,
+            "peak_abs_delta": 8.803215962416289e-06,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 2.8657562897542874e-06
+          },
+          "generator_electrical_power_W": {
+            "final_delta": 1.4936085790395737e-07,
+            "peak_abs_delta": 0.004693756200140342,
+            "time_of_peak_s": 2.65,
+            "peak_percent_of_baseline": 4.2072172413016914e-06
+          }
+        },
+        "rho=-1.0e-04|load_scale=1.020": {
+          "reactor_power_state": {
+            "final_delta": -0.03151918616482963,
+            "peak_abs_delta": 0.03151918616482963,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 3.169722337578346
+          },
+          "fuel_temperature_K": {
+            "final_delta": -0.32717670718352565,
+            "peak_abs_delta": 0.32717670718352565,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.03067945988415559
+          },
+          "block_temperature_mean_K": {
+            "final_delta": 0.02171691697208189,
+            "peak_abs_delta": 0.02171691697208189,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0022634301444529677
+          },
+          "core_outlet_temperature_K": {
+            "final_delta": 0.7659772717788655,
+            "peak_abs_delta": 0.7659772717788655,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.08057137463773423
+          },
+          "shaft_speed_rad_s": {
+            "final_delta": -65.24480828072865,
+            "peak_abs_delta": 65.24480828072865,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 1.3987635919400654
+          },
+          "radiator_temperature_K": {
+            "final_delta": -0.0033519513019086844,
+            "peak_abs_delta": 0.0033519513019086844,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0010911779930658754
+          },
+          "generator_electrical_power_W": {
+            "final_delta": 2130.0294568719983,
+            "peak_abs_delta": 2231.288507075413,
+            "time_of_peak_s": 2.1,
+            "peak_percent_of_baseline": 2.0000009495531064
+          }
+        },
+        "rho=+0.0e+00|load_scale=0.980": {
+          "reactor_power_state": {
+            "final_delta": 2.9958420386555495e-05,
+            "peak_abs_delta": 2.9958420386555495e-05,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.003012764155814007
+          },
+          "fuel_temperature_K": {
+            "final_delta": -0.011833671568865611,
+            "peak_abs_delta": 0.011833671568865611,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0011096470017825455
+          },
+          "block_temperature_mean_K": {
+            "final_delta": -0.024963626637713787,
+            "peak_abs_delta": 0.024963626637713787,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0026018161380507304
+          },
+          "core_outlet_temperature_K": {
+            "final_delta": -0.8405298509171644,
+            "peak_abs_delta": 0.8405298509171644,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.08841338771732772
+          },
+          "shaft_speed_rad_s": {
+            "final_delta": 63.94174813626887,
+            "peak_abs_delta": 63.94174813626887,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 1.3708276820001346
+          },
+          "radiator_temperature_K": {
+            "final_delta": 0.0033269054766833506,
+            "peak_abs_delta": 0.0033269054766833506,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0010830246964208745
+          },
+          "generator_electrical_power_W": {
+            "final_delta": -2130.0294572065177,
+            "peak_abs_delta": 2231.288234501073,
+            "time_of_peak_s": 3.3,
+            "peak_percent_of_baseline": 2.000000359005297
+          }
+        },
+        "rho=+0.0e+00|load_scale=1.000": {
+          "reactor_power_state": {
+            "final_delta": 0.0,
+            "peak_abs_delta": 0.0,
+            "time_of_peak_s": 0.0,
+            "peak_percent_of_baseline": 0.0
+          },
+          "fuel_temperature_K": {
+            "final_delta": 0.0,
+            "peak_abs_delta": 0.0,
+            "time_of_peak_s": 0.0,
+            "peak_percent_of_baseline": 0.0
+          },
+          "block_temperature_mean_K": {
+            "final_delta": 0.0,
+            "peak_abs_delta": 0.0,
+            "time_of_peak_s": 0.0,
+            "peak_percent_of_baseline": 0.0
+          },
+          "core_outlet_temperature_K": {
+            "final_delta": 0.0,
+            "peak_abs_delta": 0.0,
+            "time_of_peak_s": 0.0,
+            "peak_percent_of_baseline": 0.0
+          },
+          "shaft_speed_rad_s": {
+            "final_delta": 0.0,
+            "peak_abs_delta": 0.0,
+            "time_of_peak_s": 0.0,
+            "peak_percent_of_baseline": 0.0
+          },
+          "radiator_temperature_K": {
+            "final_delta": 0.0,
+            "peak_abs_delta": 0.0,
+            "time_of_peak_s": 0.0,
+            "peak_percent_of_baseline": 0.0
+          },
+          "generator_electrical_power_W": {
+            "final_delta": 0.0,
+            "peak_abs_delta": 0.0,
+            "time_of_peak_s": 0.0,
+            "peak_percent_of_baseline": 0.0
+          }
+        },
+        "rho=+0.0e+00|load_scale=1.020": {
+          "reactor_power_state": {
+            "final_delta": -3.017571701102728e-05,
+            "peak_abs_delta": 3.017571701102728e-05,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.003034616559009529
+          },
+          "fuel_temperature_K": {
+            "final_delta": 0.011930108986916821,
+            "peak_abs_delta": 0.011930108986916821,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.001118689967964041
+          },
+          "block_temperature_mean_K": {
+            "final_delta": 0.025166796921894274,
+            "peak_abs_delta": 0.025166796921894274,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.002622991415658614
+          },
+          "core_outlet_temperature_K": {
+            "final_delta": 0.8532808865232937,
+            "peak_abs_delta": 0.8532808865232937,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.08975463961172744
+          },
+          "shaft_speed_rad_s": {
+            "final_delta": -65.05778392796674,
+            "peak_abs_delta": 65.05778392796674,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 1.3947540337492603
+          },
+          "radiator_temperature_K": {
+            "final_delta": -0.0033610313250278523,
+            "peak_abs_delta": 0.0033610313250278523,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0010941338598168403
+          },
+          "generator_electrical_power_W": {
+            "final_delta": 2130.0294567849196,
+            "peak_abs_delta": 2231.2892395237723,
+            "time_of_peak_s": 2.7,
+            "peak_percent_of_baseline": 2.0000013035257633
+          }
+        },
+        "rho=+1.0e-04|load_scale=0.980": {
+          "reactor_power_state": {
+            "final_delta": 0.0333887659442772,
+            "peak_abs_delta": 0.0333887659442772,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 3.35773635411448
+          },
+          "fuel_temperature_K": {
+            "final_delta": 0.3439451542922143,
+            "peak_abs_delta": 0.3439451542922143,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.03225184229737557
+          },
+          "block_temperature_mean_K": {
+            "final_delta": -0.021373902622713103,
+            "peak_abs_delta": 0.021373902622713103,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.002227679719135262
+          },
+          "core_outlet_temperature_K": {
+            "final_delta": -0.7495692807993919,
+            "peak_abs_delta": 0.7495692807993919,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.07884545607987734
+          },
+          "shaft_speed_rad_s": {
+            "final_delta": 64.13756592318987,
+            "peak_abs_delta": 64.13756592318987,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 1.3750257599501967
+          },
+          "radiator_temperature_K": {
+            "final_delta": 0.003318085575301666,
+            "peak_abs_delta": 0.003318085575301666,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0010801535084405405
+          },
+          "generator_electrical_power_W": {
+            "final_delta": -2130.0294575505977,
+            "peak_abs_delta": 2231.29232116777,
+            "time_of_peak_s": 2.75,
+            "peak_percent_of_baseline": 2.0000040519487934
+          }
+        },
+        "rho=+1.0e-04|load_scale=1.000": {
+          "reactor_power_state": {
+            "final_delta": 0.03335717083004097,
+            "peak_abs_delta": 0.03335717083004097,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 3.3545589960815287
+          },
+          "fuel_temperature_K": {
+            "final_delta": 0.3557756249765589,
+            "peak_abs_delta": 0.3557756249765589,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.033361189151237744
+          },
+          "block_temperature_mean_K": {
+            "final_delta": 0.003595860533096129,
+            "peak_abs_delta": 0.003595860533096129,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.00037477599312653515
+          },
+          "core_outlet_temperature_K": {
+            "final_delta": 0.09125451575118859,
+            "peak_abs_delta": 0.09125451575118859,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.00959885109762979
+          },
+          "shaft_speed_rad_s": {
+            "final_delta": 0.19589739654475125,
+            "peak_abs_delta": 0.19589739654475125,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.004199784676562214
+          },
+          "radiator_temperature_K": {
+            "final_delta": -9.116413593801553e-06,
+            "peak_abs_delta": 9.116413593801553e-06,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 2.967713129835274e-06
+          },
+          "generator_electrical_power_W": {
+            "final_delta": -1.5209661796689034e-07,
+            "peak_abs_delta": 0.004521708164247684,
+            "time_of_peak_s": 2.65,
+            "peak_percent_of_baseline": 4.0530031253409945e-06
+          }
+        },
+        "rho=+1.0e-04|load_scale=1.020": {
+          "reactor_power_state": {
+            "final_delta": 0.033325345129459616,
+            "peak_abs_delta": 0.033325345129459616,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 3.3513584491665713
+          },
+          "fuel_temperature_K": {
+            "final_delta": 0.3677026723769359,
+            "peak_abs_delta": 0.3677026723769359,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0344795920332957
+          },
+          "block_temperature_mean_K": {
+            "final_delta": 0.028769653787890093,
+            "peak_abs_delta": 0.028769653787890093,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0029984965965794454
+          },
+          "core_outlet_temperature_K": {
+            "final_delta": 0.9448435068266008,
+            "peak_abs_delta": 0.9448435068266008,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.09938589951339222
+          },
+          "shaft_speed_rad_s": {
+            "final_delta": -64.86222441757764,
+            "peak_abs_delta": 64.86222441757764,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 1.3905614929111765
+          },
+          "radiator_temperature_K": {
+            "final_delta": -0.0033705599104791872,
+            "peak_abs_delta": 0.0033705599104791872,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.001097235749376997
+          },
+          "generator_electrical_power_W": {
+            "final_delta": 2130.029456554592,
+            "peak_abs_delta": 2231.2885144970787,
+            "time_of_peak_s": 2.1,
+            "peak_percent_of_baseline": 2.0000009562054686
+          }
+        }
+      },
+      "solver_comparison": {
+        "rho=-1.0e-04|load_scale=0.980": {
+          "generator_electrical_power_W": {
+            "max_abs_difference": 0.0500308715418214,
+            "max_relative_difference_percent": 4.766804769915138e-05
+          },
+          "shaft_speed_rad_s": {
+            "max_abs_difference": 0.00018503258434066083,
+            "max_relative_difference_percent": 3.71726920458346e-06
+          },
+          "fuel_temperature_K": {
+            "max_abs_difference": 7.603193807881325e-08,
+            "max_relative_difference_percent": 7.1466049212165135e-09
+          },
+          "core_outlet_temperature_K": {
+            "max_abs_difference": 1.535151545795088e-05,
+            "max_relative_difference_percent": 1.6155779462694548e-06
+          }
+        },
+        "rho=-1.0e-04|load_scale=1.000": {
+          "generator_electrical_power_W": {
+            "max_abs_difference": 0.052985083355451934,
+            "max_relative_difference_percent": 4.807718016691684e-05
+          },
+          "shaft_speed_rad_s": {
+            "max_abs_difference": 0.00023794791923137382,
+            "max_relative_difference_percent": 4.924717001383669e-06
+          },
+          "fuel_temperature_K": {
+            "max_abs_difference": 1.2313853403611574e-07,
+            "max_relative_difference_percent": 1.1573339470515244e-08
+          },
+          "core_outlet_temperature_K": {
+            "max_abs_difference": 0.0001533588424535992,
+            "max_relative_difference_percent": 1.6135573428013532e-05
+          }
+        },
+        "rho=-1.0e-04|load_scale=1.020": {
+          "generator_electrical_power_W": {
+            "max_abs_difference": 0.06745785553357564,
+            "max_relative_difference_percent": 6.005739013964904e-05
+          },
+          "shaft_speed_rad_s": {
+            "max_abs_difference": 0.0005162325669516576,
+            "max_relative_difference_percent": 1.1224353855764309e-05
+          },
+          "fuel_temperature_K": {
+            "max_abs_difference": 2.4893438421713654e-07,
+            "max_relative_difference_percent": 2.339629848586831e-08
+          },
+          "core_outlet_temperature_K": {
+            "max_abs_difference": 1.4404733860828856e-05,
+            "max_relative_difference_percent": 1.5159358568900171e-06
+          }
+        },
+        "rho=+0.0e+00|load_scale=0.980": {
+          "generator_electrical_power_W": {
+            "max_abs_difference": 0.04991176654584706,
+            "max_relative_difference_percent": 4.732723538609155e-05
+          },
+          "shaft_speed_rad_s": {
+            "max_abs_difference": 0.0007531105129601201,
+            "max_relative_difference_percent": 1.5927367791443163e-05
+          },
+          "fuel_temperature_K": {
+            "max_abs_difference": 4.66337269244832e-07,
+            "max_relative_difference_percent": 4.3823517503578475e-08
+          },
+          "core_outlet_temperature_K": {
+            "max_abs_difference": 1.0661561759661708e-05,
+            "max_relative_difference_percent": 1.126237280712693e-06
+          }
+        },
+        "rho=+0.0e+00|load_scale=1.000": {
+          "generator_electrical_power_W": {
+            "max_abs_difference": 0.053148248422075994,
+            "max_relative_difference_percent": 4.8225231560759974e-05
+          },
+          "shaft_speed_rad_s": {
+            "max_abs_difference": 0.0008389752538278117,
+            "max_relative_difference_percent": 1.7986531946981703e-05
+          },
+          "fuel_temperature_K": {
+            "max_abs_difference": 4.0501549847249407e-07,
+            "max_relative_difference_percent": 3.797842714664326e-08
+          },
+          "core_outlet_temperature_K": {
+            "max_abs_difference": 0.00041532415502842923,
+            "max_relative_difference_percent": 4.370819296597321e-05
+          }
+        },
+        "rho=+0.0e+00|load_scale=1.020": {
+          "generator_electrical_power_W": {
+            "max_abs_difference": 0.06756829355435912,
+            "max_relative_difference_percent": 6.015571250670168e-05
+          },
+          "shaft_speed_rad_s": {
+            "max_abs_difference": 0.0006886852461320814,
+            "max_relative_difference_percent": 1.497335266719171e-05
+          },
+          "fuel_temperature_K": {
+            "max_abs_difference": 3.0988803700893186e-07,
+            "max_relative_difference_percent": 2.9121060996376174e-08
+          },
+          "core_outlet_temperature_K": {
+            "max_abs_difference": 8.033310109567537e-06,
+            "max_relative_difference_percent": 8.45414790202899e-07
+          }
+        },
+        "rho=+1.0e-04|load_scale=0.980": {
+          "generator_electrical_power_W": {
+            "max_abs_difference": 0.050267770333448425,
+            "max_relative_difference_percent": 4.799388756780893e-05
+          },
+          "shaft_speed_rad_s": {
+            "max_abs_difference": 0.00018026472207566258,
+            "max_relative_difference_percent": 3.6213142683972593e-06
+          },
+          "fuel_temperature_K": {
+            "max_abs_difference": 7.067160368023906e-08,
+            "max_relative_difference_percent": 6.624761281110041e-09
+          },
+          "core_outlet_temperature_K": {
+            "max_abs_difference": 1.5823675653336977e-05,
+            "max_relative_difference_percent": 1.6652654428035367e-06
+          }
+        },
+        "rho=+1.0e-04|load_scale=1.000": {
+          "generator_electrical_power_W": {
+            "max_abs_difference": 0.05330563306051772,
+            "max_relative_difference_percent": 4.83680379603218e-05
+          },
+          "shaft_speed_rad_s": {
+            "max_abs_difference": 0.0002534028744776151,
+            "max_relative_difference_percent": 5.2919056203890555e-06
+          },
+          "fuel_temperature_K": {
+            "max_abs_difference": 1.1539418665051926e-07,
+            "max_relative_difference_percent": 1.0816939510435265e-08
+          },
+          "core_outlet_temperature_K": {
+            "max_abs_difference": 0.00014929296492027788,
+            "max_relative_difference_percent": 1.57077772008146e-05
+          }
+        },
+        "rho=+1.0e-04|load_scale=1.020": {
+          "generator_electrical_power_W": {
+            "max_abs_difference": 0.06827125918061938,
+            "max_relative_difference_percent": 6.078155928516061e-05
+          },
+          "shaft_speed_rad_s": {
+            "max_abs_difference": 0.0005082382685941411,
+            "max_relative_difference_percent": 1.1049616095444193e-05
+          },
+          "fuel_temperature_K": {
+            "max_abs_difference": 2.1301570996001828e-07,
+            "max_relative_difference_percent": 1.996766349484197e-08
+          },
+          "core_outlet_temperature_K": {
+            "max_abs_difference": 1.4896225252414297e-05,
+            "max_relative_difference_percent": 1.5676577477616268e-06
+          }
+        }
+      }
+    },
+    {
+      "sample_id": "S7P_SYN_0085",
+      "forcing_profile": "combined_opposite",
+      "scenario_origin": "synthetic_gaussian_copula",
+      "split": "test",
+      "baseline_available": true,
+      "factorial_responses": {
+        "rho=-1.0e-04|load_scale=0.980": {
+          "reactor_power_state": {
+            "final_delta": -0.0315750258802594,
+            "peak_abs_delta": 0.0315750258802594,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 3.169604818301801
+          },
+          "fuel_temperature_K": {
+            "final_delta": -0.3268610223572068,
+            "peak_abs_delta": 0.3268610223572068,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.030757486642464773
+          },
+          "block_temperature_mean_K": {
+            "final_delta": -0.038803030219696666,
+            "peak_abs_delta": 0.038803030219696666,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.004033002229459072
+          },
+          "core_outlet_temperature_K": {
+            "final_delta": -0.668714613594716,
+            "peak_abs_delta": 0.668714613594716,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.06907170173960016
+          },
+          "shaft_speed_rad_s": {
+            "final_delta": 87.728463318178,
+            "peak_abs_delta": 87.728463318178,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 1.8324529433435872
+          },
+          "radiator_temperature_K": {
+            "final_delta": 0.005049218426222524,
+            "peak_abs_delta": 0.005049218426222524,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.001644832559094241
+          },
+          "generator_electrical_power_W": {
+            "final_delta": -2075.043458214481,
+            "peak_abs_delta": 2126.7282345895073,
+            "time_of_peak_s": 3.1706772168,
+            "peak_percent_of_baseline": 1.999882403924415
+          }
+        },
+        "rho=-1.0e-04|load_scale=1.000": {
+          "reactor_power_state": {
+            "final_delta": -0.03160944257434839,
+            "peak_abs_delta": 0.03160944257434839,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 3.1730596791094587
+          },
+          "fuel_temperature_K": {
+            "final_delta": -0.3137584711873842,
+            "peak_abs_delta": 0.3137584711873842,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.029524542011496773
+          },
+          "block_temperature_mean_K": {
+            "final_delta": -0.006867706797265782,
+            "peak_abs_delta": 0.006867706797265782,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0007137967490638067
+          },
+          "core_outlet_temperature_K": {
+            "final_delta": -0.08095150456279043,
+            "peak_abs_delta": 0.08095150456279043,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.008361501401136905
+          },
+          "shaft_speed_rad_s": {
+            "final_delta": -0.2844670217064049,
+            "peak_abs_delta": 0.2844670217064049,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.005941884896803775
+          },
+          "radiator_temperature_K": {
+            "final_delta": 5.124152153257455e-06,
+            "peak_abs_delta": 5.323532320744562e-06,
+            "time_of_peak_s": 4.55,
+            "peak_percent_of_baseline": 1.7342269244132016e-06
+          },
+          "generator_electrical_power_W": {
+            "final_delta": 4.850263940170407e-05,
+            "peak_abs_delta": 0.008011643978534266,
+            "time_of_peak_s": 0.09999999999999998,
+            "peak_percent_of_baseline": 7.686773738710012e-06
+          }
+        },
+        "rho=-1.0e-04|load_scale=1.020": {
+          "reactor_power_state": {
+            "final_delta": -0.03164414414143979,
+            "peak_abs_delta": 0.03164414414143979,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 3.176543136404874
+          },
+          "fuel_temperature_K": {
+            "final_delta": -0.300535211867782,
+            "peak_abs_delta": 0.300535211867782,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.02828023879369664
+          },
+          "block_temperature_mean_K": {
+            "final_delta": 0.025364321155620928,
+            "peak_abs_delta": 0.025364321155620928,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0026362467876905617
+          },
+          "core_outlet_temperature_K": {
+            "final_delta": 0.5174828321750056,
+            "peak_abs_delta": 0.5174828321750056,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.05345093274874707
+          },
+          "shaft_speed_rad_s": {
+            "final_delta": -90.39048105592792,
+            "peak_abs_delta": 90.39048105592792,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 1.8880565872952753
+          },
+          "radiator_temperature_K": {
+            "final_delta": -0.005113846452559301,
+            "peak_abs_delta": 0.005113846452559301,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0016658857742605057
+          },
+          "generator_electrical_power_W": {
+            "final_delta": 2075.0435470881494,
+            "peak_abs_delta": 2126.7281492526818,
+            "time_of_peak_s": 3.1706772168,
+            "peak_percent_of_baseline": 1.999882323677389
+          }
+        },
+        "rho=+0.0e+00|load_scale=0.980": {
+          "reactor_power_state": {
+            "final_delta": 3.626598447281637e-05,
+            "peak_abs_delta": 3.626598447281637e-05,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.003640498651098896
+          },
+          "fuel_temperature_K": {
+            "final_delta": -0.013099722610604658,
+            "peak_abs_delta": 0.013099722610604658,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0012326784647187007
+          },
+          "block_temperature_mean_K": {
+            "final_delta": -0.03194522378180409,
+            "peak_abs_delta": 0.03194522378180409,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0033202344766153683
+          },
+          "core_outlet_temperature_K": {
+            "final_delta": -0.5880060404994083,
+            "peak_abs_delta": 0.5880060404994083,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.06073529279124357
+          },
+          "shaft_speed_rad_s": {
+            "final_delta": 88.0131293740751,
+            "peak_abs_delta": 88.0131293740751,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 1.8383989856230099
+          },
+          "radiator_temperature_K": {
+            "final_delta": 0.00504470939301882,
+            "peak_abs_delta": 0.00504470939301882,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.001643363697183857
+          },
+          "generator_electrical_power_W": {
+            "final_delta": -2075.0434807373967,
+            "peak_abs_delta": 2126.722327458323,
+            "time_of_peak_s": 3.1706772168,
+            "peak_percent_of_baseline": 1.999876849116085
+          }
+        },
+        "rho=+0.0e+00|load_scale=1.000": {
+          "reactor_power_state": {
+            "final_delta": 0.0,
+            "peak_abs_delta": 0.0,
+            "time_of_peak_s": 0.0,
+            "peak_percent_of_baseline": 0.0
+          },
+          "fuel_temperature_K": {
+            "final_delta": 0.0,
+            "peak_abs_delta": 0.0,
+            "time_of_peak_s": 0.0,
+            "peak_percent_of_baseline": 0.0
+          },
+          "block_temperature_mean_K": {
+            "final_delta": 0.0,
+            "peak_abs_delta": 0.0,
+            "time_of_peak_s": 0.0,
+            "peak_percent_of_baseline": 0.0
+          },
+          "core_outlet_temperature_K": {
+            "final_delta": 0.0,
+            "peak_abs_delta": 0.0,
+            "time_of_peak_s": 0.0,
+            "peak_percent_of_baseline": 0.0
+          },
+          "shaft_speed_rad_s": {
+            "final_delta": 0.0,
+            "peak_abs_delta": 0.0,
+            "time_of_peak_s": 0.0,
+            "peak_percent_of_baseline": 0.0
+          },
+          "radiator_temperature_K": {
+            "final_delta": 0.0,
+            "peak_abs_delta": 0.0,
+            "time_of_peak_s": 0.0,
+            "peak_percent_of_baseline": 0.0
+          },
+          "generator_electrical_power_W": {
+            "final_delta": 0.0,
+            "peak_abs_delta": 0.0,
+            "time_of_peak_s": 0.0,
+            "peak_percent_of_baseline": 0.0
+          }
+        },
+        "rho=+0.0e+00|load_scale=1.020": {
+          "reactor_power_state": {
+            "final_delta": -3.6552789046351286e-05,
+            "peak_abs_delta": 3.6552789046351286e-05,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0036692890363113936
+          },
+          "fuel_temperature_K": {
+            "final_delta": 0.013220609995869381,
+            "peak_abs_delta": 0.013220609995869381,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0012440539175356438
+          },
+          "block_temperature_mean_K": {
+            "final_delta": 0.03223997676900581,
+            "peak_abs_delta": 0.03223997676900581,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0033508696988594506
+          },
+          "core_outlet_temperature_K": {
+            "final_delta": 0.5986534515516269,
+            "peak_abs_delta": 0.5986534515516269,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.06183506657447882
+          },
+          "shaft_speed_rad_s": {
+            "final_delta": -90.10392750578649,
+            "peak_abs_delta": 90.10392750578649,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 1.882071119449135
+          },
+          "radiator_temperature_K": {
+            "final_delta": -0.005119242530724932,
+            "peak_abs_delta": 0.005119242530724932,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0016676435997909193
+          },
+          "generator_electrical_power_W": {
+            "final_delta": 2075.043500560947,
+            "peak_abs_delta": 2126.7275713800627,
+            "time_of_peak_s": 3.1706772168,
+            "peak_percent_of_baseline": 1.9998817802712012
+          }
+        },
+        "rho=+1.0e-04|load_scale=0.980": {
+          "reactor_power_state": {
+            "final_delta": 0.03352592430728629,
+            "peak_abs_delta": 0.03352592430728629,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 3.3654424108906893
+          },
+          "fuel_temperature_K": {
+            "final_delta": 0.31614523878943146,
+            "peak_abs_delta": 0.31614523878943146,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.029749135852968667
+          },
+          "block_temperature_mean_K": {
+            "final_delta": -0.024781458115285204,
+            "peak_abs_delta": 0.024781458115285204,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0025756667781440382
+          },
+          "core_outlet_temperature_K": {
+            "final_delta": -0.5033428872808372,
+            "peak_abs_delta": 0.5033428872808372,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.05199041426075676
+          },
+          "shaft_speed_rad_s": {
+            "final_delta": 88.31079791744287,
+            "peak_abs_delta": 88.31079791744287,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 1.8446166210152628
+          },
+          "radiator_temperature_K": {
+            "final_delta": 0.0050399897272654925,
+            "peak_abs_delta": 0.0050399897272654925,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0016418262196489578
+          },
+          "generator_electrical_power_W": {
+            "final_delta": -2075.043529097791,
+            "peak_abs_delta": 2126.723880732432,
+            "time_of_peak_s": 3.1706772168,
+            "peak_percent_of_baseline": 1.9998783097472594
+          }
+        },
+        "rho=+1.0e-04|load_scale=1.000": {
+          "reactor_power_state": {
+            "final_delta": 0.03348767698947541,
+            "peak_abs_delta": 0.03348767698947541,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 3.3616030194906563
+          },
+          "fuel_temperature_K": {
+            "final_delta": 0.32924209771454116,
+            "peak_abs_delta": 0.32924209771454116,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.030981544846069967
+          },
+          "block_temperature_mean_K": {
+            "final_delta": 0.007172211492502356,
+            "peak_abs_delta": 0.007172211492502356,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0007454455174155753
+          },
+          "core_outlet_temperature_K": {
+            "final_delta": 0.08489143255155795,
+            "peak_abs_delta": 0.08489143255155795,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.008768457560585495
+          },
+          "shaft_speed_rad_s": {
+            "final_delta": 0.29949076311459066,
+            "peak_abs_delta": 0.29949076311459066,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0062556975195510196
+          },
+          "radiator_temperature_K": {
+            "final_delta": -5.026958433518303e-06,
+            "peak_abs_delta": 5.261819580937299e-06,
+            "time_of_peak_s": 4.5,
+            "peak_percent_of_baseline": 1.7141273338811258e-06
+          },
+          "generator_electrical_power_W": {
+            "final_delta": -3.8794794818386436e-05,
+            "peak_abs_delta": 0.019438032191828825,
+            "time_of_peak_s": 0.09999999999999998,
+            "peak_percent_of_baseline": 1.864982465330234e-05
+          }
+        },
+        "rho=+1.0e-04|load_scale=1.020": {
+          "reactor_power_state": {
+            "final_delta": 0.03344911570509712,
+            "peak_abs_delta": 0.03344911570509712,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 3.3577321110952414
+          },
+          "fuel_temperature_K": {
+            "final_delta": 0.34245968986556363,
+            "peak_abs_delta": 0.34245968986556363,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.03222531478565713
+          },
+          "block_temperature_mean_K": {
+            "final_delta": 0.039422856464170764,
+            "peak_abs_delta": 0.039422856464170764,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.004097424018471117
+          },
+          "core_outlet_temperature_K": {
+            "final_delta": 0.6838048915230956,
+            "peak_abs_delta": 0.6838048915230956,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.07063038036729412
+          },
+          "shaft_speed_rad_s": {
+            "final_delta": -89.80485686485372,
+            "peak_abs_delta": 89.80485686485372,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 1.8758241973497787
+          },
+          "radiator_temperature_K": {
+            "final_delta": -0.005124952211644995,
+            "peak_abs_delta": 0.005124952211644995,
+            "time_of_peak_s": 5.0,
+            "peak_percent_of_baseline": 0.0016695035845027285
+          },
+          "generator_electrical_power_W": {
+            "final_delta": 2075.0434600560548,
+            "peak_abs_delta": 2126.7282551777025,
+            "time_of_peak_s": 3.1706772168,
+            "peak_percent_of_baseline": 1.999882423284655
+          }
+        }
+      },
+      "solver_comparison": {
+        "rho=-1.0e-04|load_scale=0.980": {
+          "generator_electrical_power_W": {
+            "max_abs_difference": 0.08656055649043992,
+            "max_relative_difference_percent": 8.343516596538982e-05
+          },
+          "shaft_speed_rad_s": {
+            "max_abs_difference": 0.0002865370415747748,
+            "max_relative_difference_percent": 5.341636653652549e-06
+          },
+          "fuel_temperature_K": {
+            "max_abs_difference": 1.0396706784376875e-07,
+            "max_relative_difference_percent": 9.837703349357184e-09
+          },
+          "core_outlet_temperature_K": {
+            "max_abs_difference": 7.2425399366693455e-06,
+            "max_relative_difference_percent": 7.509856241034862e-07
+          }
+        },
+        "rho=-1.0e-04|load_scale=1.000": {
+          "generator_electrical_power_W": {
+            "max_abs_difference": 0.07811494155612309,
+            "max_relative_difference_percent": 7.384638879733349e-05
+          },
+          "shaft_speed_rad_s": {
+            "max_abs_difference": 0.0002447244032737217,
+            "max_relative_difference_percent": 4.600340942923726e-06
+          },
+          "fuel_temperature_K": {
+            "max_abs_difference": 2.76022547041066e-08,
+            "max_relative_difference_percent": 2.6121112204390113e-09
+          },
+          "core_outlet_temperature_K": {
+            "max_abs_difference": 3.6151019457975053e-06,
+            "max_relative_difference_percent": 3.7452845980659917e-07
+          }
+        },
+        "rho=-1.0e-04|load_scale=1.020": {
+          "generator_electrical_power_W": {
+            "max_abs_difference": 0.08315820444840938,
+            "max_relative_difference_percent": 7.707268105153262e-05
+          },
+          "shaft_speed_rad_s": {
+            "max_abs_difference": 0.0002736798260229989,
+            "max_relative_difference_percent": 5.188506526203014e-06
+          },
+          "fuel_temperature_K": {
+            "max_abs_difference": 2.8873728297185153e-08,
+            "max_relative_difference_percent": 2.732435827013956e-09
+          },
+          "core_outlet_temperature_K": {
+            "max_abs_difference": 3.838585030280228e-06,
+            "max_relative_difference_percent": 3.975650036115724e-07
+          }
+        },
+        "rho=+0.0e+00|load_scale=0.980": {
+          "generator_electrical_power_W": {
+            "max_abs_difference": 0.07846772177435923,
+            "max_relative_difference_percent": 7.563453916711955e-05
+          },
+          "shaft_speed_rad_s": {
+            "max_abs_difference": 0.0005471936347021256,
+            "max_relative_difference_percent": 1.0827410785659616e-05
+          },
+          "fuel_temperature_K": {
+            "max_abs_difference": 1.7256024875678122e-07,
+            "max_relative_difference_percent": 1.62380480038201e-08
+          },
+          "core_outlet_temperature_K": {
+            "max_abs_difference": 7.665551493118983e-06,
+            "max_relative_difference_percent": 7.948079704934055e-07
+          }
+        },
+        "rho=+0.0e+00|load_scale=1.000": {
+          "generator_electrical_power_W": {
+            "max_abs_difference": 0.08137320331297815,
+            "max_relative_difference_percent": 7.692660465586153e-05
+          },
+          "shaft_speed_rad_s": {
+            "max_abs_difference": 0.001400620738422731,
+            "max_relative_difference_percent": 2.92558509140856e-05
+          },
+          "fuel_temperature_K": {
+            "max_abs_difference": 8.252995939983521e-07,
+            "max_relative_difference_percent": 7.81012405065683e-08
+          },
+          "core_outlet_temperature_K": {
+            "max_abs_difference": 1.7425448049834813e-05,
+            "max_relative_difference_percent": 1.8052104703217494e-06
+          }
+        },
+        "rho=+0.0e+00|load_scale=1.020": {
+          "generator_electrical_power_W": {
+            "max_abs_difference": 0.08596272584691178,
+            "max_relative_difference_percent": 7.967196759919084e-05
+          },
+          "shaft_speed_rad_s": {
+            "max_abs_difference": 0.0002887564533011755,
+            "max_relative_difference_percent": 5.474228555575925e-06
+          },
+          "fuel_temperature_K": {
+            "max_abs_difference": 3.8995722206891514e-08,
+            "max_relative_difference_percent": 3.6696476193807707e-09
+          },
+          "core_outlet_temperature_K": {
+            "max_abs_difference": 5.3963055961503414e-06,
+            "max_relative_difference_percent": 5.595196149092353e-07
+          }
+        },
+        "rho=+1.0e-04|load_scale=0.980": {
+          "generator_electrical_power_W": {
+            "max_abs_difference": 0.076290862809401,
+            "max_relative_difference_percent": 7.359379577242523e-05
+          },
+          "shaft_speed_rad_s": {
+            "max_abs_difference": 0.0004084765150764724,
+            "max_relative_difference_percent": 7.623984046537333e-06
+          },
+          "fuel_temperature_K": {
+            "max_abs_difference": 1.1015845302608795e-07,
+            "max_relative_difference_percent": 1.0362781904905363e-08
+          },
+          "core_outlet_temperature_K": {
+            "max_abs_difference": 4.62139496448799e-06,
+            "max_relative_difference_percent": 4.788751493516588e-07
+          }
+        },
+        "rho=+1.0e-04|load_scale=1.000": {
+          "generator_electrical_power_W": {
+            "max_abs_difference": 0.08291920904594008,
+            "max_relative_difference_percent": 7.838812986513638e-05
+          },
+          "shaft_speed_rad_s": {
+            "max_abs_difference": 0.00025324129819637164,
+            "max_relative_difference_percent": 4.760256613216967e-06
+          },
+          "fuel_temperature_K": {
+            "max_abs_difference": 4.0013674151850864e-08,
+            "max_relative_difference_percent": 3.764335095728698e-09
+          },
+          "core_outlet_temperature_K": {
+            "max_abs_difference": 5.51860023279005e-06,
+            "max_relative_difference_percent": 5.721997508468313e-07
+          }
+        },
+        "rho=+1.0e-04|load_scale=1.020": {
+          "generator_electrical_power_W": {
+            "max_abs_difference": 0.08785499037185218,
+            "max_relative_difference_percent": 8.142575627896038e-05
+          },
+          "shaft_speed_rad_s": {
+            "max_abs_difference": 0.0002799525818772963,
+            "max_relative_difference_percent": 5.30721903867012e-06
+          },
+          "fuel_temperature_K": {
+            "max_abs_difference": 4.755611371365376e-08,
+            "max_relative_difference_percent": 4.473845125373537e-09
+          },
+          "core_outlet_temperature_K": {
+            "max_abs_difference": 4.005051891908806e-06,
+            "max_relative_difference_percent": 4.147662606587711e-07
+          }
+        }
+      }
+    }
+  ]
+}

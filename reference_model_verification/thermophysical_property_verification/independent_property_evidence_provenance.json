@@ -1,0 +1,85 @@
+{
+  "sources": {
+    "Zhao_Deng_Huang_peer_reviewed_2026": {
+      "doi": "10.1016/j.ijheatmasstransfer.2026.129289",
+      "journal": "International Journal of Heat and Mass Transfer",
+      "publication_version": "peer-reviewed article; volume 271, issue date 2026-12-15; available online in 2026",
+      "EMD_state_points_reported": 416,
+      "helium_mole_fractions": [
+        0.72,
+        0.8,
+        0.88,
+        0.95
+      ],
+      "temperature_K": [
+        400.0,
+        1600.0
+      ],
+      "pressure_MPa": [
+        1.0,
+        10.0
+      ],
+      "methods": "equilibrium molecular dynamics; bootstrap uncertainty",
+      "reported_atmospheric_experimental_agreement": "within approximately 2%",
+      "reported_Tournier_high_pressure_difference": "approximately 5% from article highlights",
+      "correlations_reported": [
+        "density",
+        "viscosity",
+        "thermal_conductivity",
+        "mass_specific_heat"
+      ],
+      "pointwise_values_or_coefficients_reproduced": true,
+      "evidence_category": "independent computational comparison; NOT direct dense He-Xe experiments",
+      "limitation": "Full 416-state supplementary dataset independently reproduced; residual distributions are empirical diagnostics, not certified extrapolation or control limits."
+    },
+    "Zhao_Deng_Huang_SSRN_2026_preprint": {
+      "ssrn_id": "6560849",
+      "reported_state_points": 208,
+      "composition": [
+        0.72,
+        0.88
+      ],
+      "interpretation": "Earlier manuscript version; not an additional independent 208-point dataset; do not add to the 416 points."
+    },
+    "Gandhi_Saxena_1967": {
+      "citation": "Gandhi and Saxena, Molecular Physics 12, 57 (1967), cited in Hashimoto et al. 1992",
+      "temperature_K": [
+        303.2,
+        363.2
+      ],
+      "evidence_category": "reported hot-wire measurements, primary pointwise table not accessible",
+      "pointwise_comparison_completed": false
+    },
+    "Van_Brutzel_Castelier_2023": {
+      "doi": "10.1016/j.jnucmat.2023.154654",
+      "temperature_K": [
+        200.0,
+        1000.0
+      ],
+      "evidence_category": "independent molecular dynamics EOS; designed for much higher densities",
+      "pointwise_comparison_completed": false
+    },
+    "Qiu_Zhan_et_al_2026": {
+      "doi": "10.1021/acs.jced.6c00134",
+      "article_measurements_reported": 270,
+      "source_table_rows_in_master": 240,
+      "unreconciled": 30,
+      "statement": "Use 240 explicitly entered measurements; do not synthesize the missing 30."
+    }
+  },
+  "density_residual_screens": {
+    "all_240_absolute_residual_percentiles": {
+      "P50_pct": 0.4756128920156026,
+      "P90_pct": 4.8845607384449155,
+      "P95_pct": 6.852952137817258,
+      "P100_pct": 12.998847286986088
+    },
+    "source_range_30_absolute_residual_percentiles": {
+      "P50_pct": 0.5440138213296599,
+      "P90_pct": 4.133987224749471,
+      "P95_pct": 4.838835331025843,
+      "P100_pct": 5.25633253671828
+    },
+    "caution": "Descriptive in-sample absolute residual quantiles only. Not calibrated coverage, a statistical confidence interval, or a defensible turbine-state error bound."
+  }
+}

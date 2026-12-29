@@ -1,0 +1,102 @@
+{
+  "document": "Wright et al., Sandia SAND2006-2518 (2006)",
+  "equations": "2-31/2-32 reduced coordinates; 2-37/2-38 polynomial basis",
+  "tables": "2-5/2-6 C-30 geometry; 2-7/2-8 polynomial coefficients",
+  "figures": "2-16 through 2-20 published curve/axis context",
+  "no_data_digitized": true,
+  "no_coefficient_changes": true,
+  "geometry": {
+    "compressor": {
+      "radius_m": 0.05461,
+      "rpm_table": 96000
+    },
+    "turbine": {
+      "radius_m": 0.05081,
+      "rpm_table": 96300
+    }
+  },
+  "summaries": {
+    "compressor": {
+      "points": 1604,
+      "necessary_condition_pass": 757,
+      "pr_min": -266.03308768400007,
+      "pr_max": 3.188317120000001,
+      "tr_min": -4.1946116881999975,
+      "tr_max": 1.5986237440000006,
+      "published_figure_axis_ranges_only": {
+        "x_axis": [
+          0.0,
+          0.08
+        ],
+        "y_axis": [
+          0.0,
+          0.45
+        ],
+        "pressure_plot": [
+          0.0,
+          6.0
+        ]
+      },
+      "agreement_with_source_curves": "NOT_ASSESSED: no digitized curve coordinates"
+    },
+    "turbine": {
+      "points": 2005,
+      "necessary_condition_pass": 272,
+      "pr_min": 0.13442131250000022,
+      "pr_max": 1.2286136,
+      "tr_min": 0.5365199062500006,
+      "tr_max": 1.4632265625,
+      "published_figure_axis_ranges_only": {
+        "x_axis": [
+          0.0,
+          0.045
+        ],
+        "pressure_plot": [
+          1.0,
+          3.5
+        ],
+        "temperature_plot": [
+          1.0,
+          1.4
+        ]
+      },
+      "agreement_with_source_curves": "NOT_ASSESSED: no digitized curve coordinates"
+    }
+  },
+  "turbine_zero_flow_diagnostic": [
+    {
+      "reduced_speed_y": 0.05,
+      "pressure_ratio_at_x_zero": 1.07813615,
+      "temperature_ratio_at_x_zero": 1.0857316125
+    },
+    {
+      "reduced_speed_y": 0.1,
+      "pressure_ratio_at_x_zero": 1.1478542,
+      "temperature_ratio_at_x_zero": 1.1782839
+    },
+    {
+      "reduced_speed_y": 0.15,
+      "pressure_ratio_at_x_zero": 1.20079855,
+      "temperature_ratio_at_x_zero": 1.2742930375000001
+    },
+    {
+      "reduced_speed_y": 0.2,
+      "pressure_ratio_at_x_zero": 1.2286136,
+      "temperature_ratio_at_x_zero": 1.3703952
+    },
+    {
+      "reduced_speed_y": 0.25,
+      "pressure_ratio_at_x_zero": 1.22294375,
+      "temperature_ratio_at_x_zero": 1.4632265625
+    }
+  ],
+  "status": "NOT_VALIDATED_SOURCE_CURVES_NOT_NUMERICALLY_MATCHED",
+  "causes_to_resolve": [
+    "Published polynomial fit may not apply over full figure axes; exact fitting domain unconfirmed.",
+    "Check Table 2-7/2-8 original typesetting and exponents independently against PDF page images.",
+    "Compressor and turbine pressure/temperature curves disagree with physical requirements in sampled regions.",
+    "Figure 2-18 zero-flow turbine extrapolation is described as a limitation; do not force PR=1.",
+    "Figure axis bounds are not equivalent to valid operating domains.",
+    "Do not infer transferability to 132-kWe or Paper 1 98-kWe plant."
+  ]
+}

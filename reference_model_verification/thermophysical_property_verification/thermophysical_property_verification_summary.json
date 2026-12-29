@@ -1,0 +1,2285 @@
+{
+  "status": "CONSOLIDATED_EOS_416_POINT_EMD_UNCERTAINTY_SCREEN_COMPLETE_CONTROL_NOT_READY",
+  "module": "/mnt/d/PHD/HeXe_Space_Reactor_Risk_MPC/hexe_properties.py",
+  "source_equation_checks": {
+    "n": 66,
+    "passed": 66,
+    "failed": 0,
+    "outside_reported_coefficient_ranges": 23
+  },
+  "numerical_grid": {
+    "temperatures": 29,
+    "pressures": 22,
+    "points": 638,
+    "solver_successes": 638,
+    "one_positive_root": 638,
+    "root_matches": 638,
+    "monotone": 638,
+    "max_abs_pressure_residual_pct": 2.1827872842550277e-13,
+    "max_abs_Z_minus_1": 0.010822580566654416
+  },
+  "target_reference_states": [
+    {
+      "state": "compressor_inlet",
+      "T_K": 304.8,
+      "P_MPa": 1.5,
+      "x_He": 0.71720255,
+      "M_g_mol": 40.000000529480005,
+      "rho_virial_kg_m3": 23.568910825818257,
+      "rho_ideal_kg_m3": 23.675660755312578,
+      "virial_vs_ideal_pct": -0.4508846895450079,
+      "Z": 1.0045292686744516,
+      "Bmix": 7.6157752532903365e-06,
+      "Cmix": 1.206294158730695e-10,
+      "B_rho": 0.004487388135957278,
+      "C_rho2": 4.1880538493962595e-05,
+      "positive_roots": 1,
+      "min_normalized_dP_dn": 1.0,
+      "BHe_in_range": true,
+      "B12_in_range": true,
+      "CXe_in_range": true
+    },
+    {
+      "state": "compressor_outlet",
+      "T_K": 427.4,
+      "P_MPa": 2.79,
+      "x_He": 0.71720255,
+      "M_g_mol": 40.000000529480005,
+      "rho_virial_kg_m3": 31.093173821862244,
+      "rho_ideal_kg_m3": 31.40476134929305,
+      "virial_vs_ideal_pct": -0.9921665188448251,
+      "Z": 1.010021091099157,
+      "Bmix": 1.2824782845574633e-05,
+      "Cmix": 8.607688652356538e-11,
+      "B_rho": 0.009969079924166518,
+      "C_rho2": 5.201117499064734e-05,
+      "positive_roots": 1,
+      "min_normalized_dP_dn": 1.0,
+      "BHe_in_range": false,
+      "B12_in_range": false,
+      "CXe_in_range": true
+    },
+    {
+      "state": "turbine_outlet",
+      "T_K": 887.8,
+      "P_MPa": 1.51,
+      "x_He": 0.71720255,
+      "M_g_mol": 40.000000529480005,
+      "rho_virial_kg_m3": 8.155317358493491,
+      "rho_ideal_kg_m3": 8.182530233018776,
+      "virial_vs_ideal_pct": -0.33257285644326934,
+      "Z": 1.0033368259417819,
+      "Bmix": 1.6356721953786156e-05,
+      "Cmix": 4.738048863770858e-11,
+      "B_rho": 0.0033348564178006003,
+      "C_rho2": 1.969523980734104e-06,
+      "positive_roots": 1,
+      "min_normalized_dP_dn": 1.0,
+      "BHe_in_range": false,
+      "B12_in_range": false,
+      "CXe_in_range": false
+    },
+    {
+      "state": "turbine_inlet",
+      "T_K": 1111.7,
+      "P_MPa": 2.74,
+      "x_He": 0.71720255,
+      "M_g_mol": 40.000000529480005,
+      "rho_virial_kg_m3": 11.801438853023066,
+      "rho_ideal_kg_m3": 11.857380846823668,
+      "virial_vs_ideal_pct": -0.47179047821161313,
+      "Z": 1.00474026891952,
+      "Bmix": 1.605374296966794e-05,
+      "Cmix": 4.408384025898793e-11,
+      "B_rho": 0.004736431587770983,
+      "C_rho2": 3.837331748951251e-06,
+      "positive_roots": 1,
+      "min_normalized_dP_dn": 1.0,
+      "BHe_in_range": false,
+      "B12_in_range": false,
+      "CXe_in_range": false
+    }
+  ],
+  "interaction_coefficient_reconciliation": {
+    "temperature_range_K": [
+      210.0,
+      400.0
+    ],
+    "n_temperature_points": 39,
+    "Hurly_B12_fit_coefficients": {
+      "A0": 2.756941e-05,
+      "A1": 0.00461788,
+      "A2": -1.741538,
+      "A3": 136.4453,
+      "units": "B12 in m^3/mol; T in K"
+    },
+    "Hurly_C112_fit_coefficients": {
+      "A0": -2.692605e-10,
+      "A1": 1.340259e-07,
+      "units": "C112 in m^6/mol^2; T in K"
+    },
+    "Hurly_C122_fit_coefficients": {
+      "A0": 4.984636e-10,
+      "A1": 2.256122e-07,
+      "units": "C122 in m^6/mol^2; T in K"
+    },
+    "Tournier_minus_Hurly_B12": {
+      "mean_absolute_cm3_mol": 0.6187527404540831,
+      "rmse_cm3_mol": 0.7047549826360604,
+      "max_absolute_cm3_mol": 1.149301968355579,
+      "max_difference_temperature_K": 400.0
+    },
+    "caveat": "Hurly interaction coefficients were fitted to their mixture measurements. Comparison is source-to-source, not independent validation. Hurly fits must not be extrapolated beyond 210-400 K."
+  },
+  "target_state_virial_contribution_audit": [
+    {
+      "state": "compressor_inlet",
+      "temperature_K": 304.8,
+      "pressure_MPa": 1.5,
+      "x_He": 0.71720255,
+      "molar_density_mol_m3": 589.2227628459146,
+      "B_rho_dimensionless": 0.004487388135957278,
+      "C_rho2_dimensionless": 4.1880538493962595e-05,
+      "second_virial_pressure_contribution_pct_of_ideal": 0.44873881359572776,
+      "third_virial_pressure_contribution_pct_of_ideal": 0.00418805384939626,
+      "combined_nonideal_pressure_contribution_pct_of_ideal": 0.452926867445124,
+      "third_to_second_term_abs_ratio": 0.009332943178767036,
+      "normalized_dP_dn": 1.0091004178873964,
+      "positive_density_roots": 1,
+      "interpretation": "Magnitude diagnostic for the adopted truncated EOS; small terms and a unique root do not independently establish truncation accuracy outside coefficient evidence ranges."
+    },
+    {
+      "state": "compressor_outlet",
+      "temperature_K": 427.4,
+      "pressure_MPa": 2.79,
+      "x_He": 0.71720255,
+      "molar_density_mol_m3": 777.3293352570477,
+      "B_rho_dimensionless": 0.009969079924166518,
+      "C_rho2_dimensionless": 5.201117499064734e-05,
+      "second_virial_pressure_contribution_pct_of_ideal": 0.9969079924166518,
+      "third_virial_pressure_contribution_pct_of_ideal": 0.005201117499064734,
+      "combined_nonideal_pressure_contribution_pct_of_ideal": 1.0021091099157167,
+      "third_to_second_term_abs_ratio": 0.005217249273382249,
+      "normalized_dP_dn": 1.020094193373305,
+      "positive_density_roots": 1,
+      "interpretation": "Magnitude diagnostic for the adopted truncated EOS; small terms and a unique root do not independently establish truncation accuracy outside coefficient evidence ranges."
+    },
+    {
+      "state": "turbine_outlet",
+      "temperature_K": 887.8,
+      "pressure_MPa": 1.51,
+      "x_He": 0.71720255,
+      "molar_density_mol_m3": 203.8829312635389,
+      "B_rho_dimensionless": 0.0033348564178006003,
+      "C_rho2_dimensionless": 1.969523980734104e-06,
+      "second_virial_pressure_contribution_pct_of_ideal": 0.33348564178006,
+      "third_virial_pressure_contribution_pct_of_ideal": 0.0001969523980734104,
+      "combined_nonideal_pressure_contribution_pct_of_ideal": 0.3336825941781334,
+      "third_to_second_term_abs_ratio": 0.0005905873398990418,
+      "normalized_dP_dn": 1.0066756214075434,
+      "positive_density_roots": 1,
+      "interpretation": "Magnitude diagnostic for the adopted truncated EOS; small terms and a unique root do not independently establish truncation accuracy outside coefficient evidence ranges."
+    },
+    {
+      "state": "turbine_inlet",
+      "temperature_K": 1111.7,
+      "pressure_MPa": 2.74,
+      "x_He": 0.71720255,
+      "molar_density_mol_m3": 295.03596742018556,
+      "B_rho_dimensionless": 0.004736431587770983,
+      "C_rho2_dimensionless": 3.837331748951251e-06,
+      "second_virial_pressure_contribution_pct_of_ideal": 0.4736431587770983,
+      "third_virial_pressure_contribution_pct_of_ideal": 0.0003837331748951251,
+      "combined_nonideal_pressure_contribution_pct_of_ideal": 0.4740268919519935,
+      "third_to_second_term_abs_ratio": 0.0008101735827577194,
+      "normalized_dP_dn": 1.0094843751707887,
+      "positive_density_roots": 1,
+      "interpretation": "Magnitude diagnostic for the adopted truncated EOS; small terms and a unique root do not independently establish truncation accuracy outside coefficient evidence ranges."
+    }
+  ],
+  "target_state_transport_property_audit": {
+    "states": 4,
+    "state_results": [
+      {
+        "state": "compressor_inlet",
+        "T_K": 304.8,
+        "P_MPa": 1.5,
+        "density_kg_m3": 23.568910825818257,
+        "x_He": 0.71720255,
+        "x_Xe": 0.28279745,
+        "mixture_M_kg_mol": 0.040000000529479995,
+        "Vstar_m3_mol": 0.0002481344905352168,
+        "Tstar_mu_K": 139.0342835911498,
+        "Tstar_k_K": 52.86012465024096,
+        "reduced_density_qr": 0.042546088610522455,
+        "W_mu": 0.011286622058306033,
+        "W_k": 0.028044185543499432,
+        "mu_dilute_Pa_s": 2.6206132832918052e-05,
+        "mu_star_Pa_s": 2.7743912212253012e-05,
+        "mu_dense_Pa_s": 2.6256184977401652e-05,
+        "mu_dense_microPa_s": 26.256184977401652,
+        "k_dilute_W_mK": 0.06781923043221622,
+        "k_star_W_mK": 0.02132609994147002,
+        "k_dense_W_mK": 0.06821387731015327,
+        "k_dense_mW_mK": 68.21387731015326,
+        "mu_dense_increment_percent": 0.19099401198458796,
+        "k_dense_increment_percent": 0.581909991343083,
+        "dilute_mixture_details": {
+          "mu_He": 2.0257308330081714e-05,
+          "mu_Xe": 2.3788453914101506e-05,
+          "mu12": 1.3256328959362234e-05,
+          "phi12": 0.15925644261686983,
+          "phi21": 3.0110308755691957,
+          "k_He": 0.15779927377057829,
+          "k_Xe": 0.005649240938458622,
+          "k12": 0.05639810413318375,
+          "L11": 25.91272550667863,
+          "L22": 8.018099847797602,
+          "L12": -0.28392387907435945,
+          "conductivity_determinant_factor": 0.9996120111142773
+        },
+        "source_note": "Tournier-El-Genk Eqs. (32)-(40); He-Xe dense corrections require extrapolation beyond directly tabulated dense-mixture validation for this pair."
+      },
+      {
+        "state": "compressor_outlet",
+        "T_K": 427.4,
+        "P_MPa": 2.79,
+        "density_kg_m3": 31.093173821862244,
+        "x_He": 0.71720255,
+        "x_Xe": 0.28279745,
+        "mixture_M_kg_mol": 0.040000000529479995,
+        "Vstar_m3_mol": 0.0002481344905352168,
+        "Tstar_mu_K": 139.0342835911498,
+        "Tstar_k_K": 52.86012465024096,
+        "reduced_density_qr": 0.056128725607387096,
+        "W_mu": 0.015662435886269793,
+        "W_k": 0.03725220191223948,
+        "mu_dilute_Pa_s": 3.47670923416705e-05,
+        "mu_star_Pa_s": 2.7743912212253012e-05,
+        "mu_dense_Pa_s": 3.4836549660245965e-05,
+        "mu_dense_microPa_s": 34.836549660245964,
+        "k_dilute_W_mK": 0.08690051926796954,
+        "k_star_W_mK": 0.02132609994147002,
+        "k_dense_W_mK": 0.08742474433979923,
+        "k_dense_mW_mK": 87.42474433979923,
+        "mu_dense_increment_percent": 0.19977891131326508,
+        "k_dense_increment_percent": 0.6032473410350577,
+        "dilute_mixture_details": {
+          "mu_He": 2.5524992884691814e-05,
+          "mu_Xe": 3.285903269774955e-05,
+          "mu12": 1.711311964062882e-05,
+          "phi12": 0.17040394871573025,
+          "phi21": 2.9389566907612044,
+          "k_He": 0.1988331951398648,
+          "k_Xe": 0.00780330631761818,
+          "k12": 0.07280654444337581,
+          "L11": 19.355377878196823,
+          "L22": 6.2729814894162335,
+          "L12": -0.21993583983905296,
+          "conductivity_determinant_factor": 0.9996016027321876
+        },
+        "source_note": "Tournier-El-Genk Eqs. (32)-(40); He-Xe dense corrections require extrapolation beyond directly tabulated dense-mixture validation for this pair."
+      },
+      {
+        "state": "turbine_outlet",
+        "T_K": 887.8,
+        "P_MPa": 1.51,
+        "density_kg_m3": 8.155317358493491,
+        "x_He": 0.71720255,
+        "x_Xe": 0.28279745,
+        "mixture_M_kg_mol": 0.040000000529479995,
+        "Vstar_m3_mol": 0.0002481344905352168,
+        "Tstar_mu_K": 139.0342835911498,
+        "Tstar_k_K": 52.86012465024096,
+        "reduced_density_qr": 0.014721802697870311,
+        "W_mu": 0.003482073736047568,
+        "W_k": 0.00956741767394609,
+        "mu_dilute_Pa_s": 6.035494657082457e-05,
+        "mu_star_Pa_s": 2.7743912212253012e-05,
+        "mu_dense_Pa_s": 6.037038832627973e-05,
+        "mu_dense_microPa_s": 60.37038832627973,
+        "k_dilute_W_mK": 0.14610253087273564,
+        "k_star_W_mK": 0.02132609994147002,
+        "k_dense_W_mK": 0.1462371666784033,
+        "k_dense_mW_mK": 146.2371666784033,
+        "mu_dense_increment_percent": 0.025584904523175286,
+        "k_dense_increment_percent": 0.0921515902999255,
+        "dilute_mixture_details": {
+          "mu_He": 4.2566272577231516e-05,
+          "mu_Xe": 5.929765521348243e-05,
+          "mu12": 2.882586123554403e-05,
+          "phi12": 0.18256154195544577,
+          "phi21": 2.909645458362641,
+          "k_He": 0.331580424721734,
+          "k_Xe": 0.014081904717146548,
+          "k12": 0.12263756645407896,
+          "L11": 11.085565698115479,
+          "L22": 3.739567900077851,
+          "L12": -0.13056984870887095,
+          "conductivity_determinant_factor": 0.9995887494247319
+        },
+        "source_note": "Tournier-El-Genk Eqs. (32)-(40); He-Xe dense corrections require extrapolation beyond directly tabulated dense-mixture validation for this pair."
+      },
+      {
+        "state": "turbine_inlet",
+        "T_K": 1111.7,
+        "P_MPa": 2.74,
+        "density_kg_m3": 11.801438853023066,
+        "x_He": 0.71720255,
+        "x_Xe": 0.28279745,
+        "mixture_M_kg_mol": 0.040000000529479995,
+        "Vstar_m3_mol": 0.0002481344905352168,
+        "Tstar_mu_K": 139.0342835911498,
+        "Tstar_k_K": 52.86012465024096,
+        "reduced_density_qr": 0.021303702444423415,
+        "W_mu": 0.005185229546486805,
+        "W_k": 0.013891464847210438,
+        "mu_dilute_Pa_s": 7.089662036939516e-05,
+        "mu_star_Pa_s": 2.7743912212253012e-05,
+        "mu_dense_Pa_s": 7.091961501359434e-05,
+        "mu_dense_microPa_s": 70.91961501359434,
+        "k_dilute_W_mK": 0.17098981638981076,
+        "k_star_W_mK": 0.02132609994147002,
+        "k_dense_W_mK": 0.17118530159024278,
+        "k_dense_mW_mK": 171.18530159024277,
+        "mu_dense_increment_percent": 0.03243404844880953,
+        "k_dense_increment_percent": 0.11432563912834065,
+        "dilute_mixture_details": {
+          "mu_He": 4.992520656946825e-05,
+          "mu_Xe": 7.002347157159069e-05,
+          "mu12": 3.367037897957086e-05,
+          "phi12": 0.18456514991508804,
+          "phi21": 2.921652830106266,
+          "k_He": 0.3889046467150463,
+          "k_Xe": 0.016629053055891494,
+          "k12": 0.1432482209603342,
+          "L11": 9.437784600004605,
+          "L22": 3.1960580607988813,
+          "L12": -0.11178336729478246,
+          "conductivity_determinant_factor": 0.9995857431920688
+        },
+        "source_note": "Tournier-El-Genk Eqs. (32)-(40); He-Xe dense corrections require extrapolation beyond directly tabulated dense-mixture validation for this pair."
+      }
+    ],
+    "numerical_regression": {
+      "test_points": 54,
+      "pure_component_limits_pass": true,
+      "positive_finite_dilute_properties": true,
+      "Eq35a_Eq35b_Eq35c_cross_term_composition_factors_passed": true,
+      "dense_reduced_function_positive_qr_0_to_0p25": true,
+      "dense_reduced_functions_monotone_qr_0_to_0p25": true,
+      "zero_density_dense_limit_matches_dilute_limit": true,
+      "temperature_monotonicity_screen_passed": true,
+      "mixture_molar_mass_kg_mol": 0.040000000529479995,
+      "pseudo_critical_temperature_viscosity_Eq28b_K": 139.0342835911498,
+      "pseudo_critical_temperature_conductivity_Eq30_K": 52.86012465024096,
+      "pseudo_critical_volume_m3_mol": 0.0002481344905352168,
+      "minimum_conductivity_matrix_determinant_factor": 0.9995782183941362,
+      "composition_temperature_grid_points": 5049,
+      "status": "TRANSPORT_EQUATION_NUMERICAL_REGRESSION_PASSED"
+    },
+    "source_equations": "Tournier-El-Genk (2008), Eqs. (2), (8)-(11), (27)-(40); Table 1, Tables 5-7. Viscosity T* uses Eq. (28b); conductivity T* uses Eq. (30).",
+    "units": {
+      "viscosity": "Pa.s (also reported as microPa.s)",
+      "thermal_conductivity": "W/(m.K) (also reported as mW/(m.K))",
+      "density": "kg/m3",
+      "molar_mass": "kg/mol",
+      "molar_volume": "m3/mol"
+    },
+    "coefficient_values": {
+      "A_He_Pa_s_Kn": 3.0629e-07,
+      "Tmu_He_K": -21.33,
+      "n_He": 0.7243,
+      "A_Xe_Pa_s_Kn": 7.5683e-07,
+      "Tmu_Xe_K": 112.31,
+      "n_Xe": 0.655473,
+      "A_HeXe_Pa_s_Kn": 3.40998e-07,
+      "Tmu_HeXe_K": 45.89,
+      "n_HeXe": 0.658754,
+      "f_HeXe": 1.06,
+      "Astar_12": 1.1,
+      "Bstar_12": 1.1
+    },
+    "limitations": [
+      "Dense He-Xe viscosity and conductivity corrections are not directly validated by the paper's dense He-Xe mixture dataset; the published dense-mixture validation lists He-Ne, He-Ar and Ne-Ar for conductivity, and He-Ne/He-Ar/He-Kr discussion for the specialized viscosity equation.",
+      "The dilute He-Xe mixture correlations are compared in the paper with compiled data, but the present calculations are not independent experimental validation.",
+      "Transport model validity does not establish coupled heat-transfer or turbomachinery validation."
+    ]
+  },
+  "target_state_caloric_property_audit": {
+    "states": 4,
+    "positive_Cp_Cv_all_states": true,
+    "gamma_ordering_all_states": true,
+    "max_cp_step_relative_change": 6.010353298975885e-08,
+    "max_cv_step_relative_change": 1.0085799829799333e-07,
+    "max_Cp_Cv_identity_relative_closure": 1.0743822565214905e-11,
+    "max_Cp_analytic_vs_numeric_relative_error": 2.2622353193605823e-08,
+    "max_Cv_analytic_vs_numeric_relative_error": 3.796265322787597e-08,
+    "analytic_Tournier_Eq13_Eq15_crosscheck_passed": true,
+    "all_states_within_coefficient_source_ranges": false,
+    "control_ready": false,
+    "status": "CALORIC_MODEL_DIAGNOSTIC_COMPLETE_SOURCE_AND_EXPERIMENTAL_VALIDATION_STILL_REQUIRED",
+    "state_results": [
+      {
+        "state": "compressor_inlet",
+        "T_K": 304.8,
+        "P_MPa": 1.5,
+        "molar_density_mol_m3": 589.2227628459146,
+        "enthalpy_relative_to_300K_J_mol": 80.20224233428436,
+        "cp_J_mol_K": 21.078301845772753,
+        "cv_J_mol_K": 12.56028371238046,
+        "cp_J_kg_K": 526.9575391689818,
+        "cv_J_kg_K": 314.00708865299964,
+        "gamma_cp_cv": 1.6781708382109415,
+        "ideal_cp_J_mol_K": 20.786156545,
+        "ideal_cv_J_mol_K": 12.471693927,
+        "cp_step_relative_change": 6.010353298975885e-08,
+        "cv_step_relative_change": 1.0085799829799333e-07,
+        "cp_minus_cv_identity_J_mol_K": 8.518018133479867,
+        "cp_cv_identity_relative_closure": 1.028107604493389e-11,
+        "cp_eq13_analytic_J_mol_K": 21.078302322613542,
+        "cv_eq15_analytic_J_mol_K": 12.560284189202156,
+        "cp_analytic_vs_numeric_relative_error": 2.2622353193605823e-08,
+        "cv_analytic_vs_numeric_relative_error": 3.796265322787597e-08,
+        "drho_dT_at_P_mol_m3_K": -1.9478232618563454,
+        "positive_heat_capacities": true,
+        "gamma_physical_screen": true,
+        "coefficient_source_ranges": {
+          "B_He": true,
+          "B_Xe": true,
+          "C_Xe": true,
+          "B12": true
+        },
+        "source_extrapolation_warning": false,
+        "interpretation": "MODEL_DERIVED_DIAGNOSTIC_NOT_EXPERIMENTAL_VALIDATION"
+      },
+      {
+        "state": "compressor_outlet",
+        "T_K": 427.4,
+        "P_MPa": 2.79,
+        "molar_density_mol_m3": 777.3293352570477,
+        "enthalpy_relative_to_300K_J_mol": 2653.6491816438374,
+        "cp_J_mol_K": 20.997087732427232,
+        "cv_J_mol_K": 12.542554308001604,
+        "cp_J_kg_K": 524.9271863622196,
+        "cv_J_kg_K": 313.56385354939533,
+        "gamma_cp_cv": 1.6740679144623678,
+        "ideal_cp_J_mol_K": 20.786156545,
+        "ideal_cv_J_mol_K": 12.471693927,
+        "cp_step_relative_change": 1.7272609058771324e-08,
+        "cv_step_relative_change": 2.8924357262071818e-08,
+        "cp_minus_cv_identity_J_mol_K": 8.454533424334794,
+        "cp_cv_identity_relative_closure": 1.0743822565214905e-11,
+        "cp_eq13_analytic_J_mol_K": 20.99708761795368,
+        "cv_eq15_analytic_J_mol_K": 12.54255419365419,
+        "cp_analytic_vs_numeric_relative_error": 5.451877522131811e-09,
+        "cv_analytic_vs_numeric_relative_error": 9.116756484194928e-09,
+        "drho_dT_at_P_mol_m3_K": -1.8158423146806928,
+        "positive_heat_capacities": true,
+        "gamma_physical_screen": true,
+        "coefficient_source_ranges": {
+          "B_He": false,
+          "B_Xe": true,
+          "C_Xe": true,
+          "B12": false
+        },
+        "source_extrapolation_warning": true,
+        "interpretation": "MODEL_DERIVED_DIAGNOSTIC_NOT_EXPERIMENTAL_VALIDATION"
+      },
+      {
+        "state": "turbine_outlet",
+        "T_K": 887.8,
+        "P_MPa": 1.51,
+        "molar_density_mol_m3": 203.8829312635389,
+        "enthalpy_relative_to_300K_J_mol": 12242.850042706912,
+        "cp_J_mol_K": 20.80560880206555,
+        "cv_J_mol_K": 12.49133822324493,
+        "cp_J_kg_K": 520.1402131665427,
+        "cv_J_kg_K": 312.2834514474272,
+        "gamma_cp_cv": 1.6656028705834516,
+        "ideal_cp_J_mol_K": 20.786156545,
+        "ideal_cv_J_mol_K": 12.471693927,
+        "cp_step_relative_change": 4.031728448426048e-09,
+        "cv_step_relative_change": 6.717855605167502e-09,
+        "cp_minus_cv_identity_J_mol_K": 8.314270578819798,
+        "cp_cv_identity_relative_closure": 9.870701849583177e-14,
+        "cp_eq13_analytic_J_mol_K": 20.80560877983108,
+        "cv_eq15_analytic_J_mol_K": 12.49133820106987,
+        "cp_analytic_vs_numeric_relative_error": 1.0686767436836818e-09,
+        "cv_analytic_vs_numeric_relative_error": 1.7752349359325651e-09,
+        "drho_dT_at_P_mol_m3_K": -0.22888426473957477,
+        "positive_heat_capacities": true,
+        "gamma_physical_screen": true,
+        "coefficient_source_ranges": {
+          "B_He": false,
+          "B_Xe": true,
+          "C_Xe": false,
+          "B12": false
+        },
+        "source_extrapolation_warning": true,
+        "interpretation": "MODEL_DERIVED_DIAGNOSTIC_NOT_EXPERIMENTAL_VALIDATION"
+      },
+      {
+        "state": "turbine_inlet",
+        "T_K": 1111.7,
+        "P_MPa": 2.74,
+        "molar_density_mol_m3": 295.03596742018556,
+        "enthalpy_relative_to_300K_J_mol": 16923.04310210424,
+        "cp_J_mol_K": 20.807196954561483,
+        "cv_J_mol_K": 12.505305093474492,
+        "cp_J_kg_K": 520.1799169784155,
+        "cv_J_kg_K": 312.63262319854425,
+        "gamma_cp_cv": 1.6638695976653202,
+        "ideal_cp_J_mol_K": 20.786156545,
+        "ideal_cv_J_mol_K": 12.471693927,
+        "cp_step_relative_change": 1.5094312211520647e-08,
+        "cv_step_relative_change": 2.5119982910506715e-08,
+        "cp_minus_cv_identity_J_mol_K": 8.30189186104362,
+        "cp_cv_identity_relative_closure": 5.2242945724595764e-12,
+        "cp_eq13_analytic_J_mol_K": 20.80719740485005,
+        "cv_eq15_analytic_J_mol_K": 12.505305543857133,
+        "cp_analytic_vs_numeric_relative_error": 2.1641000866441167e-08,
+        "cv_analytic_vs_numeric_relative_error": 3.601532613856444e-08,
+        "drho_dT_at_P_mol_m3_K": -0.2639423022970258,
+        "positive_heat_capacities": true,
+        "gamma_physical_screen": true,
+        "coefficient_source_ranges": {
+          "B_He": false,
+          "B_Xe": false,
+          "C_Xe": false,
+          "B12": false
+        },
+        "source_extrapolation_warning": true,
+        "interpretation": "MODEL_DERIVED_DIAGNOSTIC_NOT_EXPERIMENTAL_VALIDATION"
+      }
+    ],
+    "method": "Tournier & El-Genk (2006), Eqs. (12)-(15); numerical enthalpy/internal-energy derivatives independently cross-checked against analytic Cp Eq. (13) and Cv Eq. (15), plus Cp-Cv identity; source-range and experimental limitations retained"
+  },
+  "Qiu_external_validation": {
+    "article_stated_points": 270,
+    "article_point_count_source_status": "reported_in_prior_handover; full article tables not available in this audit session for independent reconciliation",
+    "explicit_table_rows": 240,
+    "unreconciled_points": 30,
+    "virial": {
+      "n": 240,
+      "bias_percent": -0.8781493222518464,
+      "MAPE_percent": 1.372144102094828,
+      "RMSPE_percent": 2.6588793319178072,
+      "max_abs_error_percent": 12.998847286986088
+    },
+    "ideal": {
+      "n": 240,
+      "bias_percent": -0.2938915638241261,
+      "MAPE_percent": 1.6447326120713661,
+      "RMSPE_percent": 2.7566445186032245,
+      "max_abs_error_percent": 12.953440211358116
+    },
+    "by_composition": {
+      "x_He_0.88": {
+        "virial": {
+          "n": 80,
+          "bias_percent": -0.0006908742573191781,
+          "MAPE_percent": 0.46578861798983845,
+          "RMSPE_percent": 0.5925645765909836,
+          "max_abs_error_percent": 1.58781055459006
+        },
+        "ideal": {
+          "n": 80,
+          "bias_percent": 0.6521099573053865,
+          "MAPE_percent": 0.8993347801782099,
+          "RMSPE_percent": 1.3243846307463174,
+          "max_abs_error_percent": 4.119739084261533
+        }
+      },
+      "x_He_0.77": {
+        "virial": {
+          "n": 80,
+          "bias_percent": -2.8543454609435743,
+          "MAPE_percent": 3.300532143238777,
+          "RMSPE_percent": 4.53956046615406,
+          "max_abs_error_percent": 12.998847286986088
+        },
+        "ideal": {
+          "n": 80,
+          "bias_percent": -2.2427958016257636,
+          "MAPE_percent": 3.300610487097093,
+          "RMSPE_percent": 4.453653173136765,
+          "max_abs_error_percent": 12.953440211358116
+        }
+      },
+      "x_He_0.67": {
+        "virial": {
+          "n": 80,
+          "bias_percent": 0.22058836844535543,
+          "MAPE_percent": 0.3501115450558673,
+          "RMSPE_percent": 0.5001758708691773,
+          "max_abs_error_percent": 1.6699367563455385
+        },
+        "ideal": {
+          "n": 80,
+          "bias_percent": 0.7090111528479985,
+          "MAPE_percent": 0.7342525689387929,
+          "RMSPE_percent": 1.0992023330976777,
+          "max_abs_error_percent": 3.1915786405710693
+        }
+      }
+    },
+    "by_pressure_band": {
+      "below_1p5": {
+        "virial": {
+          "n": 144,
+          "bias_percent": -1.413594406293232,
+          "MAPE_percent": 1.7352546629278556,
+          "RMSPE_percent": 3.2849665519651614,
+          "max_abs_error_percent": 12.998847286986088
+        },
+        "ideal": {
+          "n": 144,
+          "bias_percent": -1.2345760461803212,
+          "MAPE_percent": 1.6805997407129827,
+          "RMSPE_percent": 3.2129934594987284,
+          "max_abs_error_percent": 12.953440211358116
+        }
+      },
+      "1p5_to_3": {
+        "virial": {
+          "n": 48,
+          "bias_percent": -0.5532171504150778,
+          "MAPE_percent": 0.8858306378775606,
+          "RMSPE_percent": 1.4709860689208032,
+          "max_abs_error_percent": 4.139403590507294
+        },
+        "ideal": {
+          "n": 48,
+          "bias_percent": 0.17666739828785682,
+          "MAPE_percent": 1.0951447381801245,
+          "RMSPE_percent": 1.35320921708709,
+          "max_abs_error_percent": 3.4495020394814446
+        }
+      },
+      "3_to_6p1": {
+        "virial": {
+          "n": 48,
+          "bias_percent": 0.40325375803554264,
+          "MAPE_percent": 0.7691258838130096,
+          "RMSPE_percent": 0.900766757240587,
+          "max_abs_error_percent": 2.2857781285279226
+        },
+        "ideal": {
+          "n": 48,
+          "bias_percent": 2.057602921132474,
+          "MAPE_percent": 2.086719100037753,
+          "RMSPE_percent": 2.2790982673355136,
+          "max_abs_error_percent": 4.119739084261533
+        }
+      }
+    },
+    "coefficient_source_range_stratification": {
+      "all_coefficients_within_reported_ranges": {
+        "n": 30,
+        "virial": {
+          "n": 30,
+          "bias_percent": -0.9443220604129975,
+          "MAPE_percent": 1.3479659580957444,
+          "RMSPE_percent": 2.0713066629207755,
+          "max_abs_error_percent": 5.25633253671828
+        }
+      },
+      "one_or_more_coefficients_outside_reported_ranges": {
+        "n": 210,
+        "virial": {
+          "n": 210,
+          "bias_percent": -0.8686960739431102,
+          "MAPE_percent": 1.3755981226661256,
+          "RMSPE_percent": 2.73252377121375,
+          "max_abs_error_percent": 12.998847286986088
+        }
+      }
+    },
+    "condition_stratification": {
+      "temperature_composition_groups": 24,
+      "largest_virial_group_MAPE_pct": 6.511584428874424,
+      "largest_virial_group": {
+        "table": 4,
+        "x_He": 0.77,
+        "temperature_K": 473.15,
+        "n_pressure_points": 10,
+        "min_pressure_MPa": 0.142,
+        "max_pressure_MPa": 5.864,
+        "virial_bias_pct": -6.279895120992888,
+        "virial_MAPE_pct": 6.511584428874424,
+        "virial_max_abs_error_pct": 12.998847286986088,
+        "ideal_bias_pct": -5.674698181727321,
+        "ideal_MAPE_pct": 6.4729335594831285,
+        "points_all_coefficients_in_source_ranges": 0
+      },
+      "interpretation": "Group-wise model/data residuals identify where agreement is weakest; they do not establish that source measurements are erroneous."
+    },
+    "printed_second_virial_equation_consistency": {
+      "groups": 24,
+      "groups_with_implied_B_sign_change": 19,
+      "largest_implied_B_range_cm3_mol": 3146.6799263626003,
+      "largest_range_group": {
+        "table": 4,
+        "x_He": 0.77,
+        "temperature_K": 473.15,
+        "n_pressure_points": 10,
+        "min_pressure_MPa": 0.142,
+        "max_pressure_MPa": 5.864,
+        "B_implied_min_cm3_mol": -3123.787061901085,
+        "B_implied_max_cm3_mol": 22.892864461515256,
+        "B_implied_range_cm3_mol": 3146.6799263626003,
+        "B_implied_sign_changes": true,
+        "Z_min": 0.8704655978864186,
+        "Z_max": 1.0330329157288076,
+        "interpretation": "Investigate source equation/data/composition/uncertainty; not proof of erroneous measurements"
+      },
+      "assumption": "Uses the table's stated helium mole fraction and molar density rho/M in the printed p=RT(n+B*n^2) form. Diagnostic only; does not identify the cause of inconsistency."
+    }
+  },
+  "qiu_equation_variant_comparison": {
+    "variants": [
+      {
+        "variant": "qiu_eq7_literal_multiplication",
+        "description": "Qiu Eq. (7) literally: B12 = V12* psi_B",
+        "n_table_rows": 240,
+        "n_valid_predictions": 240,
+        "MAPE_pct": 34.79708678051332,
+        "bias_pct": -34.79708678051332,
+        "max_abs_error_pct": 70.47398368707964,
+        "interpretation": "Equation sensitivity only; no variant is declared a corrected published equation."
+      },
+      {
+        "variant": "qiu_eq7_hypothetical_division",
+        "description": "Sensitivity only: B12 = V12* / psi_B (not printed)",
+        "n_table_rows": 240,
+        "n_valid_predictions": 240,
+        "MAPE_pct": 1.4848113567888697,
+        "bias_pct": -0.5792779926775402,
+        "max_abs_error_pct": 12.977405411067396,
+        "interpretation": "Equation sensitivity only; no variant is declared a corrected published equation."
+      },
+      {
+        "variant": "tournier_reduced_function_with_qiu_mixing_rules",
+        "description": "Tournier reduced B function with Qiu Eqs. (11)-(13) mixing rules",
+        "n_table_rows": 240,
+        "n_valid_predictions": 240,
+        "MAPE_pct": 1.3713457390137866,
+        "bias_pct": -0.8826298703599758,
+        "max_abs_error_pct": 12.999964039418437,
+        "interpretation": "Equation sensitivity only; no variant is declared a corrected published equation."
+      }
+    ],
+    "interpretation": "Printed Eq. (7) is evaluated literally and compared with a division sensitivity case and the Tournier-style reduced B function. This is diagnostic only and does not establish an author-intended correction."
+  },
+  "reference_state_source_applicability": {
+    "states": [
+      {
+        "state": "compressor_inlet",
+        "T_K": 304.8,
+        "P_MPa": 1.5,
+        "x_He": 0.71720255,
+        "hurly_TP_envelope": true,
+        "hurly_composition_bracket": true,
+        "qiu_TP_envelope": false,
+        "qiu_composition_bracket": true,
+        "BHe_within_tabulated_coefficient_range": true,
+        "BXe_within_tabulated_coefficient_range": true,
+        "CXe_within_tabulated_coefficient_range": true,
+        "B12_within_tabulated_coefficient_range": true,
+        "all_coefficients_within_source_data_ranges": true,
+        "evidence_gate": "SOURCE_RANGE_SUPPORTED_WITH_INTERPOLATED_COMPOSITION",
+        "direct_target_composition_measurement": false,
+        "validated_for_control": false
+      },
+      {
+        "state": "compressor_outlet",
+        "T_K": 427.4,
+        "P_MPa": 2.79,
+        "x_He": 0.71720255,
+        "hurly_TP_envelope": false,
+        "hurly_composition_bracket": true,
+        "qiu_TP_envelope": true,
+        "qiu_composition_bracket": true,
+        "BHe_within_tabulated_coefficient_range": false,
+        "BXe_within_tabulated_coefficient_range": true,
+        "CXe_within_tabulated_coefficient_range": true,
+        "B12_within_tabulated_coefficient_range": false,
+        "all_coefficients_within_source_data_ranges": false,
+        "evidence_gate": "QIU_DATA_ENVELOPE_ONLY_COEFFICIENT_EXTRAPOLATION",
+        "direct_target_composition_measurement": false,
+        "validated_for_control": false
+      },
+      {
+        "state": "turbine_outlet",
+        "T_K": 887.8,
+        "P_MPa": 1.51,
+        "x_He": 0.71720255,
+        "hurly_TP_envelope": false,
+        "hurly_composition_bracket": true,
+        "qiu_TP_envelope": false,
+        "qiu_composition_bracket": true,
+        "BHe_within_tabulated_coefficient_range": false,
+        "BXe_within_tabulated_coefficient_range": true,
+        "CXe_within_tabulated_coefficient_range": false,
+        "B12_within_tabulated_coefficient_range": false,
+        "all_coefficients_within_source_data_ranges": false,
+        "evidence_gate": "HIGH_T_EXTRAPOLATION_NO_DIRECT_MIXTURE_DENSITY_DATA",
+        "direct_target_composition_measurement": false,
+        "validated_for_control": false
+      },
+      {
+        "state": "turbine_inlet",
+        "T_K": 1111.7,
+        "P_MPa": 2.74,
+        "x_He": 0.71720255,
+        "hurly_TP_envelope": false,
+        "hurly_composition_bracket": true,
+        "qiu_TP_envelope": false,
+        "qiu_composition_bracket": true,
+        "BHe_within_tabulated_coefficient_range": false,
+        "BXe_within_tabulated_coefficient_range": false,
+        "CXe_within_tabulated_coefficient_range": false,
+        "B12_within_tabulated_coefficient_range": false,
+        "all_coefficients_within_source_data_ranges": false,
+        "evidence_gate": "HIGH_T_EXTRAPOLATION_NO_DIRECT_MIXTURE_DENSITY_DATA",
+        "direct_target_composition_measurement": false,
+        "validated_for_control": false
+      }
+    ],
+    "control_ready": false,
+    "caveat": "Coverage of a source data envelope is not direct target-composition validation; high-temperature component states remain unsupported by direct mixture density experiments."
+  },
+  "experimental_transport_validation": {
+    "kestin_direct_composition_metrics": {
+      "n": 18,
+      "bias": -0.1575731755926374,
+      "RMSE": 0.2529206041788168,
+      "MAPE_pct": 0.5089843916799235,
+      "RMSPE_pct": 0.6715027502271025,
+      "max_abs_pct": 1.726787972748523
+    },
+    "kestin_nominal_composition_interpolation_metrics": {
+      "n": 6,
+      "bias": 1.0328545323287355,
+      "RMSE": 1.1414822006079677,
+      "MAPE_pct": 2.443139215952271,
+      "RMSPE_pct": 2.569647335150347,
+      "max_abs_pct": 3.263392340129207
+    },
+    "hashimoto_correlation_audit": {
+      "eq7_coefficients": {
+        "A1": 0.00029571,
+        "A2": 4.7177,
+        "A3": -0.041193
+      },
+      "eq8_coefficients": {
+        "A": [
+          -0.0055941,
+          -1.92121e-05,
+          -4.70895e-08,
+          5.16703e-12,
+          -3.88235e-16
+        ],
+        "B": [
+          0.750565,
+          0.00159642,
+          6.36385e-06,
+          -8.03573e-10,
+          7.04596e-14
+        ],
+        "C": [
+          6.45997,
+          -0.454386,
+          -0.000780966,
+          -1.13043e-07,
+          -1.05075e-11
+        ],
+        "D": [
+          -6047.42,
+          65.961,
+          0.143214,
+          -1.928e-05,
+          1.7021e-09
+        ]
+      },
+      "eq7_temperature_range_K": [
+        300.0,
+        4850.0
+      ],
+      "direct_shock_tube_measurement_range_30molXe_K": [
+        1400.0,
+        4850.0
+      ],
+      "eq8_vs_eq7_at_30molXe_MAPE_pct": 56.13543068649754,
+      "eq8_vs_eq7_at_30molXe_max_abs_pct": 88.40955841728054,
+      "eq8_vs_eq7_at_30molXe_min_signed_pct": -88.40955841728054,
+      "eq8_vs_eq7_at_30molXe_max_signed_pct": -22.77152111320037,
+      "tournier_dilute_model_vs_eq7_at_1400K_in_range": {
+        "n": 1,
+        "bias": -0.04247164397631309,
+        "RMSE": 0.04247164397631309,
+        "MAPE_pct": 0.02211957571683616,
+        "RMSPE_pct": 0.02211957571683616,
+        "max_abs_pct": 0.02211957571683616
+      },
+      "tournier_dilute_model_vs_eq7_400_1400K_correlation_comparison": {
+        "n": 6,
+        "bias": -8.620773008070886,
+        "RMSE": 10.51081618358536,
+        "MAPE_pct": 7.196949528038977,
+        "RMSPE_pct": 9.48125174406927,
+        "max_abs_pct": 18.15117300988123
+      },
+      "tournier_dilute_model_vs_eq7_at_1500K_out_of_range_diagnostic": {
+        "error_pct": 0.7426629213448166,
+        "scope": "1500 K is outside the stated 1400 K upper temperature range of the Tournier correlation; diagnostic only, not validation"
+      },
+      "tournier_vs_hashimoto_eq7_overlap_MAPE_pct": 0.02211957571683616,
+      "internal_consistency_status": "EQ7_CORROBORATED_AT_1400K_IN_RANGE_LOWER_T_CORRELATION_DIFFERENCES_REMAIN_EQ8_SOURCE_INCONSISTENCY_UNRESOLVED",
+      "interpretation": "The corrected Tournier Eq. (35a)-(35b) implementation agrees with Hashimoto Eq. (7) at 1400 K, the upper in-range point, to within 0.03%. Across 400-1400 K the correlation-level MAPE is larger and is driven by lower-temperature differences. The 1500 K result is outside Tournier's stated range and is diagnostic only. Hashimoto Eq. (8) remains inconsistent with Eq. (7) and is not accepted as a validation reference.",
+      "uncertainty_note": "The paper estimates approximately \u00b110% uncertainty for Eq. (7) over the shock-tube temperature range; Eq. (8) is stated to have comparable uncertainty in each measurement temperature range.",
+      "evidence_note": "The combined correlations incorporate high-temperature shock-tube data, lower-temperature critically evaluated data and intermediate theoretical estimates; they are not all direct mixture measurements."
+    },
+    "independent_conductivity_evidence": {
+      "n_temperature_points": 9,
+      "Tournier_vs_Hirschfelder_third_order": {
+        "n": 9,
+        "bias": 0.008137568653121164,
+        "RMSE": 0.008971209296762038,
+        "MAPE_pct": 6.0740053891470245,
+        "RMSPE_pct": 6.331748830168119,
+        "max_abs_pct": 8.360980431919677
+      },
+      "Tournier_vs_NASA_GRC_curve_fit": {
+        "n": 9,
+        "bias": 0.01164023531978783,
+        "RMSE": 0.012474315811544777,
+        "MAPE_pct": 9.121339503426498,
+        "RMSPE_pct": 9.291983022147475,
+        "max_abs_pct": 11.432828496856583
+      },
+      "Taylor_experimental_Pr_crosscheck": {
+        "source": "Taylor_1988_Table_2_as_reproduced_in_Johnson_2006_Table_7",
+        "temperature_K": 941.0,
+        "mixture_molar_mass_g_mol": 40.0,
+        "Pr_experimental": 0.214,
+        "Pr_Hirschfelder_calculated": 0.224,
+        "Hirschfelder_Pr_error_pct": 4.672897196261694,
+        "current_Tournier_mu_Pa_s": 6.293915797684654e-05,
+        "current_Tournier_k_W_mK": 0.15218433210213542,
+        "current_Tournier_Pr_using_ideal_Cp": 0.21491423511352734,
+        "Tournier_Pr_error_vs_Taylor_pct": 0.42721266987257867,
+        "GRC_mu_at_940K_Pa_s": 6.09933e-05,
+        "ideal_Cp_J_kgK": 519.6539067463412,
+        "k_inferred_from_Taylor_Pr_and_GRC_mu_W_mK": 0.14810937677734398,
+        "Tournier_k_error_vs_Taylor_inferred_pct": 2.7513148819182485,
+        "evidence_class": "Taylor_Pr_is_direct_experimental; conductivity_is_indirectly_inferred_using_GRC_viscosity_and_ideal_Cp"
+      },
+      "Tournier_Eq35_formula_audit": {
+        "source": "Tournier, El-Genk and Gallo (2006), AIAA 2006-4154, Eqs. (34)-(36)",
+        "L11_cross_composition_factor": "x1*x2",
+        "L22_cross_composition_factor": "x1*x2",
+        "implementation_status": "CORRECTED_EXTRA_MOLE_FRACTION_REMOVED_FROM_BOTH_CROSS_TERMS",
+        "prior_implementation": "L11 used x1*x2^2; L22 used x1^2*x2"
+      },
+      "Hashimoto_Eq7_in_range_1400K": {
+        "temperature_K": 1400.0,
+        "n_points": 1,
+        "error_pct": 4.557922977343631,
+        "evidence_class": "correlation_comparison_at_Tournier_upper_validity_boundary_not_pointwise_direct_measurement"
+      },
+      "Hashimoto_Eq7_400_1400K_correlation_comparison": {
+        "n_points": 6,
+        "MAPE_pct": 7.196949528038975,
+        "RMSE_pct": 9.481251744069267,
+        "max_abs_error_pct": 18.15117300988123,
+        "largest_difference_temperature_K": 400.0,
+        "evidence_class": "correlation_comparison_not_pointwise_direct_measurement"
+      },
+      "Hashimoto_Eq7_1500K_out_of_range_diagnostic": {
+        "temperature_K": 1500.0,
+        "error_pct": 0.7426629213448166,
+        "evidence_class": "Tournier_extrapolation_diagnostic_not_validation"
+      },
+      "Zhao_Deng_Huang_2026_preprint": {
+        "title": "Transport Properties of He-Xe Gas Mixtures at High Pressures: An Equilibrium Molecular Dynamics Study",
+        "state_points_reported": 208,
+        "x_He": [
+          0.72,
+          0.88
+        ],
+        "temperature_range_K": [
+          400.0,
+          1600.0
+        ],
+        "pressure_range_MPa": [
+          1.0,
+          10.0
+        ],
+        "method": "equilibrium molecular dynamics",
+        "reported_comparison": "Tournier model predictions reported within approximately 5% of EMD results",
+        "raw_pointwise_data_available_for_this_audit": false,
+        "evidence_class": "independent_computational_model_evidence_not_experimental_measurement"
+      },
+      "status": "DILUTE_CONDUCTIVITY_EQUATION_IMPLEMENTATION_CORRECTED; HIGH_T_CORRELATION_CORROBORATION; LOWER_T_AND_DENSE_EVIDENCE_GAPS_REMAIN",
+      "interpretation": "The major prior discrepancy was traced to an implementation error in Tournier & El-Genk (2006) Eqs. (35a)-(35b): an extra mole-fraction factor was present in each cross term. The corrected implementation gives 6.07% MAPE against Johnson Table 5 Hirschfelder third-order values and 9.12% against the NASA GRC curve fit; it reproduces Taylor's experimental Prandtl number at 941 K within 0.43%. It agrees with Hashimoto Eq. (7) at 1400 K, the Tournier upper validity boundary, within 0.03%. Across the broader 400-1400 K correlation comparison, MAPE is 7.20%, mainly due to lower-temperature differences. The 1500 K comparison is outside Tournier's stated range and is not treated as validation. These checks support the corrected dilute-mixture implementation but do not establish dense-gas conductivity validation at all plant pressures and states.",
+      "limitations": [
+        "Johnson Table 5 Hirschfelder and NASA GRC values are calculated/analytical references, not direct conductivity measurements.",
+        "Taylor's Prandtl number is direct experimental evidence, but the conductivity inferred from it depends on viscosity and Cp assumptions.",
+        "The NASA Hirschfelder/GRC references are analytical calculations; Taylor's Prandtl constraint is experimental but conductivity is inferred indirectly.",
+        "The Zhao et al. 2026 EMD preprint provides high-pressure computational evidence but raw pointwise values were not available for this audit.",
+        "The benchmark does not directly validate dense-gas conductivity at every plant state."
+      ]
+    },
+    "independent_viscosity_evidence": {
+      "n_temperature_points": 9,
+      "Tournier_vs_Hirschfelder": {
+        "n": 9,
+        "bias": 1.3763314875716735,
+        "RMSE": 1.6924155695140042,
+        "MAPE_pct": 2.336483901410306,
+        "RMSPE_pct": 2.645351001886378,
+        "max_abs_pct": 4.06312660885068
+      },
+      "Tournier_vs_NASA_GRC_curve_fit": {
+        "n": 9,
+        "bias": 1.402809265349453,
+        "RMSE": 1.709524239511324,
+        "MAPE_pct": 2.3128369639520177,
+        "RMSPE_pct": 2.661009134235314,
+        "max_abs_pct": 4.148423185297866
+      },
+      "interpretation": "Independent analytical cross-check at M=39.94 kg/kmol; not a substitute for Kestin's direct experimental viscosity comparison."
+    }
+  },
+  "Hurly_Qiu_density_model_form_audit": {
+    "n_Qiu_points_in_Hurly_source_envelope": 24,
+    "x_He_range": [
+      0.67,
+      0.67
+    ],
+    "temperature_range_K": [
+      313.68,
+      373.52
+    ],
+    "pressure_range_MPa": [
+      0.536,
+      4.01
+    ],
+    "production_Tournier_model": {
+      "n": 24,
+      "bias": 0.12569742464867537,
+      "RMSE": 0.24458461172729987,
+      "MAPE_pct": 0.3269745287157439,
+      "RMSPE_pct": 0.43209453885844246,
+      "max_abs_pct": 1.0756715573972881
+    },
+    "Hurly_interaction_hybrid_model": {
+      "n": 24,
+      "bias": 0.10889902781761485,
+      "RMSE": 0.2173958713445054,
+      "MAPE_pct": 0.29931452570831624,
+      "RMSPE_pct": 0.38963095984170243,
+      "max_abs_pct": 0.973400786554436
+    },
+    "interpretation": "Qiu is an independent density dataset. The modest difference between these two unrefitted model forms quantifies EOS third-virial/interactions sensitivity in the common experimental envelope; it does not validate either model outside that envelope."
+  },
+  "Hurly_caloric_model_form_sensitivity": {
+    "state": "compressor_inlet",
+    "temperature_K": 304.8,
+    "pressure_MPa": 1.5,
+    "x_He": 0.71720255,
+    "Hurly_source_envelope": {
+      "temperature_K": [
+        210.0,
+        400.0
+      ],
+      "pressure_MPa": [
+        0.5,
+        5.0
+      ],
+      "x_He": [
+        0.2012,
+        0.74128
+      ]
+    },
+    "production_Tournier": {
+      "Cp_J_kg_K": 526.9575391689818,
+      "Cv_J_kg_K": 314.00708865299964,
+      "gamma": 1.6781708382109415,
+      "density_kg_m3": 23.568910825818257
+    },
+    "Hurly_interaction_hybrid": {
+      "Cp_J_kg_K": 527.250361598674,
+      "Cv_J_kg_K": 314.01162948638614,
+      "gamma": 1.6790790916281422,
+      "density_kg_m3": 23.56488059489195
+    },
+    "relative_change_percent": {
+      "Cp": 0.05556850560557436,
+      "Cv": 0.0014460926363035753,
+      "gamma": 0.05412163032036954,
+      "density": -0.017099775870388356
+    },
+    "analytic_identity_Cp_minus_Cv_J_mol_K": 8.529549397397158,
+    "thermodynamic_Cp_minus_Cv_identity_J_mol_K": 8.529549397395797,
+    "Cp_Cv_identity_relative_closure": 1.5952652075571908e-13,
+    "evidence_class": "source-range-supported_model_form_sensitivity_not_experimental_Cp_Cv_validation",
+    "interpretation": "Hurly's independently measured mixture virial interaction coefficients change the compressor-inlet caloric predictions only modestly. This tests sensitivity to the third-virial interaction treatment, not absolute experimental accuracy of Cp/Cv."
+  },
+  "Zhao_2026_pointwise_reproduction_evidence_gate": {
+    "source_publication": "Zhao, Deng and Huang, Int J Heat Mass Transfer 271 (2026), 129289, DOI 10.1016/j.ijheatmasstransfer.2026.129289",
+    "published_EMD_coverage": {
+      "N": 416,
+      "T_K": [
+        400,
+        1600
+      ],
+      "P_MPa": [
+        1,
+        10
+      ],
+      "x_He": [
+        0.72,
+        0.8,
+        0.88,
+        0.95
+      ]
+    },
+    "reported_aggregate_Tournier_EMD_difference": "approximately 5 percent, a summary description NOT a pointwise bound, not adopted as 95% interval",
+    "full_equations_and_coefficients_accessible": true,
+    "published_EMD_correlations_reproduced": true,
+    "source_access_status": "Full article and complete 416-state EMD supplementary dataset embedded; pointwise calculations performed.",
+    "composition_note": "Target xHe=0.71720255 is 0.00279745 below published smallest xHe=0.72; no exact composition validation.",
+    "Qiu_density_residuals": {
+      "sample_size": 240,
+      "P90_abs_pct": 4.8845607384449155,
+      "P95_abs_pct": 6.852952137817258,
+      "max_abs_pct": 12.998847286986088,
+      "calibration": "not calibrated: pooled in-sample errors at measured Qiu states, not pointwise predictive coverage"
+    },
+    "field_interpretation": "Four-state numbers quantify agreement among currently implemented models; they cannot be used to certify safety constraints without measured/model-calibrated coverage.",
+    "required_source_to_reproduce": "All original equations, coefficient tables and 416 observations now incorporated",
+    "control_ready": false,
+    "Zhao_2026_PDF_reproduction": {
+      "source": "Zhao, Deng and Huang (2026), IJHMT 271 129289, DOI:10.1016/j.ijheatmasstransfer.2026.129289",
+      "source_locations": "Table 3 and Eqs. 22-26, PDF page 7; reference EMD result Sec 3.2, PDF page 4; Table 4 publication diagnostics",
+      "source_full_article_access": true,
+      "equations_coefficients_reproduced": true,
+      "full_416_state_supplementary_dataset_available": true,
+      "comparison_to_published_800K_1MPa_0p72_EMD_means_pct": {
+        "viscosity_microPa_s": 1.2066532765087268,
+        "conductivity_W_mK": 2.7299829569946015
+      },
+      "published_aggregate_fit_AAD_pct": {
+        "density": 0.0607,
+        "viscosity": 0.89,
+        "conductivity": 0.984,
+        "Cp": 0.00075
+      },
+      "published_aggregate_Tournier_vs_EMD_AAD_pct": {
+        "density": 0.111,
+        "viscosity": 1.32,
+        "conductivity": 1.48,
+        "Cp": 0.192
+      },
+      "published_source_box": {
+        "T_K": [
+          400,
+          1600
+        ],
+        "P_MPa": [
+          1,
+          10
+        ],
+        "x_He": [
+          0.72,
+          0.95
+        ]
+      },
+      "source_composition_gap_absolute_xHe": 0.002797449999999979,
+      "mean_errors_are_not_95pct_bounds": true,
+      "high_pressure_direct_experimental_validation": false,
+      "full_pointwise_comparison_requires_supplement": null,
+      "control_ready": false,
+      "full_416_state_pointwise_reproduction": true
+    }
+  },
+  "Zhao_2026_peer_reviewed_correlation_reproduction": {
+    "source": "Zhao, Deng and Huang (2026), IJHMT 271 129289, DOI:10.1016/j.ijheatmasstransfer.2026.129289",
+    "source_locations": "Table 3 and Eqs. 22-26, PDF page 7; reference EMD result Sec 3.2, PDF page 4; Table 4 publication diagnostics",
+    "source_full_article_access": true,
+    "equations_coefficients_reproduced": true,
+    "full_416_state_supplementary_dataset_available": true,
+    "comparison_to_published_800K_1MPa_0p72_EMD_means_pct": {
+      "viscosity_microPa_s": 1.2066532765087268,
+      "conductivity_W_mK": 2.7299829569946015
+    },
+    "published_aggregate_fit_AAD_pct": {
+      "density": 0.0607,
+      "viscosity": 0.89,
+      "conductivity": 0.984,
+      "Cp": 0.00075
+    },
+    "published_aggregate_Tournier_vs_EMD_AAD_pct": {
+      "density": 0.111,
+      "viscosity": 1.32,
+      "conductivity": 1.48,
+      "Cp": 0.192
+    },
+    "published_source_box": {
+      "T_K": [
+        400,
+        1600
+      ],
+      "P_MPa": [
+        1,
+        10
+      ],
+      "x_He": [
+        0.72,
+        0.95
+      ]
+    },
+    "source_composition_gap_absolute_xHe": 0.002797449999999979,
+    "mean_errors_are_not_95pct_bounds": true,
+    "high_pressure_direct_experimental_validation": false,
+    "full_pointwise_comparison_requires_supplement": null,
+    "control_ready": false,
+    "full_416_state_pointwise_reproduction": true
+  },
+  "Zhao_2026_four_state_correlations": [
+    {
+      "state": "compressor_inlet",
+      "T_K": 304.8,
+      "P_MPa": 1.5,
+      "nominal_x_He": 0.71720255,
+      "zhao_nearest_published_composition": 0.72,
+      "zhao_nominal_outside_composition_by": 0.002797449999999979,
+      "inside_Zhao_temperature_pressure_box": false,
+      "inside_Zhao_complete_T_P_x_box_at_nominal_x": false,
+      "Zhao_x072_density_kg_m3": 23.23196103396433,
+      "Zhao_x072_mu_microPa_s": 27.74094627631478,
+      "Zhao_x072_k_W_mK": 0.06892852425077341,
+      "Zhao_x072_Cp_J_kgK": 524.8079664461926,
+      "nominal_x_extrapolated_Zhao_density_kg_m3": 23.439723358633245,
+      "nominal_x_extrapolated_Zhao_mu_microPa_s": 27.75997920996461,
+      "nominal_x_extrapolated_Zhao_k_W_mK": 0.06846162887058799,
+      "nominal_x_extrapolated_Zhao_Cp_J_kgK": 520.1360251005758,
+      "production_density_kg_m3": 23.568910825818257,
+      "production_mu_microPa_s": 26.256184977401652,
+      "production_k_W_mK": 0.06821387731015327,
+      "production_Cp_J_kgK": 526.9575391689818,
+      "density_production_minus_Zhao_pct": 0.5511475763105816,
+      "viscosity_production_minus_Zhao_pct": -5.417130254993709,
+      "conductivity_production_minus_Zhao_pct": -0.3618838238614481,
+      "Cp_production_minus_Zhao_pct": 1.3114865610562148,
+      "status": "TEMPERATURE_AND_COMPOSITION_EXTRAPOLATION",
+      "model_disagreement_not_uncertainty_bound": true
+    },
+    {
+      "state": "compressor_outlet",
+      "T_K": 427.4,
+      "P_MPa": 2.79,
+      "nominal_x_He": 0.71720255,
+      "zhao_nearest_published_composition": 0.72,
+      "zhao_nominal_outside_composition_by": 0.002797449999999979,
+      "inside_Zhao_temperature_pressure_box": true,
+      "inside_Zhao_complete_T_P_x_box_at_nominal_x": false,
+      "Zhao_x072_density_kg_m3": 30.716327512101163,
+      "Zhao_x072_mu_microPa_s": 35.33339308379425,
+      "Zhao_x072_k_W_mK": 0.08763196885215156,
+      "Zhao_x072_Cp_J_kgK": 524.8079664461926,
+      "nominal_x_extrapolated_Zhao_density_kg_m3": 30.990634282145475,
+      "nominal_x_extrapolated_Zhao_mu_microPa_s": 35.35763515973098,
+      "nominal_x_extrapolated_Zhao_k_W_mK": 0.08704069685118594,
+      "nominal_x_extrapolated_Zhao_Cp_J_kgK": 520.1360251005758,
+      "production_density_kg_m3": 31.093173821862244,
+      "production_mu_microPa_s": 34.836549660245964,
+      "production_k_W_mK": 0.08742474433979923,
+      "production_Cp_J_kgK": 524.9271863622196,
+      "density_production_minus_Zhao_pct": 0.33087267199253473,
+      "viscosity_production_minus_Zhao_pct": -1.4737566501010944,
+      "conductivity_production_minus_Zhao_pct": 0.4412274976036735,
+      "Cp_production_minus_Zhao_pct": 0.9211362086902796,
+      "status": "COMPOSITION_EXTRAPOLATION_AND_TP_SUPPORTED",
+      "model_disagreement_not_uncertainty_bound": true
+    },
+    {
+      "state": "turbine_outlet",
+      "T_K": 887.8,
+      "P_MPa": 1.51,
+      "nominal_x_He": 0.71720255,
+      "zhao_nearest_published_composition": 0.72,
+      "zhao_nominal_outside_composition_by": 0.002797449999999979,
+      "inside_Zhao_temperature_pressure_box": true,
+      "inside_Zhao_complete_T_P_x_box_at_nominal_x": false,
+      "Zhao_x072_density_kg_m3": 8.081864271259178,
+      "Zhao_x072_mu_microPa_s": 59.61759860461985,
+      "Zhao_x072_k_W_mK": 0.14500968049395552,
+      "Zhao_x072_Cp_J_kgK": 524.8079664461926,
+      "nominal_x_extrapolated_Zhao_density_kg_m3": 8.154346597839037,
+      "nominal_x_extrapolated_Zhao_mu_microPa_s": 59.65850196052205,
+      "nominal_x_extrapolated_Zhao_k_W_mK": 0.14401969774163093,
+      "nominal_x_extrapolated_Zhao_Cp_J_kgK": 520.1360251005758,
+      "production_density_kg_m3": 8.155317358493491,
+      "production_mu_microPa_s": 60.37038832627973,
+      "production_k_W_mK": 0.1462371666784033,
+      "production_Cp_J_kgK": 520.1402131665427,
+      "density_production_minus_Zhao_pct": 0.011904824535065051,
+      "viscosity_production_minus_Zhao_pct": 1.1932689262441694,
+      "conductivity_production_minus_Zhao_pct": 1.5396983687262602,
+      "Cp_production_minus_Zhao_pct": 0.000805186675176103,
+      "status": "COMPOSITION_EXTRAPOLATION_AND_TP_SUPPORTED",
+      "model_disagreement_not_uncertainty_bound": true
+    },
+    {
+      "state": "turbine_inlet",
+      "T_K": 1111.7,
+      "P_MPa": 2.74,
+      "nominal_x_He": 0.71720255,
+      "zhao_nearest_published_composition": 0.72,
+      "zhao_nominal_outside_composition_by": 0.002797449999999979,
+      "inside_Zhao_temperature_pressure_box": true,
+      "inside_Zhao_complete_T_P_x_box_at_nominal_x": false,
+      "Zhao_x072_density_kg_m3": 11.693307058006868,
+      "Zhao_x072_mu_microPa_s": 70.02754392508183,
+      "Zhao_x072_k_W_mK": 0.17002647290402784,
+      "Zhao_x072_Cp_J_kgK": 524.8079664461926,
+      "nominal_x_extrapolated_Zhao_density_kg_m3": 11.798107409201277,
+      "nominal_x_extrapolated_Zhao_mu_microPa_s": 70.0755894958389,
+      "nominal_x_extrapolated_Zhao_k_W_mK": 0.16886786350091218,
+      "nominal_x_extrapolated_Zhao_Cp_J_kgK": 520.1360251005758,
+      "production_density_kg_m3": 11.801438853023066,
+      "production_mu_microPa_s": 70.91961501359434,
+      "production_k_W_mK": 0.17118530159024278,
+      "production_Cp_J_kgK": 520.1799169784155,
+      "density_production_minus_Zhao_pct": 0.02823710368318158,
+      "viscosity_production_minus_Zhao_pct": 1.2044501142663366,
+      "conductivity_production_minus_Zhao_pct": 1.3723381354428548,
+      "Cp_production_minus_Zhao_pct": 0.008438538328732067,
+      "status": "COMPOSITION_EXTRAPOLATION_AND_TP_SUPPORTED",
+      "model_disagreement_not_uncertainty_bound": true
+    }
+  ],
+  "Zhao_2026_EMD_uncertainty_audit": {
+    "status": "EMPIRICAL_EMD_RESIDUALS_CALCULATED_CONTROL_BOUNDS_NOT_VALIDATED",
+    "original_numeric_rows_SHA256": "0ed106772f8bc2dd79da73e74ebaa3866df1d80e8c3c0966d18bce921aa353e1",
+    "n_raw_points": 416,
+    "source": "Zhao et al (2026), Supplementary S1, EMD means and standard errors",
+    "production_vs_EMD": {
+      "density": {
+        "production_all_416": {
+          "n": 416,
+          "bias_pct": 0.10873981345404507,
+          "MAPE_pct": 0.10928810922868583,
+          "P95_absolute_pct": 0.2570863617832279,
+          "maximum_absolute_pct": 0.5127717453319027
+        },
+        "published_fit_all_416": {
+          "n": 416,
+          "bias_pct": 0.01286568548885816,
+          "MAPE_pct": 0.06284951401582108,
+          "P95_absolute_pct": 0.15032899597673932,
+          "maximum_absolute_pct": 0.930947232819682
+        },
+        "production_xHe_0p72": {
+          "n": 104,
+          "bias_pct": 0.13841887949470325,
+          "MAPE_pct": 0.13841887949470325,
+          "P95_absolute_pct": 0.2895570411542599,
+          "maximum_absolute_pct": 0.5127717453319027
+        },
+        "by_composition": {
+          "0.72": {
+            "n": 104,
+            "bias_pct": 0.13841887949470325,
+            "MAPE_pct": 0.13841887949470325,
+            "P95_absolute_pct": 0.2895570411542599,
+            "maximum_absolute_pct": 0.5127717453319027
+          },
+          "0.8": {
+            "n": 104,
+            "bias_pct": 0.11694027192660189,
+            "MAPE_pct": 0.11694027192660189,
+            "P95_absolute_pct": 0.2446182786496851,
+            "maximum_absolute_pct": 0.4031451739881277
+          },
+          "0.88": {
+            "n": 104,
+            "bias_pct": 0.10042402754285444,
+            "MAPE_pct": 0.10078214482739949,
+            "P95_absolute_pct": 0.21212611955132338,
+            "maximum_absolute_pct": 0.33409963310539437
+          },
+          "0.95": {
+            "n": 104,
+            "bias_pct": 0.07917607485202073,
+            "MAPE_pct": 0.08101114066603869,
+            "P95_absolute_pct": 0.16967218182098448,
+            "maximum_absolute_pct": 0.28880795633421846
+          }
+        }
+      },
+      "viscosity": {
+        "production_all_416": {
+          "n": 416,
+          "bias_pct": 1.040530066248826,
+          "MAPE_pct": 1.2599299651106992,
+          "P95_absolute_pct": 2.769676249361047,
+          "maximum_absolute_pct": 3.7648390964660257
+        },
+        "published_fit_all_416": {
+          "n": 416,
+          "bias_pct": 0.03327195683434162,
+          "MAPE_pct": 0.8896030658697878,
+          "P95_absolute_pct": 2.2001903995882417,
+          "maximum_absolute_pct": 4.3258114760879085
+        },
+        "production_xHe_0p72": {
+          "n": 104,
+          "bias_pct": 0.9197655041786473,
+          "MAPE_pct": 1.339732171809256,
+          "P95_absolute_pct": 2.7622869497774722,
+          "maximum_absolute_pct": 3.4417952991149194
+        },
+        "by_composition": {
+          "0.72": {
+            "n": 104,
+            "bias_pct": 0.9197655041786473,
+            "MAPE_pct": 1.339732171809256,
+            "P95_absolute_pct": 2.7622869497774722,
+            "maximum_absolute_pct": 3.4417952991149194
+          },
+          "0.8": {
+            "n": 104,
+            "bias_pct": 0.7917508497609919,
+            "MAPE_pct": 0.9063839379634506,
+            "P95_absolute_pct": 1.7891112880459628,
+            "maximum_absolute_pct": 2.5215482172911354
+          },
+          "0.88": {
+            "n": 104,
+            "bias_pct": 1.4844748714839169,
+            "MAPE_pct": 1.7583289181804669,
+            "P95_absolute_pct": 3.2413018482432068,
+            "maximum_absolute_pct": 3.7648390964660257
+          },
+          "0.95": {
+            "n": 104,
+            "bias_pct": 0.966129039571748,
+            "MAPE_pct": 1.035274832489623,
+            "P95_absolute_pct": 2.0246972285929763,
+            "maximum_absolute_pct": 2.5050520116357604
+          }
+        },
+        "EMD_mean_standard_error_percent": {
+          "median": 1.6101550637275044,
+          "P95": 3.0445961899222898,
+          "maximum": 5.294805411725405
+        }
+      },
+      "conductivity": {
+        "production_all_416": {
+          "n": 416,
+          "bias_pct": 1.2237622004033277,
+          "MAPE_pct": 1.4756942458890063,
+          "P95_absolute_pct": 3.580900354897869,
+          "maximum_absolute_pct": 4.888676919758865
+        },
+        "published_fit_all_416": {
+          "n": 416,
+          "bias_pct": 0.01566468783996615,
+          "MAPE_pct": 0.9838614828490372,
+          "P95_absolute_pct": 2.520345279535177,
+          "maximum_absolute_pct": 5.152974497712625
+        },
+        "production_xHe_0p72": {
+          "n": 104,
+          "bias_pct": 1.2941901632049577,
+          "MAPE_pct": 1.9700880571692456,
+          "P95_absolute_pct": 4.07882869963327,
+          "maximum_absolute_pct": 4.888676919758865
+        },
+        "by_composition": {
+          "0.72": {
+            "n": 104,
+            "bias_pct": 1.2941901632049577,
+            "MAPE_pct": 1.9700880571692456,
+            "P95_absolute_pct": 4.07882869963327,
+            "maximum_absolute_pct": 4.888676919758865
+          },
+          "0.8": {
+            "n": 104,
+            "bias_pct": 0.8680427340935102,
+            "MAPE_pct": 0.9918426468416749,
+            "P95_absolute_pct": 1.7910678974962175,
+            "maximum_absolute_pct": 2.4160513636382253
+          },
+          "0.88": {
+            "n": 104,
+            "bias_pct": 1.9361041073805008,
+            "MAPE_pct": 2.074322792138005,
+            "P95_absolute_pct": 3.650455840148155,
+            "maximum_absolute_pct": 4.655822104178597
+          },
+          "0.95": {
+            "n": 104,
+            "bias_pct": 0.7967117969343427,
+            "MAPE_pct": 0.8665234874071002,
+            "P95_absolute_pct": 1.6916301990116949,
+            "maximum_absolute_pct": 2.438648425289495
+          }
+        },
+        "EMD_mean_standard_error_percent": {
+          "median": 1.652892561983471,
+          "P95": 3.232134929125105,
+          "maximum": 5.0565139797739445
+        }
+      }
+    },
+    "enthalpy_derived_Cp": {
+      "n_composition_pressure_slopes": 32,
+      "Zhao_fit_vs_EMD_slope": {
+        "n": 32,
+        "bias_pct": 0.0028143820488003256,
+        "MAPE_pct": 0.11532125687725178,
+        "P95_absolute_pct": 0.2911912090370001,
+        "maximum_absolute_pct": 0.4525651595624691
+      },
+      "xHe_0p72": {
+        "n": 8,
+        "bias_pct": -0.1730538106678458,
+        "MAPE_pct": 0.18628040087693618,
+        "P95_absolute_pct": 0.4158321805242313,
+        "maximum_absolute_pct": 0.4525651595624691
+      },
+      "method": "linear regression H(T) separately for each x,P; eV/atom -> J/mol -> J/kg"
+    },
+    "limits": [
+      "EMD standard errors describe simulation sampling, not model-form error",
+      "The empirical P95 is an observed residual quantile, not a 95% confidence or safety guarantee",
+      "Only 0.72<=xHe<=0.95, 400<=T<=1600 K, 1<=P<=10 MPa in source",
+      "The nominal 0.71720255 composition is slightly outside source domain; compressor inlet is below 400 K",
+      "High-pressure EMD is independent computational evidence, not direct experimental validation",
+      "EMD enthalpy has no supplied statistical errors; Cp derivative uncertainty is not independently quantified",
+      "The database is not an independent validation set for Zhao fitted correlations because those were fit to it",
+      "Properties are not yet validated for control; safety validation requires physical plant and disturbance tests"
+    ],
+    "control_ready": false
+  },
+  "Zhao_2026_EMD_group_held_out_transfer_audit": {
+    "status": "GROUP_HELD_OUT_TRANSFER_DIAGNOSTIC_ONLY",
+    "method": "Leave one complete temperature, pressure or composition group out; calibrate 95th absolute-percent-error quantile on the remaining published EMD states and measure held-out coverage.",
+    "n_raw_EMD_points": 416,
+    "n_groups": 75,
+    "summary": {
+      "density": {
+        "temperature": {
+          "n_held_out_groups": 13,
+          "aggregate_held_out_coverage_fraction": 0.9495192307692307,
+          "minimum_group_coverage_fraction": 0.78125,
+          "worst_group_value": 400.0
+        },
+        "pressure": {
+          "n_held_out_groups": 8,
+          "aggregate_held_out_coverage_fraction": 0.9110576923076923,
+          "minimum_group_coverage_fraction": 0.36538461538461536,
+          "worst_group_value": 10.0
+        },
+        "composition": {
+          "n_held_out_groups": 4,
+          "aggregate_held_out_coverage_fraction": 0.9471153846153846,
+          "minimum_group_coverage_fraction": 0.8461538461538461,
+          "worst_group_value": 0.72
+        }
+      },
+      "viscosity": {
+        "temperature": {
+          "n_held_out_groups": 13,
+          "aggregate_held_out_coverage_fraction": 0.9471153846153846,
+          "minimum_group_coverage_fraction": 0.90625,
+          "worst_group_value": 600.0
+        },
+        "pressure": {
+          "n_held_out_groups": 8,
+          "aggregate_held_out_coverage_fraction": 0.9495192307692307,
+          "minimum_group_coverage_fraction": 0.8846153846153846,
+          "worst_group_value": 1.0
+        },
+        "composition": {
+          "n_held_out_groups": 4,
+          "aggregate_held_out_coverage_fraction": 0.9134615384615384,
+          "minimum_group_coverage_fraction": 0.7019230769230769,
+          "worst_group_value": 0.88
+        }
+      },
+      "conductivity": {
+        "temperature": {
+          "n_held_out_groups": 13,
+          "aggregate_held_out_coverage_fraction": 0.9447115384615384,
+          "minimum_group_coverage_fraction": 0.8125,
+          "worst_group_value": 600.0
+        },
+        "pressure": {
+          "n_held_out_groups": 8,
+          "aggregate_held_out_coverage_fraction": 0.9423076923076923,
+          "minimum_group_coverage_fraction": 0.8461538461538461,
+          "worst_group_value": 1.0
+        },
+        "composition": {
+          "n_held_out_groups": 4,
+          "aggregate_held_out_coverage_fraction": 0.9302884615384616,
+          "minimum_group_coverage_fraction": 0.8269230769230769,
+          "worst_group_value": 0.72
+        }
+      }
+    },
+    "limitations": [
+      "Training and test groups originate from the same computational EMD study.",
+      "Grouped holdout evaluates empirical transfer of a fixed production model, not independent experiments.",
+      "Reported coverage is retrospective and cannot provide 95% probabilistic safety guarantees.",
+      "Nominal helium composition 0.71720255 lies below minimum EMD composition 0.72.",
+      "Compressor inlet 304.8 K lies below minimum EMD temperature 400 K.",
+      "High-temperature and high-pressure model validity remains conditional.",
+      "No control-ready uncertainty bound is asserted."
+    ],
+    "control_ready": false
+  },
+  "Zhao_2026_four_state_uncertainty_screens": [
+    {
+      "state": "compressor_inlet",
+      "T_K": 304.8,
+      "P_MPa": 1.5,
+      "x_He": 0.71720255,
+      "within_EMD_temperature_pressure": false,
+      "within_EMD_composition": false,
+      "composition_gap_xHe": 0.002797449999999979,
+      "evidence_grade": "T_AND_COMPOSITION_EXTRAPOLATION",
+      "validated_95_percent_safety_bound": false,
+      "density_production": 23.568910825818257,
+      "density_published_fit_nominal_extrapolated": 23.439723358633245,
+      "density_production_vs_published_fit_pct": 0.5511475763105816,
+      "density_x072_EMD_empirical_abs_residual_P95_pct": 0.2895570411542599,
+      "density_nominal_vs_x072_fit_composition_shift_pct": 0.8942952528423023,
+      "density_illustrative_model_difference_scenario_pct": 1.445442829152884,
+      "viscosity_production": 26.256184977401652,
+      "viscosity_published_fit_nominal_extrapolated": 27.75997920996461,
+      "viscosity_production_vs_published_fit_pct": -5.417130254993709,
+      "viscosity_x072_EMD_empirical_abs_residual_P95_pct": 2.7622869497774722,
+      "viscosity_nominal_vs_x072_fit_composition_shift_pct": 0.06860953285533392,
+      "viscosity_illustrative_model_difference_scenario_pct": 5.485739787849043,
+      "conductivity_production": 0.06821387731015327,
+      "conductivity_published_fit_nominal_extrapolated": 0.06846162887058799,
+      "conductivity_production_vs_published_fit_pct": -0.3618838238614481,
+      "conductivity_x072_EMD_empirical_abs_residual_P95_pct": 4.07882869963327,
+      "conductivity_nominal_vs_x072_fit_composition_shift_pct": 0.6773616369426058,
+      "conductivity_illustrative_model_difference_scenario_pct": 4.756190336575876,
+      "Cp_production": 526.9575391689818,
+      "Cp_published_fit_nominal_extrapolated": 520.1360251005758,
+      "Cp_production_vs_published_fit_pct": 1.3114865610562148,
+      "Cp_x072_EMD_empirical_abs_residual_P95_pct": 0.4158321805242313,
+      "Cp_nominal_vs_x072_fit_composition_shift_pct": 0.8902192124203978,
+      "Cp_illustrative_model_difference_scenario_pct": 2.2017057734766126
+    },
+    {
+      "state": "compressor_outlet",
+      "T_K": 427.4,
+      "P_MPa": 2.79,
+      "x_He": 0.71720255,
+      "within_EMD_temperature_pressure": true,
+      "within_EMD_composition": false,
+      "composition_gap_xHe": 0.002797449999999979,
+      "evidence_grade": "T_P_INTERPOLATION_COMPOSITION_NEAR_EXTRAPOLATION",
+      "validated_95_percent_safety_bound": false,
+      "density_production": 31.093173821862244,
+      "density_published_fit_nominal_extrapolated": 30.990634282145475,
+      "density_production_vs_published_fit_pct": 0.33087267199253473,
+      "density_x072_EMD_empirical_abs_residual_P95_pct": 0.2895570411542599,
+      "density_nominal_vs_x072_fit_composition_shift_pct": 0.8930324432054735,
+      "density_illustrative_model_difference_scenario_pct": 1.2239051151980083,
+      "viscosity_production": 34.836549660245964,
+      "viscosity_published_fit_nominal_extrapolated": 35.35763515973098,
+      "viscosity_production_vs_published_fit_pct": -1.4737566501010944,
+      "viscosity_x072_EMD_empirical_abs_residual_P95_pct": 2.7622869497774722,
+      "viscosity_nominal_vs_x072_fit_composition_shift_pct": 0.06860953285534338,
+      "viscosity_illustrative_model_difference_scenario_pct": 2.8308964826328156,
+      "conductivity_production": 0.08742474433979923,
+      "conductivity_published_fit_nominal_extrapolated": 0.08704069685118594,
+      "conductivity_production_vs_published_fit_pct": 0.4412274976036735,
+      "conductivity_x072_EMD_empirical_abs_residual_P95_pct": 4.07882869963327,
+      "conductivity_nominal_vs_x072_fit_composition_shift_pct": 0.6747218038238829,
+      "conductivity_illustrative_model_difference_scenario_pct": 4.753550503457153,
+      "Cp_production": 524.9271863622196,
+      "Cp_published_fit_nominal_extrapolated": 520.1360251005758,
+      "Cp_production_vs_published_fit_pct": 0.9211362086902796,
+      "Cp_x072_EMD_empirical_abs_residual_P95_pct": 0.4158321805242313,
+      "Cp_nominal_vs_x072_fit_composition_shift_pct": 0.8902192124203978,
+      "Cp_illustrative_model_difference_scenario_pct": 1.8113554211106773
+    },
+    {
+      "state": "turbine_outlet",
+      "T_K": 887.8,
+      "P_MPa": 1.51,
+      "x_He": 0.71720255,
+      "within_EMD_temperature_pressure": true,
+      "within_EMD_composition": false,
+      "composition_gap_xHe": 0.002797449999999979,
+      "evidence_grade": "T_P_INTERPOLATION_COMPOSITION_NEAR_EXTRAPOLATION",
+      "validated_95_percent_safety_bound": false,
+      "density_production": 8.155317358493491,
+      "density_published_fit_nominal_extrapolated": 8.154346597839037,
+      "density_production_vs_published_fit_pct": 0.011904824535065051,
+      "density_x072_EMD_empirical_abs_residual_P95_pct": 0.2895570411542599,
+      "density_nominal_vs_x072_fit_composition_shift_pct": 0.8968515697253368,
+      "density_illustrative_model_difference_scenario_pct": 1.1864086108795966,
+      "viscosity_production": 60.37038832627973,
+      "viscosity_published_fit_nominal_extrapolated": 59.65850196052205,
+      "viscosity_production_vs_published_fit_pct": 1.1932689262441694,
+      "viscosity_x072_EMD_empirical_abs_residual_P95_pct": 2.7622869497774722,
+      "viscosity_nominal_vs_x072_fit_composition_shift_pct": 0.06860953285534116,
+      "viscosity_illustrative_model_difference_scenario_pct": 2.8308964826328133,
+      "conductivity_production": 0.1462371666784033,
+      "conductivity_published_fit_nominal_extrapolated": 0.14401969774163093,
+      "conductivity_production_vs_published_fit_pct": 1.5396983687262602,
+      "conductivity_x072_EMD_empirical_abs_residual_P95_pct": 4.07882869963327,
+      "conductivity_nominal_vs_x072_fit_composition_shift_pct": 0.6827011472284829,
+      "conductivity_illustrative_model_difference_scenario_pct": 4.761529846861753,
+      "Cp_production": 520.1402131665427,
+      "Cp_published_fit_nominal_extrapolated": 520.1360251005758,
+      "Cp_production_vs_published_fit_pct": 0.000805186675176103,
+      "Cp_x072_EMD_empirical_abs_residual_P95_pct": 0.4158321805242313,
+      "Cp_nominal_vs_x072_fit_composition_shift_pct": 0.8902192124203978,
+      "Cp_illustrative_model_difference_scenario_pct": 1.3060513929446291
+    },
+    {
+      "state": "turbine_inlet",
+      "T_K": 1111.7,
+      "P_MPa": 2.74,
+      "x_He": 0.71720255,
+      "within_EMD_temperature_pressure": true,
+      "within_EMD_composition": false,
+      "composition_gap_xHe": 0.002797449999999979,
+      "evidence_grade": "T_P_INTERPOLATION_COMPOSITION_NEAR_EXTRAPOLATION",
+      "validated_95_percent_safety_bound": false,
+      "density_production": 11.801438853023066,
+      "density_published_fit_nominal_extrapolated": 11.798107409201277,
+      "density_production_vs_published_fit_pct": 0.02823710368318158,
+      "density_x072_EMD_empirical_abs_residual_P95_pct": 0.2895570411542599,
+      "density_nominal_vs_x072_fit_composition_shift_pct": 0.8962421894381764,
+      "density_illustrative_model_difference_scenario_pct": 1.1857992305924363,
+      "viscosity_production": 70.91961501359434,
+      "viscosity_published_fit_nominal_extrapolated": 70.0755894958389,
+      "viscosity_production_vs_published_fit_pct": 1.2044501142663366,
+      "viscosity_x072_EMD_empirical_abs_residual_P95_pct": 2.7622869497774722,
+      "viscosity_nominal_vs_x072_fit_composition_shift_pct": 0.06860953285534246,
+      "viscosity_illustrative_model_difference_scenario_pct": 2.8308964826328147,
+      "conductivity_production": 0.17118530159024278,
+      "conductivity_published_fit_nominal_extrapolated": 0.16886786350091218,
+      "conductivity_production_vs_published_fit_pct": 1.3723381354428548,
+      "conductivity_x072_EMD_empirical_abs_residual_P95_pct": 4.07882869963327,
+      "conductivity_nominal_vs_x072_fit_composition_shift_pct": 0.6814288288916273,
+      "conductivity_illustrative_model_difference_scenario_pct": 4.760257528524898,
+      "Cp_production": 520.1799169784155,
+      "Cp_published_fit_nominal_extrapolated": 520.1360251005758,
+      "Cp_production_vs_published_fit_pct": 0.008438538328732067,
+      "Cp_x072_EMD_empirical_abs_residual_P95_pct": 0.4158321805242313,
+      "Cp_nominal_vs_x072_fit_composition_shift_pct": 0.8902192124203978,
+      "Cp_illustrative_model_difference_scenario_pct": 1.3060513929446291
+    }
+  ],
+  "four_state_source_qualified_property_comparison": [
+    {
+      "state": "compressor_inlet",
+      "T_K": 304.8,
+      "P_MPa": 1.5,
+      "x_He": 0.71720255,
+      "density_virial_kg_m3": 23.568910825818257,
+      "density_ideal_kg_m3": 23.675660755312578,
+      "density_ideal_minus_virial_pct_of_virial": 0.45292686744515387,
+      "Cp_virial_J_kgK": 526.9575391689818,
+      "Cp_ideal_J_kgK": 519.6539067463412,
+      "Cp_ideal_minus_virial_pct_of_virial": -1.3860001764389789,
+      "Cv_virial_J_kgK": 314.00708865299964,
+      "Cv_ideal_J_kgK": 311.79234404780476,
+      "Cv_ideal_minus_virial_pct_of_virial": -0.7053167540565723,
+      "mu_dense_Pa_s": 2.6256184977401652e-05,
+      "mu_dilute_Pa_s": 2.6206132832918052e-05,
+      "mu_dense_minus_dilute_pct_of_dilute": 0.19099401198458796,
+      "k_dense_W_mK": 0.06821387731015327,
+      "k_dilute_W_mK": 0.06781923043221622,
+      "k_dense_minus_dilute_pct_of_dilute": 0.581909991343083,
+      "NASA_Johnson_Hirschfelder_mu_Pa_s": null,
+      "NASA_Johnson_GRC_mu_Pa_s": null,
+      "NASA_Johnson_Hirschfelder_k_W_mK": null,
+      "NASA_Johnson_GRC_k_W_mK": null,
+      "mu_Tournier_dilute_minus_Johnson_Hirschfelder_pct": null,
+      "k_Tournier_dilute_minus_Johnson_Hirschfelder_pct": null,
+      "density_Qiu_TP_envelope": false,
+      "density_Hurly_TP_envelope": true,
+      "viscosity_Kestin_T_envelope_at_atmospheric_P_only": true,
+      "NASA_Johnson_T_interpolation_available": false,
+      "Zhao_EMD_TP_envelope": false,
+      "Zhao_EMD_exact_composition_supported": false,
+      "Zhao_EMD_nearest_composition_gap_mole_fraction": 0.002797449999999979,
+      "Zhao_EMD_pointwise_comparison_available": true,
+      "density_95pct_predictive_lower_kg_m3": null,
+      "density_95pct_predictive_upper_kg_m3": null,
+      "Cp_95pct_predictive_lower_J_kgK": null,
+      "Cp_95pct_predictive_upper_J_kgK": null,
+      "Cv_95pct_predictive_lower_J_kgK": null,
+      "Cv_95pct_predictive_upper_J_kgK": null,
+      "viscosity_95pct_predictive_lower_Pa_s": null,
+      "viscosity_95pct_predictive_upper_Pa_s": null,
+      "conductivity_95pct_predictive_lower_W_mK": null,
+      "conductivity_95pct_predictive_upper_W_mK": null,
+      "uncertainty_qualification": "NOT_CALIBRATED: numerical model spreads are sensitivity diagnostics, not physical error bounds or 95% intervals",
+      "control_ready": false,
+      "Zhao_fitted_density_kg_m3_at_nominal_x_extrapolated": 23.439723358633245,
+      "Zhao_fitted_viscosity_microPa_s_at_nominal_x_extrapolated": 27.75997920996461,
+      "Zhao_fitted_conductivity_W_mK_at_nominal_x_extrapolated": 0.06846162887058799,
+      "Zhao_fitted_Cp_J_kgK_at_nominal_x_extrapolated": 520.1360251005758
+    },
+    {
+      "state": "compressor_outlet",
+      "T_K": 427.4,
+      "P_MPa": 2.79,
+      "x_He": 0.71720255,
+      "density_virial_kg_m3": 31.093173821862244,
+      "density_ideal_kg_m3": 31.40476134929305,
+      "density_ideal_minus_virial_pct_of_virial": 1.0021091099157027,
+      "Cp_virial_J_kgK": 524.9271863622196,
+      "Cp_ideal_J_kgK": 519.6539067463412,
+      "Cp_ideal_minus_virial_pct_of_virial": -1.0045735395079274,
+      "Cv_virial_J_kgK": 313.56385354939533,
+      "Cv_ideal_J_kgK": 311.79234404780476,
+      "Cv_ideal_minus_virial_pct_of_virial": -0.5649597303827968,
+      "mu_dense_Pa_s": 3.4836549660245965e-05,
+      "mu_dilute_Pa_s": 3.47670923416705e-05,
+      "mu_dense_minus_dilute_pct_of_dilute": 0.19977891131326508,
+      "k_dense_W_mK": 0.08742474433979923,
+      "k_dilute_W_mK": 0.08690051926796954,
+      "k_dense_minus_dilute_pct_of_dilute": 0.6032473410350577,
+      "NASA_Johnson_Hirschfelder_mu_Pa_s": 3.47509916e-05,
+      "NASA_Johnson_GRC_mu_Pa_s": 3.4633819199999995e-05,
+      "NASA_Johnson_Hirschfelder_k_W_mK": 0.084180044,
+      "NASA_Johnson_GRC_k_W_mK": 0.081738084,
+      "mu_Tournier_dilute_minus_Johnson_Hirschfelder_pct": 0.04633174746731555,
+      "k_Tournier_dilute_minus_Johnson_Hirschfelder_pct": 3.2317341957786923,
+      "density_Qiu_TP_envelope": true,
+      "density_Hurly_TP_envelope": false,
+      "viscosity_Kestin_T_envelope_at_atmospheric_P_only": true,
+      "NASA_Johnson_T_interpolation_available": true,
+      "Zhao_EMD_TP_envelope": true,
+      "Zhao_EMD_exact_composition_supported": false,
+      "Zhao_EMD_nearest_composition_gap_mole_fraction": 0.002797449999999979,
+      "Zhao_EMD_pointwise_comparison_available": true,
+      "density_95pct_predictive_lower_kg_m3": null,
+      "density_95pct_predictive_upper_kg_m3": null,
+      "Cp_95pct_predictive_lower_J_kgK": null,
+      "Cp_95pct_predictive_upper_J_kgK": null,
+      "Cv_95pct_predictive_lower_J_kgK": null,
+      "Cv_95pct_predictive_upper_J_kgK": null,
+      "viscosity_95pct_predictive_lower_Pa_s": null,
+      "viscosity_95pct_predictive_upper_Pa_s": null,
+      "conductivity_95pct_predictive_lower_W_mK": null,
+      "conductivity_95pct_predictive_upper_W_mK": null,
+      "uncertainty_qualification": "NOT_CALIBRATED: numerical model spreads are sensitivity diagnostics, not physical error bounds or 95% intervals",
+      "control_ready": false,
+      "Zhao_fitted_density_kg_m3_at_nominal_x_extrapolated": 30.990634282145475,
+      "Zhao_fitted_viscosity_microPa_s_at_nominal_x_extrapolated": 35.35763515973098,
+      "Zhao_fitted_conductivity_W_mK_at_nominal_x_extrapolated": 0.08704069685118594,
+      "Zhao_fitted_Cp_J_kgK_at_nominal_x_extrapolated": 520.1360251005758
+    },
+    {
+      "state": "turbine_outlet",
+      "T_K": 887.8,
+      "P_MPa": 1.51,
+      "x_He": 0.71720255,
+      "density_virial_kg_m3": 8.155317358493491,
+      "density_ideal_kg_m3": 8.182530233018776,
+      "density_ideal_minus_virial_pct_of_virial": 0.33368259417818175,
+      "Cp_virial_J_kgK": 520.1402131665427,
+      "Cp_ideal_J_kgK": 519.6539067463412,
+      "Cp_ideal_minus_virial_pct_of_virial": -0.09349525529681531,
+      "Cv_virial_J_kgK": 312.2834514474272,
+      "Cv_ideal_J_kgK": 311.79234404780476,
+      "Cv_ideal_minus_virial_pct_of_virial": -0.15726334435787404,
+      "mu_dense_Pa_s": 6.037038832627973e-05,
+      "mu_dilute_Pa_s": 6.035494657082457e-05,
+      "mu_dense_minus_dilute_pct_of_dilute": 0.025584904523175286,
+      "k_dense_W_mK": 0.1462371666784033,
+      "k_dilute_W_mK": 0.14610253087273564,
+      "k_dense_minus_dilute_pct_of_dilute": 0.0921515902999255,
+      "NASA_Johnson_Hirschfelder_mu_Pa_s": 5.863371359999999e-05,
+      "NASA_Johnson_GRC_mu_Pa_s": 5.86654326e-05,
+      "NASA_Johnson_Hirschfelder_k_W_mK": 0.136590424,
+      "NASA_Johnson_GRC_k_W_mK": 0.13286639,
+      "mu_Tournier_dilute_minus_Johnson_Hirschfelder_pct": 2.935568745597204,
+      "k_Tournier_dilute_minus_Johnson_Hirschfelder_pct": 6.963963207798267,
+      "density_Qiu_TP_envelope": false,
+      "density_Hurly_TP_envelope": false,
+      "viscosity_Kestin_T_envelope_at_atmospheric_P_only": false,
+      "NASA_Johnson_T_interpolation_available": true,
+      "Zhao_EMD_TP_envelope": true,
+      "Zhao_EMD_exact_composition_supported": false,
+      "Zhao_EMD_nearest_composition_gap_mole_fraction": 0.002797449999999979,
+      "Zhao_EMD_pointwise_comparison_available": true,
+      "density_95pct_predictive_lower_kg_m3": null,
+      "density_95pct_predictive_upper_kg_m3": null,
+      "Cp_95pct_predictive_lower_J_kgK": null,
+      "Cp_95pct_predictive_upper_J_kgK": null,
+      "Cv_95pct_predictive_lower_J_kgK": null,
+      "Cv_95pct_predictive_upper_J_kgK": null,
+      "viscosity_95pct_predictive_lower_Pa_s": null,
+      "viscosity_95pct_predictive_upper_Pa_s": null,
+      "conductivity_95pct_predictive_lower_W_mK": null,
+      "conductivity_95pct_predictive_upper_W_mK": null,
+      "uncertainty_qualification": "NOT_CALIBRATED: numerical model spreads are sensitivity diagnostics, not physical error bounds or 95% intervals",
+      "control_ready": false,
+      "Zhao_fitted_density_kg_m3_at_nominal_x_extrapolated": 8.154346597839037,
+      "Zhao_fitted_viscosity_microPa_s_at_nominal_x_extrapolated": 59.65850196052205,
+      "Zhao_fitted_conductivity_W_mK_at_nominal_x_extrapolated": 0.14401969774163093,
+      "Zhao_fitted_Cp_J_kgK_at_nominal_x_extrapolated": 520.1360251005758
+    },
+    {
+      "state": "turbine_inlet",
+      "T_K": 1111.7,
+      "P_MPa": 2.74,
+      "x_He": 0.71720255,
+      "density_virial_kg_m3": 11.801438853023066,
+      "density_ideal_kg_m3": 11.857380846823668,
+      "density_ideal_minus_virial_pct_of_virial": 0.47402689195200515,
+      "Cp_virial_J_kgK": 520.1799169784155,
+      "Cp_ideal_J_kgK": 519.6539067463412,
+      "Cp_ideal_minus_virial_pct_of_virial": -0.10112082664199432,
+      "Cv_virial_J_kgK": 312.63262319854425,
+      "Cv_ideal_J_kgK": 311.79234404780476,
+      "Cv_ideal_minus_virial_pct_of_virial": -0.26877526156502646,
+      "mu_dense_Pa_s": 7.091961501359434e-05,
+      "mu_dilute_Pa_s": 7.089662036939516e-05,
+      "mu_dense_minus_dilute_pct_of_dilute": 0.03243404844880953,
+      "k_dense_W_mK": 0.17118530159024278,
+      "k_dilute_W_mK": 0.17098981638981076,
+      "k_dense_minus_dilute_pct_of_dilute": 0.11432563912834065,
+      "NASA_Johnson_Hirschfelder_mu_Pa_s": 6.8329288e-05,
+      "NASA_Johnson_GRC_mu_Pa_s": 6.82609399e-05,
+      "NASA_Johnson_Hirschfelder_k_W_mK": 0.158332241,
+      "NASA_Johnson_GRC_k_W_mK": 0.15396764000000002,
+      "mu_Tournier_dilute_minus_Johnson_Hirschfelder_pct": 3.757294191906629,
+      "k_Tournier_dilute_minus_Johnson_Hirschfelder_pct": 7.994313293279757,
+      "density_Qiu_TP_envelope": false,
+      "density_Hurly_TP_envelope": false,
+      "viscosity_Kestin_T_envelope_at_atmospheric_P_only": false,
+      "NASA_Johnson_T_interpolation_available": true,
+      "Zhao_EMD_TP_envelope": true,
+      "Zhao_EMD_exact_composition_supported": false,
+      "Zhao_EMD_nearest_composition_gap_mole_fraction": 0.002797449999999979,
+      "Zhao_EMD_pointwise_comparison_available": true,
+      "density_95pct_predictive_lower_kg_m3": null,
+      "density_95pct_predictive_upper_kg_m3": null,
+      "Cp_95pct_predictive_lower_J_kgK": null,
+      "Cp_95pct_predictive_upper_J_kgK": null,
+      "Cv_95pct_predictive_lower_J_kgK": null,
+      "Cv_95pct_predictive_upper_J_kgK": null,
+      "viscosity_95pct_predictive_lower_Pa_s": null,
+      "viscosity_95pct_predictive_upper_Pa_s": null,
+      "conductivity_95pct_predictive_lower_W_mK": null,
+      "conductivity_95pct_predictive_upper_W_mK": null,
+      "uncertainty_qualification": "NOT_CALIBRATED: numerical model spreads are sensitivity diagnostics, not physical error bounds or 95% intervals",
+      "control_ready": false,
+      "Zhao_fitted_density_kg_m3_at_nominal_x_extrapolated": 11.798107409201277,
+      "Zhao_fitted_viscosity_microPa_s_at_nominal_x_extrapolated": 70.0755894958389,
+      "Zhao_fitted_conductivity_W_mK_at_nominal_x_extrapolated": 0.16886786350091218,
+      "Zhao_fitted_Cp_J_kgK_at_nominal_x_extrapolated": 520.1360251005758
+    }
+  ],
+  "physical_property_evidence_gap_register": [
+    {
+      "property": "EOS density/pressure",
+      "available_evidence": "Qiu et al. 240 explicit He-Xe density rows; independent Hurly B12/C112/C122 cross-check in the common source envelope; source-equation checks and 638-point numerical grid",
+      "coverage": "240 explicit Qiu rows reproduced in the script; the source handover reports 270 article points, leaving 30 rows unreconciled pending full source-table verification; only 30/240 rows lie within all tabulated coefficient ranges; 24 rows overlap Hurly's T/P/composition envelope",
+      "status": "PARTIAL_EXTERNAL_VALIDATION; SOURCE_TABLE_COMPLETENESS_AND_TURBINE_EXTRAPOLATION_REMAIN"
+    },
+    {
+      "property": "EOS turbine-state applicability",
+      "available_evidence": "Virial model evaluated at 887.8 K and 1111.7 K",
+      "coverage": "No direct He-Xe mixture density measurements at either turbine temperature; several source coefficients extrapolated",
+      "status": "NOT_EXPERIMENTALLY_VALIDATED"
+    },
+    {
+      "property": "Cp/Cv/gamma",
+      "available_evidence": "Tournier & El-Genk Eqs. (12)-(15); numerical enthalpy/internal-energy derivatives; independent analytic Eq. (13)/(15) cross-check; Hurly interaction-coefficient model-form sensitivity at compressor inlet; Dragunov et al. 2019 independent calculation methodology",
+      "coverage": "Analytic/numerical identities pass; Hurly mixture interaction coefficients alter compressor-inlet Cp by about 0.06%, Cv by about 0.00%, and gamma by about 0.05%; only one state is inside Hurly's 210-400 K range; no direct He-Xe Cp/Cv measurements at plant states identified",
+      "status": "NUMERICAL_AND_MODEL_FORM_SENSITIVITY_CHECKED; ABSOLUTE_CALORIC_VALIDATION_INCOMPLETE"
+    },
+    {
+      "property": "Viscosity",
+      "available_evidence": "Kestin et al. 18 direct measurements at three compositions and six temperatures; Tournier et al. compiled dilute He-Xe dataset",
+      "coverage": "Kestin near-atmospheric data 298.15-778.15 K; nominal-composition reference interpolated, not measured; turbine outlet/inlet exceed Kestin range",
+      "status": "DILUTE_RANGE_SUPPORTED; DENSE/HIGH_T GAPS REMAIN"
+    },
+    {
+      "property": "Thermal conductivity",
+      "available_evidence": "Corrected Tournier Eqs. (34)-(36); Johnson NASA Table 5; Taylor experimental Pr; Hashimoto Eq. (7); Gandhi and Saxena (1967) direct hot-wire He-Xe mixture measurements; Zhao et al. 2026 EMD preprint",
+      "coverage": "Taylor Pr error 0.43%; Hashimoto Eq.7 agreement at 1400 K is 0.02%; Hashimoto Eq7 correlation comparison 400-1400 K MAPE 7.20%; Gandhi/Saxena report He-Xe measurements at 303.2-363.2 K with stated accuracy \u00b12%, but pointwise source table not retrieved; Hashimoto Eq.8 remains inconsistent; dense high-pressure EMD pointwise data not independently reprocessed",
+      "status": "DILUTE_EQUATION_IMPLEMENTATION_RECONCILED; CORRELATION_LEVEL_DIFFERENCES_AND_DENSE_VALIDATION_GAPS_REMAIN"
+    },
+    {
+      "property": "Dense He-Xe transport",
+      "available_evidence": "Tournier-El-Genk corresponding-states pressure correction; Zhao et al. 2026 peer-reviewed EMD article (416 states, xHe=0.72/0.80/0.88/0.95, 400-1600 K, 1-10 MPa)",
+      "coverage": "Complete 416-state supplementary data embedded and independently compared; 3 of 4 plant states within T/P box and all require slight composition extrapolation; direct high-pressure experimental validation remains unavailable",
+      "status": "PEER_REVIEWED_CORRELATIONS_AND_RAW_EMD_REPRODUCED; DIRECT_HIGH_PRESSURE_EXPERIMENTAL_VALIDATION_UNAVAILABLE"
+    },
+    {
+      "property": "Density model-form sensitivity",
+      "available_evidence": "Independent Qiu density data within Hurly et al. (1997) temperature, pressure and composition overlap; Hurly B12/C112/C122 mixture coefficients",
+      "coverage": "24 independent Qiu observations at xHe=0.67, 313.68-373.52 K and 0.536-4.01 MPa; hybrid comparison modestly improves density residuals",
+      "status": "OVERLAP_CROSSCHECK_COMPLETED; FULL_COMPOSITION_AND_HIGH_T_DENSITY_GAPS_REMAIN"
+    },
+    {
+      "property": "Caloric model-form sensitivity",
+      "available_evidence": "Hurly et al. (1997) measured mixture virial interactions, propagated through Cp/Cv thermodynamic derivatives",
+      "coverage": "One compressor-inlet state lies inside Hurly's source envelope; no direct experimental He-Xe Cp/Cv values at the four plant states identified",
+      "status": "INLET_MODEL_FORM_SENSITIVITY_QUANTIFIED; ABSOLUTE_CALORIC_VALIDATION_INCOMPLETE"
+    }
+  ],
+  "extended_reference_state_property_screens": [
+    {
+      "state": "compressor_inlet",
+      "temperature_K": 304.8,
+      "pressure_MPa": 1.5,
+      "rho_virial_second_order_kg_m3": 23.56988912430311,
+      "rho_virial_third_order_kg_m3": 23.568910825818257,
+      "third_minus_second_density_pct": -0.004150628285493063,
+      "rho_vs_ideal_pct": -0.4508846895450079,
+      "Cp_production_J_kgK": 526.9575391689818,
+      "Cp_monatomic_ideal_J_kgK": 519.6539067463412,
+      "Cp_nonideal_vs_ideal_pct": 1.4054801335700695,
+      "Cv_production_J_kgK": 314.00708865299964,
+      "Cv_monatomic_ideal_J_kgK": 311.79234404780476,
+      "Cv_nonideal_vs_ideal_pct": 0.7103268080422387,
+      "gamma_production": 1.6781708382109415,
+      "Pr_production_dense": 0.20283108319365045,
+      "within_Qiu_global_temperature_pressure_box": false,
+      "within_Zhao_2026_published_EMD_temperature_pressure_box": false,
+      "all_Tournier_density_coefficients_in_original_ranges": true,
+      "source_coverage_note": "Published 416-state EMD observations independently compared; Cp/Cv experimental validation and certified control uncertainty remain unavailable."
+    },
+    {
+      "state": "compressor_outlet",
+      "temperature_K": 427.4,
+      "pressure_MPa": 2.79,
+      "rho_virial_second_order_kg_m3": 31.0947594000495,
+      "rho_virial_third_order_kg_m3": 31.093173821862244,
+      "third_minus_second_density_pct": -0.00509918139857124,
+      "rho_vs_ideal_pct": -0.9921665188448251,
+      "Cp_production_J_kgK": 524.9271863622196,
+      "Cp_monatomic_ideal_J_kgK": 519.6539067463412,
+      "Cp_nonideal_vs_ideal_pct": 1.0147676265719552,
+      "Cv_production_J_kgK": 313.56385354939533,
+      "Cv_monatomic_ideal_J_kgK": 311.79234404780476,
+      "Cv_nonideal_vs_ideal_pct": 0.568169660162976,
+      "gamma_production": 1.6740679144623678,
+      "Pr_production_dense": 0.209170208432578,
+      "within_Qiu_global_temperature_pressure_box": true,
+      "within_Zhao_2026_published_EMD_temperature_pressure_box": true,
+      "all_Tournier_density_coefficients_in_original_ranges": false,
+      "source_coverage_note": "Published 416-state EMD observations independently compared; Cp/Cv experimental validation and certified control uncertainty remain unavailable."
+    },
+    {
+      "state": "turbine_outlet",
+      "temperature_K": 887.8,
+      "pressure_MPa": 1.51,
+      "rho_virial_second_order_kg_m3": 8.155333314166738,
+      "rho_virial_third_order_kg_m3": 8.155317358493491,
+      "third_minus_second_density_pct": -0.00019564710149744258,
+      "rho_vs_ideal_pct": -0.33257285644326934,
+      "Cp_production_J_kgK": 520.1402131665427,
+      "Cp_monatomic_ideal_J_kgK": 519.6539067463412,
+      "Cp_nonideal_vs_ideal_pct": 0.09358275072852695,
+      "Cv_production_J_kgK": 312.2834514474272,
+      "Cv_monatomic_ideal_J_kgK": 311.79234404780476,
+      "Cv_nonideal_vs_ideal_pct": 0.15751105150521028,
+      "gamma_production": 1.6656028705834516,
+      "Pr_production_dense": 0.2147269901777678,
+      "within_Qiu_global_temperature_pressure_box": false,
+      "within_Zhao_2026_published_EMD_temperature_pressure_box": true,
+      "all_Tournier_density_coefficients_in_original_ranges": false,
+      "source_coverage_note": "Published 416-state EMD observations independently compared; Cp/Cv experimental validation and certified control uncertainty remain unavailable."
+    },
+    {
+      "state": "turbine_inlet",
+      "temperature_K": 1111.7,
+      "pressure_MPa": 2.74,
+      "rho_virial_second_order_kg_m3": 11.801483714095452,
+      "rho_virial_third_order_kg_m3": 11.801438853023066,
+      "third_minus_second_density_pct": -0.00038013078247356447,
+      "rho_vs_ideal_pct": -0.47179047821161313,
+      "Cp_production_J_kgK": 520.1799169784155,
+      "Cp_monatomic_ideal_J_kgK": 519.6539067463412,
+      "Cp_nonideal_vs_ideal_pct": 0.10122318436276423,
+      "Cv_production_J_kgK": 312.63262319854425,
+      "Cv_monatomic_ideal_J_kgK": 311.79234404780476,
+      "Cv_nonideal_vs_ideal_pct": 0.26949960984630206,
+      "gamma_production": 1.6638695976653202,
+      "Pr_production_dense": 0.21550307828540463,
+      "within_Qiu_global_temperature_pressure_box": false,
+      "within_Zhao_2026_published_EMD_temperature_pressure_box": true,
+      "all_Tournier_density_coefficients_in_original_ranges": false,
+      "source_coverage_note": "Published 416-state EMD observations independently compared; Cp/Cv experimental validation and certified control uncertainty remain unavailable."
+    }
+  ],
+  "density_empirical_residual_screens": {
+    "all_240_absolute_residual_percentiles": {
+      "P50_pct": 0.4756128920156026,
+      "P90_pct": 4.8845607384449155,
+      "P95_pct": 6.852952137817258,
+      "P100_pct": 12.998847286986088
+    },
+    "source_range_30_absolute_residual_percentiles": {
+      "P50_pct": 0.5440138213296599,
+      "P90_pct": 4.133987224749471,
+      "P95_pct": 4.838835331025843,
+      "P100_pct": 5.25633253671828
+    },
+    "caution": "Descriptive in-sample absolute residual quantiles only. Not calibrated coverage, a statistical confidence interval, or a defensible turbine-state error bound."
+  },
+  "independent_property_evidence_provenance": {
+    "Zhao_Deng_Huang_peer_reviewed_2026": {
+      "doi": "10.1016/j.ijheatmasstransfer.2026.129289",
+      "journal": "International Journal of Heat and Mass Transfer",
+      "publication_version": "peer-reviewed article; volume 271, issue date 2026-12-15; available online in 2026",
+      "EMD_state_points_reported": 416,
+      "helium_mole_fractions": [
+        0.72,
+        0.8,
+        0.88,
+        0.95
+      ],
+      "temperature_K": [
+        400.0,
+        1600.0
+      ],
+      "pressure_MPa": [
+        1.0,
+        10.0
+      ],
+      "methods": "equilibrium molecular dynamics; bootstrap uncertainty",
+      "reported_atmospheric_experimental_agreement": "within approximately 2%",
+      "reported_Tournier_high_pressure_difference": "approximately 5% from article highlights",
+      "correlations_reported": [
+        "density",
+        "viscosity",
+        "thermal_conductivity",
+        "mass_specific_heat"
+      ],
+      "pointwise_values_or_coefficients_reproduced": true,
+      "evidence_category": "independent computational comparison; NOT direct dense He-Xe experiments",
+      "limitation": "Full 416-state supplementary dataset independently reproduced; residual distributions are empirical diagnostics, not certified extrapolation or control limits."
+    },
+    "Zhao_Deng_Huang_SSRN_2026_preprint": {
+      "ssrn_id": "6560849",
+      "reported_state_points": 208,
+      "composition": [
+        0.72,
+        0.88
+      ],
+      "interpretation": "Earlier manuscript version; not an additional independent 208-point dataset; do not add to the 416 points."
+    },
+    "Gandhi_Saxena_1967": {
+      "citation": "Gandhi and Saxena, Molecular Physics 12, 57 (1967), cited in Hashimoto et al. 1992",
+      "temperature_K": [
+        303.2,
+        363.2
+      ],
+      "evidence_category": "reported hot-wire measurements, primary pointwise table not accessible",
+      "pointwise_comparison_completed": false
+    },
+    "Van_Brutzel_Castelier_2023": {
+      "doi": "10.1016/j.jnucmat.2023.154654",
+      "temperature_K": [
+        200.0,
+        1000.0
+      ],
+      "evidence_category": "independent molecular dynamics EOS; designed for much higher densities",
+      "pointwise_comparison_completed": false
+    },
+    "Qiu_Zhan_et_al_2026": {
+      "doi": "10.1021/acs.jced.6c00134",
+      "article_measurements_reported": 270,
+      "source_table_rows_in_master": 240,
+      "unreconciled": 30,
+      "statement": "Use 240 explicitly entered measurements; do not synthesize the missing 30."
+    }
+  },
+  "target_composition_interpolation": {
+    "state": {
+      "T_K": 427.4,
+      "P_MPa": 2.79,
+      "x_He": 0.71720255
+    },
+    "surface_density_by_composition_kg_m3": {
+      "0.67": 36.41847217540921,
+      "0.77": 26.52135996183206,
+      "0.88": 15.040643354551896
+    },
+    "narrow_reference_x067_x077": 31.74678283423935,
+    "wide_reference_x067_x088": 31.61329106203798,
+    "production_density": 31.093173821862244,
+    "ideal_density": 31.40476134929305,
+    "production_error_narrow_pct": -2.058819678799643,
+    "production_error_wide_pct": -1.6452486365783845,
+    "ideal_error_narrow_pct": -1.0773421884419287,
+    "composition_CV": {
+      "n": 64,
+      "MAPE_pct": 3.0060592583337216,
+      "RMSPE_pct": 4.179856302336966,
+      "max_abs_pct": 11.93865473257584
+    },
+    "CV_pressure_1p5_to_3MPa": {
+      "n": 14,
+      "MAPE_pct": 2.0932255036674703
+    },
+    "CV_near_target": {
+      "n": 1,
+      "MAPE_pct": 2.4494492470161084
+    },
+    "caveat": "Interpolated reference, not direct target-composition measurement."
+  },
+  "limits": [
+    "Article states 270 measurements; only 240 explicit Table 3-5 rows are used.",
+    "Uncertainty statements in the article conflict; uncertainty-normalized results are sensitivity screens.",
+    "Qiu data span approximately 313-773 K and do not validate the 887.8 K or 1111.7 K turbine states.",
+    "Equation agreement and numerical root checks do not establish physical validity outside coefficient data ranges.",
+    "This does not validate transport properties, turbomachinery maps, coupled plant transients, surrogate accuracy, or MPC safety."
+  ],
+  "outputs": {
+    "summary": "/mnt/d/PHD/HeXe_Space_Reactor_Risk_MPC/audit_outputs/step3_consolidated_eos_validation/step3_summary.json",
+    "independent_property_evidence_provenance_json": "/mnt/d/PHD/HeXe_Space_Reactor_Risk_MPC/audit_outputs/step3_consolidated_eos_validation/independent_property_evidence_provenance.json",
+    "four_state_source_qualified_property_comparison_csv": "/mnt/d/PHD/HeXe_Space_Reactor_Risk_MPC/audit_outputs/step3_consolidated_eos_validation/four_state_source_qualified_property_comparison.csv",
+    "published_EMD_reproduction_evidence_gate_json": "/mnt/d/PHD/HeXe_Space_Reactor_Risk_MPC/audit_outputs/step3_consolidated_eos_validation/published_EMD_reproduction_evidence_gate.json",
+    "Zhao_2026_four_state_csv": "/mnt/d/PHD/HeXe_Space_Reactor_Risk_MPC/audit_outputs/step3_consolidated_eos_validation/zhao_2026_four_state_reproduced_correlations.csv",
+    "Zhao_EMD_uncertainty_json": "/mnt/d/PHD/HeXe_Space_Reactor_Risk_MPC/audit_outputs/step3_consolidated_eos_validation/zhao_EMD_uncertainty_evidence.json",
+    "Zhao_EMD_group_held_out_transfer_json": "/mnt/d/PHD/HeXe_Space_Reactor_Risk_MPC/audit_outputs/step3_consolidated_eos_validation/zhao_EMD_group_held_out_uncertainty_transfer.json",
+    "Zhao_EMD_pointwise_csv": "/mnt/d/PHD/HeXe_Space_Reactor_Risk_MPC/audit_outputs/step3_consolidated_eos_validation/zhao_EMD_416_pointwise_production_comparison.csv",
+    "Zhao_EMD_Cp_slopes_csv": "/mnt/d/PHD/HeXe_Space_Reactor_Risk_MPC/audit_outputs/step3_consolidated_eos_validation/zhao_EMD_enthalpy_Cp_slopes.csv",
+    "Zhao_four_state_screen_csv": "/mnt/d/PHD/HeXe_Space_Reactor_Risk_MPC/audit_outputs/step3_consolidated_eos_validation/four_state_empirical_uncertainty_screens.csv",
+    "reference_state_physical_property_screen_csv": "/mnt/d/PHD/HeXe_Space_Reactor_Risk_MPC/audit_outputs/step3_consolidated_eos_validation/reference_state_physical_property_screen.csv",
+    "qiu_csv": "/mnt/d/PHD/HeXe_Space_Reactor_Risk_MPC/audit_outputs/step3_consolidated_eos_validation/qiu_density_comparison.csv",
+    "grid_csv": "/mnt/d/PHD/HeXe_Space_Reactor_Risk_MPC/audit_outputs/step3_consolidated_eos_validation/eos_operating_grid.csv",
+    "states_csv": "/mnt/d/PHD/HeXe_Space_Reactor_Risk_MPC/audit_outputs/step3_consolidated_eos_validation/reference_state_results.csv",
+    "qiu_error_by_condition_csv": "/mnt/d/PHD/HeXe_Space_Reactor_Risk_MPC/audit_outputs/step3_consolidated_eos_validation/qiu_error_by_condition.csv",
+    "qiu_implied_virial_consistency_csv": "/mnt/d/PHD/HeXe_Space_Reactor_Risk_MPC/audit_outputs/step3_consolidated_eos_validation/qiu_implied_virial_consistency.csv",
+    "qiu_equation_variant_comparison_csv": "/mnt/d/PHD/HeXe_Space_Reactor_Risk_MPC/audit_outputs/step3_consolidated_eos_validation/qiu_equation_variant_comparison.csv",
+    "reference_state_evidence_gate_csv": "/mnt/d/PHD/HeXe_Space_Reactor_Risk_MPC/audit_outputs/step3_consolidated_eos_validation/reference_state_evidence_gate.csv",
+    "interaction_coefficient_reconciliation_csv": "/mnt/d/PHD/HeXe_Space_Reactor_Risk_MPC/audit_outputs/step3_consolidated_eos_validation/interaction_coefficient_reconciliation.csv",
+    "target_state_virial_contribution_audit_csv": "/mnt/d/PHD/HeXe_Space_Reactor_Risk_MPC/audit_outputs/step3_consolidated_eos_validation/target_state_virial_contribution_audit.csv",
+    "target_state_caloric_property_audit_csv": "/mnt/d/PHD/HeXe_Space_Reactor_Risk_MPC/audit_outputs/step3_consolidated_eos_validation/target_state_caloric_property_audit.csv",
+    "hurly_caloric_model_form_sensitivity_csv": "/mnt/d/PHD/HeXe_Space_Reactor_Risk_MPC/audit_outputs/step3_consolidated_eos_validation/hurly_caloric_model_form_sensitivity.csv",
+    "hurly_qiu_density_model_form_audit_csv": "/mnt/d/PHD/HeXe_Space_Reactor_Risk_MPC/audit_outputs/step3_consolidated_eos_validation/hurly_qiu_density_model_form_audit.csv",
+    "nasa_johnson_viscosity_crosscheck_csv": "/mnt/d/PHD/HeXe_Space_Reactor_Risk_MPC/audit_outputs/step3_consolidated_eos_validation/nasa_johnson_viscosity_crosscheck.csv",
+    "target_state_transport_property_audit_csv": "/mnt/d/PHD/HeXe_Space_Reactor_Risk_MPC/audit_outputs/step3_consolidated_eos_validation/target_state_transport_property_audit.csv"
+  }
+}

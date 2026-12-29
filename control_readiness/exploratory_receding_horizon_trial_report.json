@@ -1,0 +1,1008 @@
+{
+  "stage": "9C_nominal_MPC",
+  "status": "MODEL_LEVEL_ACTION_WITH_ELECTRICAL_SERVICE_DEGRADATION_NOT_ACCEPTED",
+  "scientific_scope": "CONDITIONAL MODEL-LEVEL numerical loading policy ONLY; NOT real-plant MPC or safety-constrained control",
+  "source_assets": {
+    "File74_sha256": "dc05253177bbdf15ec6d49d987806249d1e0166b9d4e7fdb6c232fdd77cc94f8",
+    "promoted_Stage9C_checkpoint_sha256": "e69d9b2d76f890f7be3d7eb5d7bafc17173372ac2ff239f11e1ae72c9d5de691",
+    "Stage9A_sha256": "849239dfeeff47fb1e6f8a8b1a9aa4f403d68b8fd06255ce2b5d24172f2270c9",
+    "Stage9B_sha256": "c1a1e381fd0b108f17c0ae1cd27349d682920289737213be4fd0c28f19f80d95",
+    "training_report_status": "CONTROL_ORIENTED_CANDIDATE_ACCEPTED"
+  },
+  "case": {
+    "scenario_id": "33",
+    "source_split": "validation",
+    "start_s": 0.5,
+    "update_s": 0.5,
+    "prediction_horizon_s": 5.0,
+    "completed_updates": 4,
+    "planned_updates": 4,
+    "fission_forcing_held_at_initial_value": 0.9987298869222104,
+    "synthetic_demand_reference_fixed_before_control_W": 96657.24220682656
+  },
+  "control": {
+    "name": "generator_load_command_W",
+    "screen_W": [
+      78400.0,
+      117600.0
+    ],
+    "screen_class": "Stage6 design-domain screening ONLY; not certified actuator limit",
+    "ratios_relative_to_initial": [
+      -0.02,
+      -0.015,
+      -0.01,
+      -0.005,
+      0.0,
+      0.005,
+      0.01,
+      0.015,
+      0.02
+    ],
+    "forecast_command_history": "single constant command held over full 5s prediction window",
+    "actual_policy": "reoptimized at 0.5s intervals, yielding potentially switched command histories",
+    "arbitrary_switched_control_history_validated": false,
+    "physical_actuator_validated": false,
+    "physical_command_rate_limits_available": false
+  },
+  "objective": {
+    "weights": {
+      "shaft_speed": 1.0,
+      "electrical_service": 1.0,
+      "command_deviation": 0.02,
+      "control_move": 0.02
+    },
+    "speed_scale_rad_s": 500.0,
+    "power_scale_W": 10000.0,
+    "command_fraction_scale": 0.02,
+    "label": "analyst-selected model-level exploratory weights, not control-tuning/safety guarantee"
+  },
+  "performance_acceptance": {
+    "accepted": false,
+    "reason": "The current simulator alone cannot establish physical actuator or safety validity; any electrical-service degradation is additionally unacceptable for this exploratory comparison.",
+    "absolute_peak_one_step_prediction_NRMSE": 0.349719672061852,
+    "no_candidate_specific_uncertainty_calibration": true
+  },
+  "baseline_comparison": {
+    "controller_shaft_tracking_RMSE_rad_s": 191.4513262282809,
+    "baseline_shaft_tracking_RMSE_rad_s": 195.47268270690844,
+    "controller_electrical_service_RMSE_W": 1535.960811122099,
+    "baseline_electrical_service_RMSE_W": 0.0,
+    "shaft_improvement_fraction": 0.020572472956014887,
+    "electrical_service_improvement_fraction": null,
+    "mean_one_step_prediction_NRMSE": 0.18544479103628625,
+    "control_changed": true
+  },
+  "trace": [
+    {
+      "step": 0,
+      "time_start_s": 0.5,
+      "time_end_s": 1.0,
+      "model_command_W": 97140.52841786068,
+      "no_action_command_W": 96657.24220682656,
+      "relative_command_vs_original": 0.004999999999999893,
+      "independent_synthetic_electrical_demand_reference_W": 96657.24220682656,
+      "selected_predicted_objective": 1.0324035948683499,
+      "baseline_predicted_objective": 1.0388315258295517,
+      "prediction_initial_state_NRMSE": 0.029459191998619235,
+      "one_step_prediction_NRMSE": 0.03316197599375175,
+      "one_step_shaft_prediction_error_rad_s": 12.039294828640777,
+      "one_step_generator_prediction_error_W": -111.03484495019075,
+      "controlled_shaft_rad_s": 5942.734112089238,
+      "baseline_shaft_rad_s": 5943.043712100256,
+      "controlled_generator_W": 97015.846594547,
+      "baseline_generator_W": 96657.24220682656,
+      "controlled_fuel_K": 1056.6324223071292,
+      "controlled_outlet_K": 980.9834950889023,
+      "component_map_margin": 0.1708525530824501
+    },
+    {
+      "step": 1,
+      "time_start_s": 1.0,
+      "time_end_s": 1.5,
+      "model_command_W": 98590.3870509631,
+      "no_action_command_W": 96657.24220682656,
+      "relative_command_vs_original": 0.020000000000000018,
+      "independent_synthetic_electrical_demand_reference_W": 96657.24220682656,
+      "selected_predicted_objective": 1.1693389339505265,
+      "baseline_predicted_objective": 1.226798467664981,
+      "prediction_initial_state_NRMSE": 0.15473505147700053,
+      "one_step_prediction_NRMSE": 0.12013486587802512,
+      "one_step_shaft_prediction_error_rad_s": 59.767023245114615,
+      "one_step_generator_prediction_error_W": -1829.8692812282243,
+      "controlled_shaft_rad_s": 5994.963667465819,
+      "baseline_shaft_rad_s": 5996.7942679348735,
+      "controlled_generator_W": 98184.23178332596,
+      "baseline_generator_W": 96657.24220682656,
+      "controlled_fuel_K": 1056.8881365132472,
+      "controlled_outlet_K": 978.1226912190186,
+      "component_map_margin": 0.16905412491649502
+    },
+    {
+      "step": 2,
+      "time_start_s": 1.5,
+      "time_end_s": 2.0,
+      "model_command_W": 98590.3870509631,
+      "no_action_command_W": 96657.24220682656,
+      "relative_command_vs_original": 0.020000000000000018,
+      "independent_synthetic_electrical_demand_reference_W": 96657.24220682656,
+      "selected_predicted_objective": 1.3487128803413946,
+      "baseline_predicted_objective": 1.4935421159837106,
+      "prediction_initial_state_NRMSE": 0.23913208663102675,
+      "one_step_prediction_NRMSE": 0.23876265021151621,
+      "one_step_shaft_prediction_error_rad_s": 114.79454014905514,
+      "one_step_generator_prediction_error_W": -3969.3154196904798,
+      "controlled_shaft_rad_s": 6047.9710259714675,
+      "baseline_shaft_rad_s": 6052.280674817316,
+      "controlled_generator_W": 98485.62679409416,
+      "baseline_generator_W": 96657.24220682656,
+      "controlled_fuel_K": 1057.1045637159757,
+      "controlled_outlet_K": 975.5216289847523,
+      "component_map_margin": 0.16719886629965736
+    },
+    {
+      "step": 3,
+      "time_start_s": 2.0,
+      "time_end_s": 2.5,
+      "model_command_W": 98590.3870509631,
+      "no_action_command_W": 96657.24220682656,
+      "relative_command_vs_original": 0.020000000000000018,
+      "independent_synthetic_electrical_demand_reference_W": 96657.24220682656,
+      "selected_predicted_objective": 1.6244234390798666,
+      "baseline_predicted_objective": 1.8062487985072284,
+      "prediction_initial_state_NRMSE": 0.3240117599984438,
+      "one_step_prediction_NRMSE": 0.349719672061852,
+      "one_step_shaft_prediction_error_rad_s": 166.60427213720232,
+      "one_step_generator_prediction_error_W": -5539.661451383232,
+      "controlled_shaft_rad_s": 6102.533373670028,
+      "baseline_shaft_rad_s": 6109.63765874764,
+      "controlled_generator_W": 98563.39487139032,
+      "baseline_generator_W": 96657.24220682656,
+      "controlled_fuel_K": 1057.2850977964372,
+      "controlled_outlet_K": 973.104429345075,
+      "component_map_margin": 0.1653057555342583
+    }
+  ],
+  "candidate_objective_landscapes": [
+    {
+      "step": 0,
+      "candidate_count": 9,
+      "candidates": [
+        {
+          "ratio": -0.02,
+          "command_W": 94724.09736269002,
+          "predicted_objective": {
+            "raw": {
+              "shaft_speed": 1.099241798862249,
+              "electrical_service": 0.023016019039558588,
+              "command_deviation": 1.0000000000000018,
+              "control_move": 1.0000000000000044
+            },
+            "weighted": {
+              "shaft_speed": 1.099241798862249,
+              "electrical_service": 0.023016019039558588,
+              "command_deviation": 0.020000000000000035,
+              "control_move": 0.02000000000000009
+            },
+            "total": 1.1622578179018075
+          },
+          "initial_state_NRMSE": 0.02823487548074582,
+          "predicted_0p5s_shaft_rad_s": 5952.8259509634645,
+          "predicted_0p5s_generator_W": 95282.73924940782
+        },
+        {
+          "ratio": -0.015,
+          "command_W": 95207.38357372416,
+          "predicted_objective": {
+            "raw": {
+              "shaft_speed": 1.0821986553151326,
+              "electrical_service": 0.012072567011032582,
+              "command_deviation": 0.562500000000001,
+              "control_move": 0.5624999999999997
+            },
+            "weighted": {
+              "shaft_speed": 1.0821986553151326,
+              "electrical_service": 0.012072567011032582,
+              "command_deviation": 0.01125000000000002,
+              "control_move": 0.011249999999999994
+            },
+            "total": 1.1167712223261652
+          },
+          "initial_state_NRMSE": 0.02841558228367409,
+          "predicted_0p5s_shaft_rad_s": 5953.145790269882,
+          "predicted_0p5s_generator_W": 95606.05761936959
+        },
+        {
+          "ratio": -0.01,
+          "command_W": 95690.6697847583,
+          "predicted_objective": {
+            "raw": {
+              "shaft_speed": 1.0653817736970068,
+              "electrical_service": 0.005644375783229308,
+              "command_deviation": 0.2499999999999949,
+              "control_move": 0.2499999999999974
+            },
+            "weighted": {
+              "shaft_speed": 1.0653817736970068,
+              "electrical_service": 0.005644375783229308,
+              "command_deviation": 0.004999999999999898,
+              "control_move": 0.004999999999999948
+            },
+            "total": 1.081026149480236
+          },
+          "initial_state_NRMSE": 0.02863005419554715,
+          "predicted_0p5s_shaft_rad_s": 5953.50077333792,
+          "predicted_0p5s_generator_W": 95929.95946280229
+        },
+        {
+          "ratio": -0.005,
+          "command_W": 96173.95599579242,
+          "predicted_objective": {
+            "raw": {
+              "shaft_speed": 1.048793030809793,
+              "electrical_service": 0.0037489276436560347,
+              "command_deviation": 0.06250000000000011,
+              "control_move": 0.06250000000000122
+            },
+            "weighted": {
+              "shaft_speed": 1.048793030809793,
+              "electrical_service": 0.0037489276436560347,
+              "command_deviation": 0.0012500000000000022,
+              "control_move": 0.0012500000000000245
+            },
+            "total": 1.055041958453449
+          },
+          "initial_state_NRMSE": 0.028876349415822223,
+          "predicted_0p5s_shaft_rad_s": 5953.890575285537,
+          "predicted_0p5s_generator_W": 96254.41071510584
+        },
+        {
+          "ratio": 0.0,
+          "command_W": 96657.24220682656,
+          "predicted_objective": {
+            "raw": {
+              "shaft_speed": 1.03243232987931,
+              "electrical_service": 0.0063991959502415485,
+              "command_deviation": 0.0,
+              "control_move": 0.0
+            },
+            "weighted": {
+              "shaft_speed": 1.03243232987931,
+              "electrical_service": 0.0063991959502415485,
+              "command_deviation": 0.0,
+              "control_move": 0.0
+            },
+            "total": 1.0388315258295517
+          },
+          "initial_state_NRMSE": 0.029153091429688027,
+          "predicted_0p5s_shaft_rad_s": 5954.314998358449,
+          "predicted_0p5s_generator_W": 96579.37387396826
+        },
+        {
+          "ratio": 0.005,
+          "command_W": 97140.52841786068,
+          "predicted_objective": {
+            "raw": {
+              "shaft_speed": 1.0163000306072134,
+              "electrical_service": 0.013603564261136425,
+              "command_deviation": 0.062499999999997335,
+              "control_move": 0.06249999999999746
+            },
+            "weighted": {
+              "shaft_speed": 1.0163000306072134,
+              "electrical_service": 0.013603564261136425,
+              "command_deviation": 0.0012499999999999467,
+              "control_move": 0.0012499999999999493
+            },
+            "total": 1.0324035948683499
+          },
+          "initial_state_NRMSE": 0.029459191998619235,
+          "predicted_0p5s_shaft_rad_s": 5954.773406917879,
+          "predicted_0p5s_generator_W": 96904.8117495968
+        },
+        {
+          "ratio": 0.01,
+          "command_W": 97623.81462889482,
+          "predicted_objective": {
+            "raw": {
+              "shaft_speed": 1.0003958221497466,
+              "electrical_service": 0.025365930734112217,
+              "command_deviation": 0.25000000000000044,
+              "control_move": 0.2499999999999974
+            },
+            "weighted": {
+              "shaft_speed": 1.0003958221497466,
+              "electrical_service": 0.025365930734112217,
+              "command_deviation": 0.005000000000000009,
+              "control_move": 0.004999999999999948
+            },
+            "total": 1.035761752883859
+          },
+          "initial_state_NRMSE": 0.02979353454000156,
+          "predicted_0p5s_shaft_rad_s": 5955.265377204643,
+          "predicted_0p5s_generator_W": 97230.67410451933
+        },
+        {
+          "ratio": 0.015,
+          "command_W": 98107.10083992894,
+          "predicted_objective": {
+            "raw": {
+              "shaft_speed": 0.9847185966510645,
+              "electrical_service": 0.04168568282061032,
+              "command_deviation": 0.5624999999999927,
+              "control_move": 0.5624999999999883
+            },
+            "weighted": {
+              "shaft_speed": 0.9847185966510645,
+              "electrical_service": 0.04168568282061032,
+              "command_deviation": 0.011249999999999854,
+              "control_move": 0.011249999999999767
+            },
+            "total": 1.0489042794716743
+          },
+          "initial_state_NRMSE": 0.03015547397416816,
+          "predicted_0p5s_shaft_rad_s": 5955.790626712621,
+          "predicted_0p5s_generator_W": 97556.91702977888
+        },
+        {
+          "ratio": 0.02,
+          "command_W": 98590.3870509631,
+          "predicted_objective": {
+            "raw": {
+              "shaft_speed": 0.9692672322461071,
+              "electrical_service": 0.06255784479183127,
+              "command_deviation": 1.0000000000000018,
+              "control_move": 1.0000000000000044
+            },
+            "weighted": {
+              "shaft_speed": 0.9692672322461071,
+              "electrical_service": 0.06255784479183127,
+              "command_deviation": 0.020000000000000035,
+              "control_move": 0.02000000000000009
+            },
+            "total": 1.0718250770379385
+          },
+          "initial_state_NRMSE": 0.03054459152348886,
+          "predicted_0p5s_shaft_rad_s": 5956.348223171608,
+          "predicted_0p5s_generator_W": 97883.48548291961
+        }
+      ]
+    },
+    {
+      "step": 1,
+      "candidate_count": 9,
+      "candidates": [
+        {
+          "ratio": -0.02,
+          "command_W": 94724.09736269002,
+          "predicted_objective": {
+            "raw": {
+              "shaft_speed": 1.263951196954101,
+              "electrical_service": 0.11012656376712297,
+              "command_deviation": 1.0000000000000018,
+              "control_move": 1.5624999999999927
+            },
+            "weighted": {
+              "shaft_speed": 1.263951196954101,
+              "electrical_service": 0.11012656376712297,
+              "command_deviation": 0.020000000000000035,
+              "control_move": 0.031249999999999854
+            },
+            "total": 1.4253277607212238
+          },
+          "initial_state_NRMSE": 0.15278347994643451,
+          "predicted_0p5s_shaft_rad_s": 6049.964007284454,
+          "predicted_0p5s_generator_W": 93825.54316379077
+        },
+        {
+          "ratio": -0.015,
+          "command_W": 95207.38357372416,
+          "predicted_objective": {
+            "raw": {
+              "shaft_speed": 1.2470507170249303,
+              "electrical_service": 0.08418690270531237,
+              "command_deviation": 0.562500000000001,
+              "control_move": 0.9999999999999896
+            },
+            "weighted": {
+              "shaft_speed": 1.2470507170249303,
+              "electrical_service": 0.08418690270531237,
+              "command_deviation": 0.01125000000000002,
+              "control_move": 0.019999999999999792
+            },
+            "total": 1.3624876197302425
+          },
+          "initial_state_NRMSE": 0.15295476948391995,
+          "predicted_0p5s_shaft_rad_s": 6050.466423235093,
+          "predicted_0p5s_generator_W": 94140.76884734133
+        },
+        {
+          "ratio": -0.01,
+          "command_W": 95690.6697847583,
+          "predicted_objective": {
+            "raw": {
+              "shaft_speed": 1.2303550172478952,
+              "electrical_service": 0.06184166316504895,
+              "command_deviation": 0.2499999999999949,
+              "control_move": 0.5624999999999883
+            },
+            "weighted": {
+              "shaft_speed": 1.2303550172478952,
+              "electrical_service": 0.06184166316504895,
+              "command_deviation": 0.004999999999999898,
+              "control_move": 0.011249999999999767
+            },
+            "total": 1.3084466804129438
+          },
+          "initial_state_NRMSE": 0.1531469986348122,
+          "predicted_0p5s_shaft_rad_s": 6050.996369407355,
+          "predicted_0p5s_generator_W": 94456.30361244665
+        },
+        {
+          "ratio": -0.005,
+          "command_W": 96173.95599579242,
+          "predicted_objective": {
+            "raw": {
+              "shaft_speed": 1.2138652121492985,
+              "electrical_service": 0.04309929304091348,
+              "command_deviation": 0.06250000000000011,
+              "control_move": 0.2499999999999974
+            },
+            "weighted": {
+              "shaft_speed": 1.2138652121492985,
+              "electrical_service": 0.04309929304091348,
+              "command_deviation": 0.0012500000000000022,
+              "control_move": 0.004999999999999948
+            },
+            "total": 1.263214505190212
+          },
+          "initial_state_NRMSE": 0.15336009792129507,
+          "predicted_0p5s_shaft_rad_s": 6051.55315366124,
+          "predicted_0p5s_generator_W": 94772.11308198738
+        },
+        {
+          "ratio": 0.0,
+          "command_W": 96657.24220682656,
+          "predicted_objective": {
+            "raw": {
+              "shaft_speed": 1.1975825366210229,
+              "electrical_service": 0.027965931043958087,
+              "command_deviation": 0.0,
+              "control_move": 0.06249999999999746
+            },
+            "weighted": {
+              "shaft_speed": 1.1975825366210229,
+              "electrical_service": 0.027965931043958087,
+              "command_deviation": 0.0,
+              "control_move": 0.0012499999999999493
+            },
+            "total": 1.226798467664981
+          },
+          "initial_state_NRMSE": 0.15359357082695224,
+          "predicted_0p5s_shaft_rad_s": 6052.1369455004215,
+          "predicted_0p5s_generator_W": 95088.16944174882
+        },
+        {
+          "ratio": 0.005,
+          "command_W": 97140.52841786068,
+          "predicted_objective": {
+            "raw": {
+              "shaft_speed": 1.1815067872823444,
+              "electrical_service": 0.01644537009735688,
+              "command_deviation": 0.062499999999997335,
+              "control_move": 0.0
+            },
+            "weighted": {
+              "shaft_speed": 1.1815067872823444,
+              "electrical_service": 0.01644537009735688,
+              "command_deviation": 0.0012499999999999467,
+              "control_move": 0.0
+            },
+            "total": 1.1992021573797012
+          },
+          "initial_state_NRMSE": 0.15384779620929304,
+          "predicted_0p5s_shaft_rad_s": 6052.746826780001,
+          "predicted_0p5s_generator_W": 95404.45175294009
+        },
+        {
+          "ratio": 0.01,
+          "command_W": 97623.81462889482,
+          "predicted_objective": {
+            "raw": {
+              "shaft_speed": 1.16563921081332,
+              "electrical_service": 0.008539058609317333,
+              "command_deviation": 0.25000000000000044,
+              "control_move": 0.06250000000000122
+            },
+            "weighted": {
+              "shaft_speed": 1.16563921081332,
+              "electrical_service": 0.008539058609317333,
+              "command_deviation": 0.005000000000000009,
+              "control_move": 0.0012500000000000245
+            },
+            "total": 1.1804282694226373
+          },
+          "initial_state_NRMSE": 0.1541228220910673,
+          "predicted_0p5s_shaft_rad_s": 6053.382769249369,
+          "predicted_0p5s_generator_W": 95720.92626348037
+        },
+        {
+          "ratio": 0.015,
+          "command_W": 98107.10083992894,
+          "predicted_objective": {
+            "raw": {
+              "shaft_speed": 1.1499789055978686,
+              "electrical_service": 0.004246252116871208,
+              "command_deviation": 0.5624999999999927,
+              "control_move": 0.2499999999999974
+            },
+            "weighted": {
+              "shaft_speed": 1.1499789055978686,
+              "electrical_service": 0.004246252116871208,
+              "command_deviation": 0.011249999999999854,
+              "control_move": 0.004999999999999948
+            },
+            "total": 1.1704751577147394
+          },
+          "initial_state_NRMSE": 0.15441842499034894,
+          "predicted_0p5s_shaft_rad_s": 6054.044335024033,
+          "predicted_0p5s_generator_W": 96037.57344091551
+        },
+        {
+          "ratio": 0.02,
+          "command_W": 98590.3870509631,
+          "predicted_objective": {
+            "raw": {
+              "shaft_speed": 1.134524980229859,
+              "electrical_service": 0.0035639537206673005,
+              "command_deviation": 1.0000000000000018,
+              "control_move": 0.562500000000011
+            },
+            "weighted": {
+              "shaft_speed": 1.134524980229859,
+              "electrical_service": 0.0035639537206673005,
+              "command_deviation": 0.020000000000000035,
+              "control_move": 0.01125000000000022
+            },
+            "total": 1.1693389339505265
+          },
+          "initial_state_NRMSE": 0.15473505147700053,
+          "predicted_0p5s_shaft_rad_s": 6054.730690710933,
+          "predicted_0p5s_generator_W": 96354.36250209773
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "candidate_count": 9,
+      "candidates": [
+        {
+          "ratio": -0.02,
+          "command_W": 94724.09736269002,
+          "predicted_objective": {
+            "raw": {
+              "shaft_speed": 1.401010879171788,
+              "electrical_service": 0.2651877985346148,
+              "command_deviation": 1.0000000000000018,
+              "control_move": 4.000000000000018
+            },
+            "weighted": {
+              "shaft_speed": 1.401010879171788,
+              "electrical_service": 0.2651877985346148,
+              "command_deviation": 0.020000000000000035,
+              "control_move": 0.08000000000000036
+            },
+            "total": 1.766198677706403
+          },
+          "initial_state_NRMSE": 0.23900907805107544,
+          "predicted_0p5s_shaft_rad_s": 6160.9437688893295,
+          "predicted_0p5s_generator_W": 92139.39827606204
+        },
+        {
+          "ratio": -0.015,
+          "command_W": 95207.38357372416,
+          "predicted_objective": {
+            "raw": {
+              "shaft_speed": 1.3853597801805617,
+              "electrical_service": 0.2282027214436618,
+              "command_deviation": 0.562500000000001,
+              "control_move": 3.062500000000006
+            },
+            "weighted": {
+              "shaft_speed": 1.3853597801805617,
+              "electrical_service": 0.2282027214436618,
+              "command_deviation": 0.01125000000000002,
+              "control_move": 0.061250000000000124
+            },
+            "total": 1.6860625016242234
+          },
+          "initial_state_NRMSE": 0.23889511993656598,
+          "predicted_0p5s_shaft_rad_s": 6161.096385759275,
+          "predicted_0p5s_generator_W": 92435.84655199213
+        },
+        {
+          "ratio": -0.01,
+          "command_W": 95690.6697847583,
+          "predicted_objective": {
+            "raw": {
+              "shaft_speed": 1.3698588977096744,
+              "electrical_service": 0.194044937156316,
+              "command_deviation": 0.2499999999999949,
+              "control_move": 2.2499999999999987
+            },
+            "weighted": {
+              "shaft_speed": 1.3698588977096744,
+              "electrical_service": 0.194044937156316,
+              "command_deviation": 0.004999999999999898,
+              "control_move": 0.04499999999999998
+            },
+            "total": 1.6139038348659902
+          },
+          "initial_state_NRMSE": 0.23881877960893508,
+          "predicted_0p5s_shaft_rad_s": 6161.270868603091,
+          "predicted_0p5s_generator_W": 92732.52234194838
+        },
+        {
+          "ratio": -0.005,
+          "command_W": 96173.95599579242,
+          "predicted_objective": {
+            "raw": {
+              "shaft_speed": 1.3545099493268438,
+              "electrical_service": 0.16271916096126884,
+              "command_deviation": 0.06250000000000011,
+              "control_move": 1.5625000000000115
+            },
+            "weighted": {
+              "shaft_speed": 1.3545099493268438,
+              "electrical_service": 0.16271916096126884,
+              "command_deviation": 0.0012500000000000022,
+              "control_move": 0.03125000000000023
+            },
+            "total": 1.5497291102881128
+          },
+          "initial_state_NRMSE": 0.238779598515251,
+          "predicted_0p5s_shaft_rad_s": 6161.467231546083,
+          "predicted_0p5s_generator_W": 93029.39876927384
+        },
+        {
+          "ratio": 0.0,
+          "command_W": 96657.24220682656,
+          "predicted_objective": {
+            "raw": {
+              "shaft_speed": 1.3393135916292578,
+              "electrical_service": 0.13422852435445282,
+              "command_deviation": 0.0,
+              "control_move": 1.0000000000000044
+            },
+            "weighted": {
+              "shaft_speed": 1.3393135916292578,
+              "electrical_service": 0.13422852435445282,
+              "command_deviation": 0.0,
+              "control_move": 0.02000000000000009
+            },
+            "total": 1.4935421159837106
+          },
+          "initial_state_NRMSE": 0.2387773747485663,
+          "predicted_0p5s_shaft_rad_s": 6161.684930763966,
+          "predicted_0p5s_generator_W": 93326.46895854468
+        },
+        {
+          "ratio": 0.005,
+          "command_W": 97140.52841786068,
+          "predicted_objective": {
+            "raw": {
+              "shaft_speed": 1.3242712249339648,
+              "electrical_service": 0.10857510521822163,
+              "command_deviation": 0.062499999999997335,
+              "control_move": 0.562500000000011
+            },
+            "weighted": {
+              "shaft_speed": 1.3242712249339648,
+              "electrical_service": 0.10857510521822163,
+              "command_deviation": 0.0012499999999999467,
+              "control_move": 0.01125000000000022
+            },
+            "total": 1.4453463301521865
+          },
+          "initial_state_NRMSE": 0.23881163374950173,
+          "predicted_0p5s_shaft_rad_s": 6161.924008632656,
+          "predicted_0p5s_generator_W": 93623.70697066172
+        },
+        {
+          "ratio": 0.01,
+          "command_W": 97623.81462889482,
+          "predicted_objective": {
+            "raw": {
+              "shaft_speed": 1.309383598996396,
+              "electrical_service": 0.08575955956687288,
+              "command_deviation": 0.25000000000000044,
+              "control_move": 0.2500000000000049
+            },
+            "weighted": {
+              "shaft_speed": 1.309383598996396,
+              "electrical_service": 0.08575955956687288,
+              "command_deviation": 0.005000000000000009,
+              "control_move": 0.005000000000000098
+            },
+            "total": 1.4051431585632692
+          },
+          "initial_state_NRMSE": 0.2388822622090262,
+          "predicted_0p5s_shaft_rad_s": 6162.1838083254215,
+          "predicted_0p5s_generator_W": 93921.11155554792
+        },
+        {
+          "ratio": 0.015,
+          "command_W": 98107.10083992894,
+          "predicted_objective": {
+            "raw": {
+              "shaft_speed": 1.2946504473796625,
+              "electrical_service": 0.06578171235069653,
+              "command_deviation": 0.5624999999999927,
+              "control_move": 0.062500000000005
+            },
+            "weighted": {
+              "shaft_speed": 1.2946504473796625,
+              "electrical_service": 0.06578171235069653,
+              "command_deviation": 0.011249999999999854,
+              "control_move": 0.0012500000000001
+            },
+            "total": 1.372932159730359
+          },
+          "initial_state_NRMSE": 0.23898915464566764,
+          "predicted_0p5s_shaft_rad_s": 6162.4644781579755,
+          "predicted_0p5s_generator_W": 94218.64989868026
+        },
+        {
+          "ratio": 0.02,
+          "command_W": 98590.3870509631,
+          "predicted_objective": {
+            "raw": {
+              "shaft_speed": 1.2800729071178454,
+              "electrical_service": 0.04863997322354914,
+              "command_deviation": 1.0000000000000018,
+              "control_move": 0.0
+            },
+            "weighted": {
+              "shaft_speed": 1.2800729071178454,
+              "electrical_service": 0.04863997322354914,
+              "command_deviation": 0.020000000000000035,
+              "control_move": 0.0
+            },
+            "total": 1.3487128803413946
+          },
+          "initial_state_NRMSE": 0.23913208663102675,
+          "predicted_0p5s_shaft_rad_s": 6162.765566120523,
+          "predicted_0p5s_generator_W": 94516.31137440368
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "candidate_count": 9,
+      "candidates": [
+        {
+          "ratio": -0.02,
+          "command_W": 94724.09736269002,
+          "predicted_objective": {
+            "raw": {
+              "shaft_speed": 1.5539968222206673,
+              "electrical_service": 0.4536788792266909,
+              "command_deviation": 1.0000000000000018,
+              "control_move": 4.000000000000018
+            },
+            "weighted": {
+              "shaft_speed": 1.5539968222206673,
+              "electrical_service": 0.4536788792266909,
+              "command_deviation": 0.020000000000000035,
+              "control_move": 0.08000000000000036
+            },
+            "total": 2.107675701447359
+          },
+          "initial_state_NRMSE": 0.32594108822751916,
+          "predicted_0p5s_shaft_rad_s": 6270.629786644254,
+          "predicted_0p5s_generator_W": 90775.78483478152
+        },
+        {
+          "ratio": -0.015,
+          "command_W": 95207.38357372416,
+          "predicted_objective": {
+            "raw": {
+              "shaft_speed": 1.53950761747855,
+              "electrical_service": 0.40910387276531823,
+              "command_deviation": 0.562500000000001,
+              "control_move": 3.062500000000006
+            },
+            "weighted": {
+              "shaft_speed": 1.53950761747855,
+              "electrical_service": 0.40910387276531823,
+              "command_deviation": 0.01125000000000002,
+              "control_move": 0.061250000000000124
+            },
+            "total": 2.0211114902438685
+          },
+          "initial_state_NRMSE": 0.32555875164052195,
+          "predicted_0p5s_shaft_rad_s": 6270.383893315361,
+          "predicted_0p5s_generator_W": 91056.39150908255
+        },
+        {
+          "ratio": -0.01,
+          "command_W": 95690.6697847583,
+          "predicted_objective": {
+            "raw": {
+              "shaft_speed": 1.5251408464602692,
+              "electrical_service": 0.3668761657037335,
+              "command_deviation": 0.2499999999999949,
+              "control_move": 2.2499999999999987
+            },
+            "weighted": {
+              "shaft_speed": 1.5251408464602692,
+              "electrical_service": 0.3668761657037335,
+              "command_deviation": 0.004999999999999898,
+              "control_move": 0.04499999999999998
+            },
+            "total": 1.9420170121640026
+          },
+          "initial_state_NRMSE": 0.32521692698223875,
+          "predicted_0p5s_shaft_rad_s": 6270.155148108095,
+          "predicted_0p5s_generator_W": 91337.13694193798
+        },
+        {
+          "ratio": -0.005,
+          "command_W": 96173.95599579242,
+          "predicted_objective": {
+            "raw": {
+              "shaft_speed": 1.5108980740185394,
+              "electrical_service": 0.3269976530899501,
+              "command_deviation": 0.06250000000000011,
+              "control_move": 1.5625000000000115
+            },
+            "weighted": {
+              "shaft_speed": 1.5108980740185394,
+              "electrical_service": 0.3269976530899501,
+              "command_deviation": 0.0012500000000000022,
+              "control_move": 0.03125000000000023
+            },
+            "total": 1.8703957271084897
+          },
+          "initial_state_NRMSE": 0.32491554343256673,
+          "predicted_0p5s_shaft_rad_s": 6269.943579273067,
+          "predicted_0p5s_generator_W": 91618.00425730743
+        },
+        {
+          "ratio": 0.0,
+          "command_W": 96657.24220682656,
+          "predicted_objective": {
+            "raw": {
+              "shaft_speed": 1.496779527012299,
+              "electrical_service": 0.28946927149492946,
+              "command_deviation": 0.0,
+              "control_move": 1.0000000000000044
+            },
+            "weighted": {
+              "shaft_speed": 1.496779527012299,
+              "electrical_service": 0.28946927149492946,
+              "command_deviation": 0.0,
+              "control_move": 0.02000000000000009
+            },
+            "total": 1.8062487985072284
+          },
+          "initial_state_NRMSE": 0.32465461128411166,
+          "predicted_0p5s_shaft_rad_s": 6269.748692424565,
+          "predicted_0p5s_generator_W": 91898.97782922756
+        },
+        {
+          "ratio": 0.005,
+          "command_W": 97140.52841786068,
+          "predicted_objective": {
+            "raw": {
+              "shaft_speed": 1.4827865286126536,
+              "electrical_service": 0.25429183483373147,
+              "command_deviation": 0.062499999999997335,
+              "control_move": 0.562500000000011
+            },
+            "weighted": {
+              "shaft_speed": 1.4827865286126536,
+              "electrical_service": 0.25429183483373147,
+              "command_deviation": 0.0012499999999999467,
+              "control_move": 0.01125000000000022
+            },
+            "total": 1.7495783634463853
+          },
+          "initial_state_NRMSE": 0.32443386376054134,
+          "predicted_0p5s_shaft_rad_s": 6269.571052574832,
+          "predicted_0p5s_generator_W": 92180.05390746717
+        },
+        {
+          "ratio": 0.01,
+          "command_W": 97623.81462889482,
+          "predicted_objective": {
+            "raw": {
+              "shaft_speed": 1.4689196049678028,
+              "electrical_service": 0.2214646425051304,
+              "command_deviation": 0.25000000000000044,
+              "control_move": 0.2500000000000049
+            },
+            "weighted": {
+              "shaft_speed": 1.4689196049678028,
+              "electrical_service": 0.2214646425051304,
+              "command_deviation": 0.005000000000000009,
+              "control_move": 0.005000000000000098
+            },
+            "total": 1.7003842474729334
+          },
+          "initial_state_NRMSE": 0.32425329262384844,
+          "predicted_0p5s_shaft_rad_s": 6269.410052335705,
+          "predicted_0p5s_generator_W": 92461.20999063904
+        },
+        {
+          "ratio": 0.015,
+          "command_W": 98107.10083992894,
+          "predicted_objective": {
+            "raw": {
+              "shaft_speed": 1.4551792935050636,
+              "electrical_service": 0.1909872973777499,
+              "command_deviation": 0.5624999999999927,
+              "control_move": 0.062500000000005
+            },
+            "weighted": {
+              "shaft_speed": 1.4551792935050636,
+              "electrical_service": 0.1909872973777499,
+              "command_deviation": 0.011249999999999854,
+              "control_move": 0.0012500000000001
+            },
+            "total": 1.6586665908828133
+          },
+          "initial_state_NRMSE": 0.324112590463609,
+          "predicted_0p5s_shaft_rad_s": 6269.2656917071845,
+          "predicted_0p5s_generator_W": 92742.44107843493
+        },
+        {
+          "ratio": 0.02,
+          "command_W": 98590.3870509631,
+          "predicted_objective": {
+            "raw": {
+              "shaft_speed": 1.441566045395058,
+              "electrical_service": 0.16285739368480856,
+              "command_deviation": 1.0000000000000018,
+              "control_move": 0.0
+            },
+            "weighted": {
+              "shaft_speed": 1.441566045395058,
+              "electrical_service": 0.16285739368480856,
+              "command_deviation": 0.020000000000000035,
+              "control_move": 0.0
+            },
+            "total": 1.6244234390798666
+          },
+          "initial_state_NRMSE": 0.3240117599984438,
+          "predicted_0p5s_shaft_rad_s": 6269.13764580723,
+          "predicted_0p5s_generator_W": 93023.73342000709
+        }
+      ]
+    }
+  ],
+  "failure_records": [],
+  "uncertainty_and_safety": {
+    "old_Stage8E_intervals_reused": false,
+    "new_checkpoint_residual_intervals_calibrated": false,
+    "authoritative_plant_safety_limits_established": false,
+    "chance_constraint_guarantee": false,
+    "structural_26kW_discrepancy": "retained separate; not propagated or absorbed",
+    "test_split_used_for_checkpoint_gate": "YES; Stage9C held-out test was used for candidate promotion",
+    "independent_final_controller_validation": "NOT YET PERFORMED",
+    "no_plant_safety_certification": true
+  },
+  "limitations": [
+    "Generator-load command is a model input with assumed first-order Pgen response, not independently validated generator electronics.",
+    "Synthetic demand reference is frozen independent of controller action, but no separate physical electrical-load dynamics are represented.",
+    "Held-command perturbations were trained only from t=0.5s; arbitrary switched control histories and rolling midtransient reconditioning are not validated.",
+    "Validation scenario and checkpoint-promotion test responses are development evidence, not independent final test evidence.",
+    "Training response extrema are OOD guards, not reactor/actuator safety limits.",
+    "The old Stage8E bands apply to a different checkpoint and are not transferable.",
+    "The 26kW unallocated reference boundary discrepancy remains unquantified state-wise.",
+    "No source-supported fuel, shaft, generator, or reactor operating safety limits exist.",
+    "An MPC score improvement does not establish actuator feasibility or safety-constrained control."
+  ],
+  "next_gate": "Independent control-history validation, candidate-specific residual calibration, physical generator-side actuator/load interpretation, and source-supported safety constraints before any robust/safety MPC claims",
+  "execution_time_s": 16.614743205020204,
+  "checkpoints_modified": false
+}

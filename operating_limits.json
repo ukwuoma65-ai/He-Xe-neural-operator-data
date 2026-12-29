@@ -1,0 +1,13 @@
+{
+  "source_document": null,
+  "source_page_or_table": null,
+  "approval_status": null,
+  "fuel_temperature_max_K": null,
+  "coolant_temperature_max_K": null,
+  "shaft_speed_max_rad_s": null,
+  "shaft_speed_min_rad_s": null,
+  "generator_power_max_kW": null,
+  "generator_power_min_kW": null,
+  "radiator_temperature_max_K": null,
+  "notes": "Populate only from an authoritative NuHeXSys design/safety document or approved design basis. Do not use melting points or generic reactor limits as substitutes."
+}

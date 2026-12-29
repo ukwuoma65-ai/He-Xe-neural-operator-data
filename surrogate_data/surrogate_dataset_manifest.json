@@ -1,0 +1,194 @@
+{
+  "stage": "8A",
+  "purpose": "dataset preparation and architecture interface definition",
+  "scenario_count": 256,
+  "trajectory_rows": 3305,
+  "padded_shape_X": [
+    256,
+    13,
+    52
+  ],
+  "padded_shape_Y": [
+    256,
+    13,
+    19
+  ],
+  "input_dimension": 52,
+  "target_dimension": 19,
+  "diagnostic_dimension": 6,
+  "static_inputs": [
+    "fission_power_multiplier",
+    "G_fuel_coolant_W_K",
+    "G_fuel_block_W_K",
+    "G_block_radial_W_K",
+    "G_block_coolant_W_K_each",
+    "mass_flow_kg_s",
+    "compressor_inlet_pressure_MPa",
+    "shaft_speed_reference_rad_s",
+    "compressor_map_flow_scale",
+    "turbine_map_flow_scale",
+    "compressor_isentropic_efficiency",
+    "turbine_isentropic_efficiency",
+    "recuperator_UA_W_K",
+    "recuperator_mass_kg",
+    "recuperator_cp_J_kgK",
+    "radiator_mass_kg",
+    "radiator_cp_J_kgK",
+    "radiator_area_m2",
+    "radiator_gas_UA_W_K",
+    "radiator_emissivity",
+    "space_temperature_K",
+    "shaft_inertia_kg_m2",
+    "generator_time_constant_s",
+    "generator_efficiency",
+    "generator_load_W",
+    "shaft_mechanical_loss_fraction",
+    "thermal_network_model_form_factor",
+    "component_map_model_form_factor",
+    "legacy_convection_multiplier",
+    "unallocated_boundary_term_W"
+  ],
+  "initial_state_conditioning": [
+    "reactor_power_state",
+    "delayed_precursor_group_1",
+    "delayed_precursor_group_2",
+    "delayed_precursor_group_3",
+    "delayed_precursor_group_4",
+    "delayed_precursor_group_5",
+    "delayed_precursor_group_6",
+    "fuel_temperature_K",
+    "block_temperature_1_K",
+    "block_temperature_2_K",
+    "block_temperature_3_K",
+    "core_outlet_temperature_K",
+    "shaft_speed_rad_s",
+    "recuperator_wall_1_K",
+    "recuperator_wall_2_K",
+    "recuperator_wall_3_K",
+    "radiator_temperature_K",
+    "generator_electrical_power_W",
+    "cycle_mass_flow_kg_s"
+  ],
+  "forcing_inputs": [
+    "fission_power_multiplier_command",
+    "generator_load_command_W"
+  ],
+  "time_coordinate": "t_s",
+  "targets": [
+    "reactor_power_state",
+    "delayed_precursor_group_1",
+    "delayed_precursor_group_2",
+    "delayed_precursor_group_3",
+    "delayed_precursor_group_4",
+    "delayed_precursor_group_5",
+    "delayed_precursor_group_6",
+    "fuel_temperature_K",
+    "block_temperature_1_K",
+    "block_temperature_2_K",
+    "block_temperature_3_K",
+    "core_outlet_temperature_K",
+    "shaft_speed_rad_s",
+    "recuperator_wall_1_K",
+    "recuperator_wall_2_K",
+    "recuperator_wall_3_K",
+    "radiator_temperature_K",
+    "generator_electrical_power_W",
+    "cycle_mass_flow_kg_s"
+  ],
+  "diagnostics_not_used_as_targets": [
+    "whole_plant_energy_residual_W",
+    "cycle_gas_energy_residual_W",
+    "cycle_pressure_closure_residual_MPa",
+    "minimum_normalized_map_coordinate_margin",
+    "integrated_unallocated_boundary_discrepancy_J",
+    "cumulative_reported_plant_energy_residual_J"
+  ],
+  "split_counts": {
+    "train": 178,
+    "validation": 36,
+    "test": 42
+  },
+  "split_profile_counts": {
+    "train": {
+      "combined_opposite": 29,
+      "combined_same": 29,
+      "fission_down": 30,
+      "fission_up": 30,
+      "load_down": 30,
+      "load_up": 30
+    },
+    "validation": {
+      "combined_opposite": 6,
+      "combined_same": 6,
+      "fission_down": 6,
+      "fission_up": 6,
+      "load_down": 6,
+      "load_up": 6
+    },
+    "test": {
+      "combined_opposite": 7,
+      "combined_same": 7,
+      "fission_down": 7,
+      "fission_up": 7,
+      "load_down": 7,
+      "load_up": 7
+    }
+  },
+  "trajectory_length_counts": {
+    "6": 3,
+    "11": 1,
+    "13": 252
+  },
+  "normalization": "mean/std fitted exclusively on valid training trajectory rows",
+  "variable_length_handling": "zero padding with explicit boolean mask; padded rows excluded",
+  "leakage_checks": {
+    "sample_id_unique": true,
+    "split_consistent": true,
+    "time_monotonic_per_trajectory": true,
+    "normalization_train_only": true
+  },
+  "model_discrepancy": {
+    "unallocated_boundary_term_W": 26000.0,
+    "allocation": "not assigned to an invented physical sink",
+    "tracked_in_diagnostics": true
+  },
+  "limitations": [
+    "The dataset emulates the documented reduced-order reference model, not an experimentally validated plant.",
+    "The 26 kW boundary discrepancy remains unallocated.",
+    "The rated equilibrium is not established.",
+    "Map-admissible trajectories are not thereby certified safe.",
+    "Initial-state derivatives and rapid core-outlet transients require numerical stiffness assessment."
+  ],
+  "diagnostic_summary": {
+    "whole_plant_energy_residual_W": {
+      "min": -0.2215936954598873,
+      "median": 0.0460758137633092,
+      "max": 0.2681129161355784
+    },
+    "cycle_gas_energy_residual_W": {
+      "min": -0.2215936954016797,
+      "median": 0.0460758138360688,
+      "max": 0.268112916033715
+    },
+    "cycle_pressure_closure_residual_MPa": {
+      "min": -7.272633872901224e-08,
+      "median": 9.749823171034676e-11,
+      "max": 1.032914864751433e-07
+    },
+    "minimum_normalized_map_coordinate_margin": {
+      "min": 0.0329872349818777,
+      "median": 0.1758847640198058,
+      "max": 0.3182339622042011
+    },
+    "integrated_unallocated_boundary_discrepancy_J": {
+      "min": 0.0,
+      "median": 65000.0,
+      "max": 130000.0
+    },
+    "cumulative_reported_plant_energy_residual_J": {
+      "min": -0.7051392155044457,
+      "median": 0.024545628701162,
+      "max": 0.7633284079461589
+    }
+  }
+}

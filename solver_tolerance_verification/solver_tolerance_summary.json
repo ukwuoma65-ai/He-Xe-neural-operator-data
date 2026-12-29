@@ -1,0 +1,193 @@
+{
+  "stage": "8B final solver-tolerance qualification",
+  "created_utc": "2026-11-16T05:45:45.145177+00:00",
+  "horizon_s": 5.0,
+  "fixed_dt_s": 0.0625,
+  "tolerance_sets": [
+    {
+      "label": "baseline",
+      "rtol": 1e-06,
+      "atol": 1e-09
+    },
+    {
+      "label": "tight",
+      "rtol": 1e-08,
+      "atol": 1e-11
+    },
+    {
+      "label": "very_tight",
+      "rtol": 1e-10,
+      "atol": 1e-13
+    }
+  ],
+  "production_admitted_scenarios": 252,
+  "medoid_scenarios": 12,
+  "additional_high_initial_core_outlet_derivative_scenarios": [
+    {
+      "sample_id": "8",
+      "abs_initial_core_outlet_derivative_K_s": 1652.7974869489146
+    },
+    {
+      "sample_id": "80",
+      "abs_initial_core_outlet_derivative_K_s": 1609.4528763241688
+    },
+    {
+      "sample_id": "128",
+      "abs_initial_core_outlet_derivative_K_s": 1604.442375213882
+    }
+  ],
+  "selected_scenarios": 15,
+  "completed_scenarios": 15,
+  "failed_scenarios": 0,
+  "aggregate_errors_vs_very_tight": {
+    "baseline": {
+      "metric_count": 420,
+      "median_max_relative_difference_percent": 2.0662885921547934e-05,
+      "maximum_max_relative_difference_percent": 6.98312726877151,
+      "max_absolute_difference_by_quantity": {
+        "block_temperature_1_K": 0.00014808825324053032,
+        "block_temperature_2_K": 0.00014808825324053032,
+        "block_temperature_3_K": 0.00014808825324053032,
+        "compressor_inlet_temperature_K": 0.00029364336967319105,
+        "compressor_power_W": 2.0788356367265806,
+        "compressor_pressure_ratio": 4.863372076613359e-06,
+        "core_outlet_temperature_K": 0.007835252774498258,
+        "cycle_gas_energy_residual_W": 0.00027984712505713105,
+        "cycle_mass_flow_kg_s": 1.1347343386702846e-05,
+        "cycle_pressure_closure_residual_MPa": 2.734996895625841e-09,
+        "delayed_precursor_group_1": 0.0013139979564584792,
+        "delayed_precursor_group_2": 0.008379352788324468,
+        "delayed_precursor_group_3": 0.0047747605058248155,
+        "delayed_precursor_group_4": 0.00918547793844482,
+        "delayed_precursor_group_5": 0.003299835155303299,
+        "delayed_precursor_group_6": 0.00123177280318032,
+        "fuel_temperature_K": 0.0001981345867534401,
+        "generator_electrical_power_W": 0.9919656809506705,
+        "generator_power_W": 0.9919656809506705,
+        "radiator_temperature_K": 5.361020822647333e-05,
+        "reactor_power_state": 3.124275356203299e-07,
+        "recuperator_wall_1_K": 0.0022950060382527226,
+        "recuperator_wall_2_K": 0.0011963426247803,
+        "recuperator_wall_3_K": 0.0017871467414352082,
+        "shaft_speed_rad_s": 0.01721746824659931,
+        "turbine_power_W": 2.561838747235015,
+        "turbine_pressure_ratio": 4.7445109310206846e-06,
+        "whole_plant_energy_residual_W": 0.0002798471978167072
+      }
+    },
+    "tight": {
+      "metric_count": 420,
+      "median_max_relative_difference_percent": 3.7081627796098564e-07,
+      "maximum_max_relative_difference_percent": 0.431824428265725,
+      "max_absolute_difference_by_quantity": {
+        "block_temperature_1_K": 2.573350570855837e-06,
+        "block_temperature_2_K": 2.573350570855837e-06,
+        "block_temperature_3_K": 2.573350570855837e-06,
+        "compressor_inlet_temperature_K": 8.084745275027672e-06,
+        "compressor_power_W": 0.10340303659904748,
+        "compressor_pressure_ratio": 1.9098319370414174e-07,
+        "core_outlet_temperature_K": 5.688230157829821e-05,
+        "cycle_gas_energy_residual_W": 0.0011622152524068952,
+        "cycle_mass_flow_kg_s": 4.4073696869872947e-07,
+        "cycle_pressure_closure_residual_MPa": 1.3111201013771279e-10,
+        "delayed_precursor_group_1": 2.0029066945426166e-05,
+        "delayed_precursor_group_2": 0.0001167038717539981,
+        "delayed_precursor_group_3": 4.982436075806618e-05,
+        "delayed_precursor_group_4": 0.0001789248599379789,
+        "delayed_precursor_group_5": 0.00010281313825544203,
+        "delayed_precursor_group_6": 3.030873540410539e-05,
+        "fuel_temperature_K": 3.46553042618325e-06,
+        "generator_electrical_power_W": 0.01057680330995936,
+        "generator_power_W": 0.01057680330995936,
+        "radiator_temperature_K": 8.377655831282027e-07,
+        "reactor_power_state": 7.605352458917025e-09,
+        "recuperator_wall_1_K": 2.560853113209305e-05,
+        "recuperator_wall_2_K": 1.593253898590774e-05,
+        "recuperator_wall_3_K": 3.0623108671079535e-05,
+        "shaft_speed_rad_s": 0.0005175848855287768,
+        "turbine_power_W": 0.10583135590422899,
+        "turbine_pressure_ratio": 1.8652683575481888e-07,
+        "whole_plant_energy_residual_W": 0.0011622154561337084
+      }
+    }
+  },
+  "scenario_status": [
+    {
+      "sample_id": "48",
+      "status": "completed",
+      "failure": ""
+    },
+    {
+      "sample_id": "S7P_SYN_0054",
+      "status": "completed",
+      "failure": ""
+    },
+    {
+      "sample_id": "52",
+      "status": "completed",
+      "failure": ""
+    },
+    {
+      "sample_id": "S7P_SYN_0049",
+      "status": "completed",
+      "failure": ""
+    },
+    {
+      "sample_id": "40",
+      "status": "completed",
+      "failure": ""
+    },
+    {
+      "sample_id": "S7P_SYN_0096",
+      "status": "completed",
+      "failure": ""
+    },
+    {
+      "sample_id": "43",
+      "status": "completed",
+      "failure": ""
+    },
+    {
+      "sample_id": "S7P_SYN_0104",
+      "status": "completed",
+      "failure": ""
+    },
+    {
+      "sample_id": "21",
+      "status": "completed",
+      "failure": ""
+    },
+    {
+      "sample_id": "S7P_SYN_0101",
+      "status": "completed",
+      "failure": ""
+    },
+    {
+      "sample_id": "20",
+      "status": "completed",
+      "failure": ""
+    },
+    {
+      "sample_id": "S7P_SYN_0081",
+      "status": "completed",
+      "failure": ""
+    },
+    {
+      "sample_id": "8",
+      "status": "completed",
+      "failure": ""
+    },
+    {
+      "sample_id": "80",
+      "status": "completed",
+      "failure": ""
+    },
+    {
+      "sample_id": "128",
+      "status": "completed",
+      "failure": ""
+    }
+  ],
+  "interpretation": "Fixed-grid solver-tolerance sensitivity of the File 74 reduced-order model. Very-tight BDF output is a numerical comparator, not physical truth. This does not establish physical time-scale adequacy or safety.",
+  "elapsed_wall_time_s": 1264.8570687770844
+}

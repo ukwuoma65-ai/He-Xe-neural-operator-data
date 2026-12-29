@@ -1,0 +1,1251 @@
+{
+  "stage": "8D validation-only generalization and predictive-accuracy audit",
+  "dataset": {
+    "total_scenarios": 256,
+    "validation_scenarios": 36,
+    "validation_valid_time_rows": 461
+  },
+  "model": "Stage 8C selected conditional FNO",
+  "checkpoint": "/mnt/d/PHD/HeXe_Space_Reactor_Risk_MPC/stage8_data/stage8C_model_comparison/conditional_fno.pt",
+  "evaluation_split": "validation only; test split deliberately not re-evaluated",
+  "overall_normalized_mse": 0.0398733951151371,
+  "overall_original_unit_metrics": {
+    "reactor_power_state": {
+      "state": "reactor_power_state",
+      "rmse": 0.00017481705033063673,
+      "mae": 0.00012056627174033397,
+      "max_abs_error": 0.0007635735393929366,
+      "bias": -2.2088977496897003e-05
+    },
+    "delayed_precursor_group_1": {
+      "state": "delayed_precursor_group_1",
+      "rmse": 0.18765078501800925,
+      "mae": 0.13569603283704174,
+      "max_abs_error": 0.8332888897857629,
+      "bias": 0.010708912926511521
+    },
+    "delayed_precursor_group_2": {
+      "state": "delayed_precursor_group_2",
+      "rmse": 1.1822206684663326,
+      "mae": 0.8499862049800536,
+      "max_abs_error": 5.654492900110199,
+      "bias": 0.08020433233118411
+    },
+    "delayed_precursor_group_3": {
+      "state": "delayed_precursor_group_3",
+      "rmse": 0.7091370228320046,
+      "mae": 0.5150467353604913,
+      "max_abs_error": 3.347065527286759,
+      "bias": 0.00995116438270465
+    },
+    "delayed_precursor_group_4": {
+      "state": "delayed_precursor_group_4",
+      "rmse": 1.7193954149664543,
+      "mae": 1.1924675284467678,
+      "max_abs_error": 7.297092612767301,
+      "bias": -0.1027288600182892
+    },
+    "delayed_precursor_group_5": {
+      "state": "delayed_precursor_group_5",
+      "rmse": 0.5081491389587675,
+      "mae": 0.357812560002515,
+      "max_abs_error": 2.1600563979654908,
+      "bias": -0.08509027947936282
+    },
+    "delayed_precursor_group_6": {
+      "state": "delayed_precursor_group_6",
+      "rmse": 0.08887906183151129,
+      "mae": 0.06261975706858328,
+      "max_abs_error": 0.35115614567223474,
+      "bias": -0.0027020151093724047
+    },
+    "fuel_temperature_K": {
+      "state": "fuel_temperature_K",
+      "rmse": 0.18433483056006675,
+      "mae": 0.14037986797459776,
+      "max_abs_error": 0.5851459844309375,
+      "bias": 0.049992786967315996
+    },
+    "block_temperature_1_K": {
+      "state": "block_temperature_1_K",
+      "rmse": 0.1291791267575731,
+      "mae": 0.08850764569589084,
+      "max_abs_error": 0.7643390621989283,
+      "bias": -0.015265840531827451
+    },
+    "block_temperature_2_K": {
+      "state": "block_temperature_2_K",
+      "rmse": 0.13812585021546975,
+      "mae": 0.09406684207569006,
+      "max_abs_error": 0.8326090546919431,
+      "bias": -0.010758786082898809
+    },
+    "block_temperature_3_K": {
+      "state": "block_temperature_3_K",
+      "rmse": 0.1374095623117499,
+      "mae": 0.09478540777316823,
+      "max_abs_error": 0.7825706060599487,
+      "bias": -0.016006336060571804
+    },
+    "core_outlet_temperature_K": {
+      "state": "core_outlet_temperature_K",
+      "rmse": 3.0398361231224595,
+      "mae": 2.116408759157973,
+      "max_abs_error": 14.664328206180926,
+      "bias": -0.29929328366415797
+    },
+    "shaft_speed_rad_s": {
+      "state": "shaft_speed_rad_s",
+      "rmse": 199.82406833013385,
+      "mae": 112.81068540578057,
+      "max_abs_error": 1333.6447811092135,
+      "bias": -0.029212508569722014
+    },
+    "recuperator_wall_1_K": {
+      "state": "recuperator_wall_1_K",
+      "rmse": 2.243450830536628,
+      "mae": 1.7506026652498294,
+      "max_abs_error": 9.003195315248718,
+      "bias": -0.12874702178530775
+    },
+    "recuperator_wall_2_K": {
+      "state": "recuperator_wall_2_K",
+      "rmse": 0.5775499851779925,
+      "mae": 0.41670061743474984,
+      "max_abs_error": 2.202629565148868,
+      "bias": 0.008789919582416315
+    },
+    "recuperator_wall_3_K": {
+      "state": "recuperator_wall_3_K",
+      "rmse": 1.7988644788757953,
+      "mae": 1.1880702732654302,
+      "max_abs_error": 8.873962284515414,
+      "bias": -0.08153597927102094
+    },
+    "radiator_temperature_K": {
+      "state": "radiator_temperature_K",
+      "rmse": 0.1389732924615704,
+      "mae": 0.09206806471507618,
+      "max_abs_error": 0.8011582049021513,
+      "bias": -0.028840040158549855
+    },
+    "generator_electrical_power_W": {
+      "state": "generator_electrical_power_W",
+      "rmse": 1493.6955388428087,
+      "mae": 1156.848789210823,
+      "max_abs_error": 5594.406360345194,
+      "bias": -298.28410514294643
+    },
+    "cycle_mass_flow_kg_s": {
+      "state": "cycle_mass_flow_kg_s",
+      "rmse": 0.13842634848648272,
+      "mae": 0.08973826665918465,
+      "max_abs_error": 0.6496494737157952,
+      "bias": -0.013301574639803216
+    }
+  },
+  "group_metrics": {
+    "forcing_profile": {
+      "combined_opposite": {
+        "scenario_count": 6,
+        "valid_time_rows": 78,
+        "normalized_mse": 0.040174782276153564,
+        "state_metrics": {
+          "reactor_power_state": {
+            "rmse": 0.0002061034927988297,
+            "mae": 0.00015499862212202647,
+            "max_abs_error": 0.0005582217678532508,
+            "bias": -9.210231889475807e-05
+          },
+          "delayed_precursor_group_1": {
+            "rmse": 0.23100182559944502,
+            "mae": 0.15363036630832283,
+            "max_abs_error": 0.7717072063460364,
+            "bias": -0.0438478498654149
+          },
+          "delayed_precursor_group_2": {
+            "rmse": 1.4393389851581246,
+            "mae": 0.9716900950784643,
+            "max_abs_error": 4.503672919599921,
+            "bias": -0.24439081052174189
+          },
+          "delayed_precursor_group_3": {
+            "rmse": 0.8982893412142865,
+            "mae": 0.6036044846442588,
+            "max_abs_error": 2.779391323128948,
+            "bias": -0.20831711703095396
+          },
+          "delayed_precursor_group_4": {
+            "rmse": 2.4001172650656906,
+            "mae": 1.5932728547063444,
+            "max_abs_error": 7.297092612767301,
+            "bias": -0.782211805958678
+          },
+          "delayed_precursor_group_5": {
+            "rmse": 0.6799501433927938,
+            "mae": 0.493947298117093,
+            "max_abs_error": 1.868417816506735,
+            "bias": -0.32864164196692003
+          },
+          "delayed_precursor_group_6": {
+            "rmse": 0.10655064264742888,
+            "mae": 0.075156889747247,
+            "max_abs_error": 0.2805478971956745,
+            "bias": -0.04089050816466729
+          },
+          "fuel_temperature_K": {
+            "rmse": 0.21582530742836475,
+            "mae": 0.17690979360588407,
+            "max_abs_error": 0.49411270687960496,
+            "bias": 0.11945089096513165
+          },
+          "block_temperature_1_K": {
+            "rmse": 0.12094937912003963,
+            "mae": 0.09720976945896627,
+            "max_abs_error": 0.3677368544422279,
+            "bias": 0.0028249629966461353
+          },
+          "block_temperature_2_K": {
+            "rmse": 0.11944160802960083,
+            "mae": 0.09590689064990207,
+            "max_abs_error": 0.3472584414711264,
+            "bias": 0.009413041609116718
+          },
+          "block_temperature_3_K": {
+            "rmse": 0.12649535045761148,
+            "mae": 0.10640602731155596,
+            "max_abs_error": 0.35485452501779946,
+            "bias": 0.005959965760800911
+          },
+          "core_outlet_temperature_K": {
+            "rmse": 4.188422986705441,
+            "mae": 3.0051809697152336,
+            "max_abs_error": 14.664328206180926,
+            "bias": -0.1927869305597614
+          },
+          "shaft_speed_rad_s": {
+            "rmse": 172.73603987715845,
+            "mae": 104.96735788015891,
+            "max_abs_error": 645.463824682829,
+            "bias": -43.21868267480359
+          },
+          "recuperator_wall_1_K": {
+            "rmse": 2.496417975232116,
+            "mae": 1.9945172138845992,
+            "max_abs_error": 7.171324377795258,
+            "bias": -0.7426980463907998
+          },
+          "recuperator_wall_2_K": {
+            "rmse": 0.4270485392370452,
+            "mae": 0.3172056745888082,
+            "max_abs_error": 1.3121802672650347,
+            "bias": 0.131308449914853
+          },
+          "recuperator_wall_3_K": {
+            "rmse": 1.7766487291988806,
+            "mae": 1.1787244195115278,
+            "max_abs_error": 6.398446555617227,
+            "bias": -0.1888265767143757
+          },
+          "radiator_temperature_K": {
+            "rmse": 0.09387752756813686,
+            "mae": 0.07241328956515702,
+            "max_abs_error": 0.2753035701497879,
+            "bias": -0.06776050890608933
+          },
+          "generator_electrical_power_W": {
+            "rmse": 1798.441672797202,
+            "mae": 1378.3766530054224,
+            "max_abs_error": 5365.598364965277,
+            "bias": -738.5793412369866
+          },
+          "cycle_mass_flow_kg_s": {
+            "rmse": 0.14807183962799425,
+            "mae": 0.09188832742667995,
+            "max_abs_error": 0.5213762176126995,
+            "bias": -0.046786951481663994
+          }
+        }
+      },
+      "combined_same": {
+        "scenario_count": 6,
+        "valid_time_rows": 78,
+        "normalized_mse": 0.02696196362376213,
+        "state_metrics": {
+          "reactor_power_state": {
+            "rmse": 8.060887526392313e-05,
+            "mae": 5.9607482266387775e-05,
+            "max_abs_error": 0.00027433322533076954,
+            "bias": -1.4947043274666099e-05
+          },
+          "delayed_precursor_group_1": {
+            "rmse": 0.11481674732380515,
+            "mae": 0.09475744533362256,
+            "max_abs_error": 0.25453176651353715,
+            "bias": 0.016962051548127934
+          },
+          "delayed_precursor_group_2": {
+            "rmse": 0.688180455266978,
+            "mae": 0.5461539571294382,
+            "max_abs_error": 1.8553975210379576,
+            "bias": 0.04238890547854587
+          },
+          "delayed_precursor_group_3": {
+            "rmse": 0.38963559990068597,
+            "mae": 0.30049460910716635,
+            "max_abs_error": 1.069898609232041,
+            "bias": 0.04412712822401469
+          },
+          "delayed_precursor_group_4": {
+            "rmse": 1.0332898109399657,
+            "mae": 0.8068355923348393,
+            "max_abs_error": 2.6093635694487602,
+            "bias": 0.13906196725563347
+          },
+          "delayed_precursor_group_5": {
+            "rmse": 0.30266902010957347,
+            "mae": 0.23169322367344555,
+            "max_abs_error": 0.9590282925128122,
+            "bias": -0.048352193615720844
+          },
+          "delayed_precursor_group_6": {
+            "rmse": 0.045397158423836924,
+            "mae": 0.03342012244534468,
+            "max_abs_error": 0.12367236501620482,
+            "bias": 0.008806207712392477
+          },
+          "fuel_temperature_K": {
+            "rmse": 0.15754379586211717,
+            "mae": 0.11957250242056862,
+            "max_abs_error": 0.43137643201680476,
+            "bias": 0.01997865880754582
+          },
+          "block_temperature_1_K": {
+            "rmse": 0.1630592664112453,
+            "mae": 0.12138427261324161,
+            "max_abs_error": 0.461988688352335,
+            "bias": 0.004433292742538843
+          },
+          "block_temperature_2_K": {
+            "rmse": 0.1711610018850285,
+            "mae": 0.12432780702104577,
+            "max_abs_error": 0.5007984279454831,
+            "bias": 0.008339096939545097
+          },
+          "block_temperature_3_K": {
+            "rmse": 0.18164938559212293,
+            "mae": 0.13245298239108613,
+            "max_abs_error": 0.5365761253108303,
+            "bias": -0.0012771878880707495
+          },
+          "core_outlet_temperature_K": {
+            "rmse": 2.1629961268542597,
+            "mae": 1.602069039973994,
+            "max_abs_error": 5.678948141775095,
+            "bias": -1.2166280777433474
+          },
+          "shaft_speed_rad_s": {
+            "rmse": 95.57024227253298,
+            "mae": 69.42658491866688,
+            "max_abs_error": 304.3656701924692,
+            "bias": -20.795894922430318
+          },
+          "recuperator_wall_1_K": {
+            "rmse": 2.144576563299654,
+            "mae": 1.8197101439936567,
+            "max_abs_error": 4.277279865783271,
+            "bias": -0.33462316601652187
+          },
+          "recuperator_wall_2_K": {
+            "rmse": 0.5956588344110094,
+            "mae": 0.40940025078695713,
+            "max_abs_error": 2.202629565148868,
+            "bias": 0.23713132526728634
+          },
+          "recuperator_wall_3_K": {
+            "rmse": 1.9165909156671586,
+            "mae": 1.1689411136308525,
+            "max_abs_error": 8.873962284515414,
+            "bias": -0.2609090987862474
+          },
+          "radiator_temperature_K": {
+            "rmse": 0.17320548372933434,
+            "mae": 0.13231923961637757,
+            "max_abs_error": 0.41017863341176053,
+            "bias": -0.04057187603155381
+          },
+          "generator_electrical_power_W": {
+            "rmse": 1296.0396577945223,
+            "mae": 1041.6239677123472,
+            "max_abs_error": 3081.535282660261,
+            "bias": -477.2683460791653
+          },
+          "cycle_mass_flow_kg_s": {
+            "rmse": 0.06671226796350059,
+            "mae": 0.05456088308182683,
+            "max_abs_error": 0.18452611733207291,
+            "bias": -0.0065137857594246
+          }
+        }
+      },
+      "fission_down": {
+        "scenario_count": 6,
+        "valid_time_rows": 78,
+        "normalized_mse": 0.07078524678945541,
+        "state_metrics": {
+          "reactor_power_state": {
+            "rmse": 0.00017224064007825252,
+            "mae": 0.00012259492343321603,
+            "max_abs_error": 0.0006787050038717934,
+            "bias": -3.995831992561682e-05
+          },
+          "delayed_precursor_group_1": {
+            "rmse": 0.17549754718124505,
+            "mae": 0.14326686027057944,
+            "max_abs_error": 0.5258927114264225,
+            "bias": -0.03039832878550022
+          },
+          "delayed_precursor_group_2": {
+            "rmse": 1.1748402344494087,
+            "mae": 0.974937008356695,
+            "max_abs_error": 2.9554525966232177,
+            "bias": -0.16101531692290266
+          },
+          "delayed_precursor_group_3": {
+            "rmse": 0.7159725144097425,
+            "mae": 0.573377635616989,
+            "max_abs_error": 1.8864037355888286,
+            "bias": -0.1496180344097061
+          },
+          "delayed_precursor_group_4": {
+            "rmse": 1.8533557412795607,
+            "mae": 1.3629751451146894,
+            "max_abs_error": 5.714445016561513,
+            "bias": -0.5492638515302716
+          },
+          "delayed_precursor_group_5": {
+            "rmse": 0.5792472292046975,
+            "mae": 0.39625645697698275,
+            "max_abs_error": 1.7923403750701254,
+            "bias": -0.17538673120531875
+          },
+          "delayed_precursor_group_6": {
+            "rmse": 0.10775170792825514,
+            "mae": 0.07809603570879996,
+            "max_abs_error": 0.35115614567223474,
+            "bias": -0.027112259013351948
+          },
+          "fuel_temperature_K": {
+            "rmse": 0.19333502797475213,
+            "mae": 0.1503288222370808,
+            "max_abs_error": 0.57544223852301,
+            "bias": 0.09457084030303484
+          },
+          "block_temperature_1_K": {
+            "rmse": 0.14659069402809027,
+            "mae": 0.09785836326822835,
+            "max_abs_error": 0.6092824532254326,
+            "bias": -0.05365510508548619
+          },
+          "block_temperature_2_K": {
+            "rmse": 0.15946060655858754,
+            "mae": 0.10579018253473403,
+            "max_abs_error": 0.6688181642019799,
+            "bias": -0.05317659015808792
+          },
+          "block_temperature_3_K": {
+            "rmse": 0.14413481527998676,
+            "mae": 0.0837587145377122,
+            "max_abs_error": 0.6691896551144509,
+            "bias": -0.047493320832522376
+          },
+          "core_outlet_temperature_K": {
+            "rmse": 4.205900142082594,
+            "mae": 2.906236423794818,
+            "max_abs_error": 11.821564212796943,
+            "bias": 1.2995619695815788
+          },
+          "shaft_speed_rad_s": {
+            "rmse": 335.95816435227385,
+            "mae": 213.42248715334603,
+            "max_abs_error": 1333.6447811092135,
+            "bias": 2.4939713634477565
+          },
+          "recuperator_wall_1_K": {
+            "rmse": 2.4126630015115103,
+            "mae": 2.0014078386495284,
+            "max_abs_error": 6.978648821387765,
+            "bias": -0.4222366165197312
+          },
+          "recuperator_wall_2_K": {
+            "rmse": 0.6825616573715287,
+            "mae": 0.466085598777005,
+            "max_abs_error": 2.1262273940772047,
+            "bias": -0.037946159529324994
+          },
+          "recuperator_wall_3_K": {
+            "rmse": 2.291131684988789,
+            "mae": 1.5996056437349198,
+            "max_abs_error": 7.140724143252669,
+            "bias": -0.2812287311851283
+          },
+          "radiator_temperature_K": {
+            "rmse": 0.06000918800522919,
+            "mae": 0.04818130078028086,
+            "max_abs_error": 0.16227080054613907,
+            "bias": 0.0030942909787333916
+          },
+          "generator_electrical_power_W": {
+            "rmse": 1401.7123775202424,
+            "mae": 1130.8954470506746,
+            "max_abs_error": 3275.036010971642,
+            "bias": -731.0137633043647
+          },
+          "cycle_mass_flow_kg_s": {
+            "rmse": 0.21565641747531406,
+            "mae": 0.15182407042817886,
+            "max_abs_error": 0.6496494737157952,
+            "bias": -0.010000855675838968
+          }
+        }
+      },
+      "fission_up": {
+        "scenario_count": 6,
+        "valid_time_rows": 71,
+        "normalized_mse": 0.04719765856862068,
+        "state_metrics": {
+          "reactor_power_state": {
+            "rmse": 0.00022373747700242918,
+            "mae": 0.0001505892512108853,
+            "max_abs_error": 0.0007635735393929366,
+            "bias": 1.9202538434945935e-05
+          },
+          "delayed_precursor_group_1": {
+            "rmse": 0.1851865973570086,
+            "mae": 0.1366591859512764,
+            "max_abs_error": 0.5735218046465889,
+            "bias": 0.09659836776269695
+          },
+          "delayed_precursor_group_2": {
+            "rmse": 1.0785185096778849,
+            "mae": 0.7777854598087954,
+            "max_abs_error": 3.475125585740898,
+            "bias": 0.4951579265298919
+          },
+          "delayed_precursor_group_3": {
+            "rmse": 0.6124078995955248,
+            "mae": 0.4866840443381233,
+            "max_abs_error": 1.74341533457482,
+            "bias": 0.24158527247991388
+          },
+          "delayed_precursor_group_4": {
+            "rmse": 1.6107849635816014,
+            "mae": 1.1818679041819156,
+            "max_abs_error": 5.010855745284061,
+            "bias": 0.36727621882794625
+          },
+          "delayed_precursor_group_5": {
+            "rmse": 0.5040550170582548,
+            "mae": 0.3758515739487387,
+            "max_abs_error": 1.7296289439636894,
+            "bias": 0.009239955079888012
+          },
+          "delayed_precursor_group_6": {
+            "rmse": 0.09953413946244206,
+            "mae": 0.07250263650002618,
+            "max_abs_error": 0.32166604166513935,
+            "bias": 0.019786536137777262
+          },
+          "fuel_temperature_K": {
+            "rmse": 0.1836178403617753,
+            "mae": 0.12699168760376406,
+            "max_abs_error": 0.5851459844309375,
+            "bias": 0.022934842593306547
+          },
+          "block_temperature_1_K": {
+            "rmse": 0.1491276895466384,
+            "mae": 0.08309859500747933,
+            "max_abs_error": 0.7643390621989283,
+            "bias": -0.06675882643031547
+          },
+          "block_temperature_2_K": {
+            "rmse": 0.16677694462629183,
+            "mae": 0.09192190041233542,
+            "max_abs_error": 0.8326090546919431,
+            "bias": -0.07525927979114244
+          },
+          "block_temperature_3_K": {
+            "rmse": 0.1545220046564056,
+            "mae": 0.08626081701589543,
+            "max_abs_error": 0.7825706060599487,
+            "bias": -0.07307905078642012
+          },
+          "core_outlet_temperature_K": {
+            "rmse": 2.75195889858705,
+            "mae": 2.0814269088989206,
+            "max_abs_error": 10.453897814883476,
+            "bias": -1.7089809626201127
+          },
+          "shaft_speed_rad_s": {
+            "rmse": 262.89965447861346,
+            "mae": 168.51121690296256,
+            "max_abs_error": 966.6574621246709,
+            "bias": 155.75428880612708
+          },
+          "recuperator_wall_1_K": {
+            "rmse": 1.223722580837834,
+            "mae": 0.9457365068171839,
+            "max_abs_error": 3.978692001539571,
+            "bias": 0.16535981923160262
+          },
+          "recuperator_wall_2_K": {
+            "rmse": 0.47570995195403326,
+            "mae": 0.3376880384000454,
+            "max_abs_error": 1.2858059035172573,
+            "bias": -0.07756553200754072
+          },
+          "recuperator_wall_3_K": {
+            "rmse": 1.4298715167025549,
+            "mae": 1.0850010183954257,
+            "max_abs_error": 3.518271529004039,
+            "bias": 0.60866471806231
+          },
+          "radiator_temperature_K": {
+            "rmse": 0.1260376902893998,
+            "mae": 0.09957673842922397,
+            "max_abs_error": 0.31833465221541246,
+            "bias": -0.047212950963945545
+          },
+          "generator_electrical_power_W": {
+            "rmse": 1174.8530641299549,
+            "mae": 841.2549734509435,
+            "max_abs_error": 4029.7486341452895,
+            "bias": -558.6050054080919
+          },
+          "cycle_mass_flow_kg_s": {
+            "rmse": 0.14964028053934308,
+            "mae": 0.10040852022856711,
+            "max_abs_error": 0.5574296132003291,
+            "bias": 0.07523648639846349
+          }
+        }
+      },
+      "load_down": {
+        "scenario_count": 6,
+        "valid_time_rows": 78,
+        "normalized_mse": 0.033123403787612915,
+        "state_metrics": {
+          "reactor_power_state": {
+            "rmse": 0.00016960145294292323,
+            "mae": 0.00011263192276633464,
+            "max_abs_error": 0.0007334684455677642,
+            "bias": 6.029265551710808e-05
+          },
+          "delayed_precursor_group_1": {
+            "rmse": 0.21924916808067701,
+            "mae": 0.15270210908849363,
+            "max_abs_error": 0.8332888897857629,
+            "bias": 0.038647311156147716
+          },
+          "delayed_precursor_group_2": {
+            "rmse": 1.4595977604404347,
+            "mae": 1.012918986321706,
+            "max_abs_error": 5.654492900110199,
+            "bias": 0.3364976504110531
+          },
+          "delayed_precursor_group_3": {
+            "rmse": 0.8391373534286837,
+            "mae": 0.5896975664845041,
+            "max_abs_error": 3.347065527286759,
+            "bias": 0.18717729493138718
+          },
+          "delayed_precursor_group_4": {
+            "rmse": 1.6595881669096106,
+            "mae": 1.102089887999309,
+            "max_abs_error": 7.2150583294423996,
+            "bias": 0.3567293766944856
+          },
+          "delayed_precursor_group_5": {
+            "rmse": 0.47919789536173535,
+            "mae": 0.33832107735669037,
+            "max_abs_error": 2.1600563979654908,
+            "bias": 0.08132205616253393
+          },
+          "delayed_precursor_group_6": {
+            "rmse": 0.08547093208462547,
+            "mae": 0.05968935292377882,
+            "max_abs_error": 0.3485146397642893,
+            "bias": 0.0370157065926789
+          },
+          "fuel_temperature_K": {
+            "rmse": 0.151636389436625,
+            "mae": 0.11390338950266199,
+            "max_abs_error": 0.5049159795726155,
+            "bias": -0.024821295138012945
+          },
+          "block_temperature_1_K": {
+            "rmse": 0.09926781909932386,
+            "mae": 0.07271792314451904,
+            "max_abs_error": 0.2685858544122084,
+            "bias": 0.0013458215402518082
+          },
+          "block_temperature_2_K": {
+            "rmse": 0.10495697575614274,
+            "mae": 0.0754315600184164,
+            "max_abs_error": 0.2833266289161429,
+            "bias": 0.017420027896538414
+          },
+          "block_temperature_3_K": {
+            "rmse": 0.09816503284746368,
+            "mae": 0.07560664738624084,
+            "max_abs_error": 0.25279277388244736,
+            "bias": -0.005812927927878811
+          },
+          "core_outlet_temperature_K": {
+            "rmse": 2.30875455770563,
+            "mae": 1.7833419577496907,
+            "max_abs_error": 6.486695972759435,
+            "bias": 0.06418661179410434
+          },
+          "shaft_speed_rad_s": {
+            "rmse": 127.74219082795908,
+            "mae": 69.6599906760281,
+            "max_abs_error": 557.302993723788,
+            "bias": -40.73875815097588
+          },
+          "recuperator_wall_1_K": {
+            "rmse": 2.0895826064383143,
+            "mae": 1.6906673788407467,
+            "max_abs_error": 5.126597592002327,
+            "bias": -0.2431531736232521
+          },
+          "recuperator_wall_2_K": {
+            "rmse": 0.6849023264919664,
+            "mae": 0.5188837246372151,
+            "max_abs_error": 1.7043194737191243,
+            "bias": -0.4297936090913875
+          },
+          "recuperator_wall_3_K": {
+            "rmse": 1.5015502614218819,
+            "mae": 0.9148462090060121,
+            "max_abs_error": 4.847592398759048,
+            "bias": 0.6226973916613642
+          },
+          "radiator_temperature_K": {
+            "rmse": 0.19050515739932447,
+            "mae": 0.10102754450265468,
+            "max_abs_error": 0.8011582049021513,
+            "bias": -0.04060845827229342
+          },
+          "generator_electrical_power_W": {
+            "rmse": 1635.4203332690888,
+            "mae": 1439.2739065154233,
+            "max_abs_error": 3288.4054894287838,
+            "bias": 926.1061741427291
+          },
+          "cycle_mass_flow_kg_s": {
+            "rmse": 0.11139751029107074,
+            "mae": 0.07098902006579168,
+            "max_abs_error": 0.4246799226584712,
+            "bias": -0.04837523066648098
+          }
+        }
+      },
+      "load_up": {
+        "scenario_count": 6,
+        "valid_time_rows": 78,
+        "normalized_mse": 0.0216546468436718,
+        "state_metrics": {
+          "reactor_power_state": {
+            "rmse": 0.0001662810520830331,
+            "mae": 0.00012566979859563896,
+            "max_abs_error": 0.0004994090223295888,
+            "bias": -6.131572797271683e-05
+          },
+          "delayed_precursor_group_1": {
+            "rmse": 0.1774431178133557,
+            "mae": 0.13324666688789968,
+            "max_abs_error": 0.5894627861271147,
+            "bias": -0.006000046258869145
+          },
+          "delayed_precursor_group_2": {
+            "rmse": 1.0703588284964962,
+            "mae": 0.8099521691313921,
+            "max_abs_error": 3.5318912713992177,
+            "bias": 0.049827064132655204
+          },
+          "delayed_precursor_group_3": {
+            "rmse": 0.6747063027098193,
+            "mae": 0.5338767022647704,
+            "max_abs_error": 2.0493740666061058,
+            "bias": -0.0344598815307295
+          },
+          "delayed_precursor_group_4": {
+            "rmse": 1.4468671944502076,
+            "mae": 1.1068125380120482,
+            "max_abs_error": 3.9584499160046107,
+            "bias": -0.10578512242547078
+          },
+          "delayed_precursor_group_5": {
+            "rmse": 0.4192269199006841,
+            "mae": 0.3124246158091083,
+            "max_abs_error": 1.1994461929407407,
+            "bias": -0.04025758745993722
+          },
+          "delayed_precursor_group_6": {
+            "rmse": 0.07307799967749272,
+            "mae": 0.05774043016348374,
+            "max_abs_error": 0.18272759438423236,
+            "bias": -0.011799570604011933
+          },
+          "fuel_temperature_K": {
+            "rmse": 0.19586769168614035,
+            "mae": 0.1533715091110136,
+            "max_abs_error": 0.5315148492352364,
+            "bias": 0.0654145072136841
+          },
+          "block_temperature_1_K": {
+            "rmse": 0.07630625884703439,
+            "mae": 0.05829152305702733,
+            "max_abs_error": 0.2199054512798284,
+            "bias": 0.015593645644253811
+          },
+          "block_temperature_2_K": {
+            "rmse": 0.08623165062091293,
+            "mae": 0.07083021705304669,
+            "max_abs_error": 0.21219828836558463,
+            "bias": 0.02292248116102568
+          },
+          "block_temperature_3_K": {
+            "rmse": 0.1022292227928197,
+            "mae": 0.08346223062086612,
+            "max_abs_error": 0.2723454782895942,
+            "bias": 0.020542595014750857
+          },
+          "core_outlet_temperature_K": {
+            "rmse": 1.5745886353281513,
+            "mae": 1.3170578579970613,
+            "max_abs_error": 4.27177896588762,
+            "bias": -0.16762274516422593
+          },
+          "shaft_speed_rad_s": {
+            "rmse": 70.16881610723381,
+            "mae": 55.87524055070402,
+            "max_abs_error": 170.27359962158062,
+            "bias": -39.68962884197727
+          },
+          "recuperator_wall_1_K": {
+            "rmse": 2.7138585234651718,
+            "mae": 1.9793453309923836,
+            "max_abs_error": 9.003195315248718,
+            "bias": 0.8312632562878607
+          },
+          "recuperator_wall_2_K": {
+            "rmse": 0.5415682599910282,
+            "mae": 0.4438495449409947,
+            "max_abs_error": 1.1461703606714764,
+            "bias": 0.2218551947210002
+          },
+          "recuperator_wall_3_K": {
+            "rmse": 1.7118090139748972,
+            "mae": 1.172053430389613,
+            "max_abs_error": 5.831117546921064,
+            "bias": -0.9276724904418264
+          },
+          "radiator_temperature_K": {
+            "rmse": 0.14485116986480073,
+            "mae": 0.09956413073008391,
+            "max_abs_error": 0.5802318160880304,
+            "bias": 0.018370411274134586
+          },
+          "generator_electrical_power_W": {
+            "rmse": 1541.6263884703974,
+            "mae": 1081.3452656029585,
+            "max_abs_error": 5594.406360345194,
+            "bias": -233.70648104687635
+          },
+          "cycle_mass_flow_kg_s": {
+            "rmse": 0.08703977340276074,
+            "mae": 0.06971636558285418,
+            "max_abs_error": 0.20939750469502005,
+            "bias": -0.035423387227363136
+          }
+        }
+      }
+    },
+    "scenario_origin": {
+      "original_stage6b": {
+        "scenario_count": 16,
+        "valid_time_rows": 201,
+        "normalized_mse": 0.03689652681350708,
+        "state_metrics": {
+          "reactor_power_state": {
+            "rmse": 0.00018111178795331408,
+            "mae": 0.00011621028255264762,
+            "max_abs_error": 0.0007635735393929366,
+            "bias": -2.3306218372927973e-05
+          },
+          "delayed_precursor_group_1": {
+            "rmse": 0.17956866799755278,
+            "mae": 0.1277830794539991,
+            "max_abs_error": 0.8332888897857629,
+            "bias": 0.027566587308050186
+          },
+          "delayed_precursor_group_2": {
+            "rmse": 1.1186929041921978,
+            "mae": 0.798809185254171,
+            "max_abs_error": 5.440275417568046,
+            "bias": 0.20272301002049387
+          },
+          "delayed_precursor_group_3": {
+            "rmse": 0.6552685361981706,
+            "mae": 0.47598019914970685,
+            "max_abs_error": 3.347065527286759,
+            "bias": 0.051359984700101634
+          },
+          "delayed_precursor_group_4": {
+            "rmse": 1.4594298556375491,
+            "mae": 1.0171887522450904,
+            "max_abs_error": 7.2150583294423996,
+            "bias": -0.0877320995024812
+          },
+          "delayed_precursor_group_5": {
+            "rmse": 0.46325420326437095,
+            "mae": 0.3298270598782107,
+            "max_abs_error": 2.1600563979654908,
+            "bias": -0.05629512618240971
+          },
+          "delayed_precursor_group_6": {
+            "rmse": 0.08560992279546124,
+            "mae": 0.05836006622747273,
+            "max_abs_error": 0.3485146397642893,
+            "bias": -0.0026315600400659235
+          },
+          "fuel_temperature_K": {
+            "rmse": 0.1815881118762517,
+            "mae": 0.13332782630655785,
+            "max_abs_error": 0.5851459844309375,
+            "bias": 0.03465814504049073
+          },
+          "block_temperature_1_K": {
+            "rmse": 0.1380289786449845,
+            "mae": 0.0939646827458021,
+            "max_abs_error": 0.7643390621989283,
+            "bias": 0.006070926168344095
+          },
+          "block_temperature_2_K": {
+            "rmse": 0.15075447964114339,
+            "mae": 0.1038954722159453,
+            "max_abs_error": 0.8326090546919431,
+            "bias": 0.007408555986087401
+          },
+          "block_temperature_3_K": {
+            "rmse": 0.14843321508256102,
+            "mae": 0.10061180675944202,
+            "max_abs_error": 0.7825706060599487,
+            "bias": 0.0028857757703478833
+          },
+          "core_outlet_temperature_K": {
+            "rmse": 2.4968636064258063,
+            "mae": 1.8399603691369313,
+            "max_abs_error": 10.453897814883476,
+            "bias": 0.14064623597048592
+          },
+          "shaft_speed_rad_s": {
+            "rmse": 166.16472293760003,
+            "mae": 97.51837331371827,
+            "max_abs_error": 966.6574621246709,
+            "bias": -22.44554211457299
+          },
+          "recuperator_wall_1_K": {
+            "rmse": 2.0922552507949006,
+            "mae": 1.6821916373807841,
+            "max_abs_error": 6.978648821387765,
+            "bias": -0.12919636819350078
+          },
+          "recuperator_wall_2_K": {
+            "rmse": 0.6714209078994011,
+            "mae": 0.49132670088348124,
+            "max_abs_error": 2.202629565148868,
+            "bias": 0.15001657857539977
+          },
+          "recuperator_wall_3_K": {
+            "rmse": 1.6576207647807168,
+            "mae": 1.1661293330249936,
+            "max_abs_error": 7.140724143252669,
+            "bias": -0.03351779663932351
+          },
+          "radiator_temperature_K": {
+            "rmse": 0.16052226554923668,
+            "mae": 0.1033557277275251,
+            "max_abs_error": 0.8011582049021513,
+            "bias": -0.03480687650508105
+          },
+          "generator_electrical_power_W": {
+            "rmse": 1610.7074626328197,
+            "mae": 1286.285623413902,
+            "max_abs_error": 5594.406360345194,
+            "bias": -151.0687267818176
+          },
+          "cycle_mass_flow_kg_s": {
+            "rmse": 0.12653686713881168,
+            "mae": 0.0847999686199279,
+            "max_abs_error": 0.5574296132003291,
+            "bias": -0.03738337048642818
+          }
+        }
+      },
+      "synthetic_gaussian_copula": {
+        "scenario_count": 20,
+        "valid_time_rows": 260,
+        "normalized_mse": 0.042174749076366425,
+        "state_metrics": {
+          "reactor_power_state": {
+            "rmse": 0.00016979086767506563,
+            "mae": 0.00012393378645850686,
+            "max_abs_error": 0.0006787050038717934,
+            "bias": -2.114795666581152e-05
+          },
+          "delayed_precursor_group_1": {
+            "rmse": 0.19366786079752177,
+            "mae": 0.14181335449085544,
+            "max_abs_error": 0.7939247025933582,
+            "bias": -0.002323366114601063
+          },
+          "delayed_precursor_group_2": {
+            "rmse": 1.229084141880255,
+            "mae": 0.889549977921986,
+            "max_abs_error": 5.654492900110199,
+            "bias": -0.014512030036320749
+          },
+          "delayed_precursor_group_3": {
+            "rmse": 0.748127851696484,
+            "mae": 0.5452481729695976,
+            "max_abs_error": 3.278617977648537,
+            "bias": -0.02206103901651379
+          },
+          "delayed_precursor_group_4": {
+            "rmse": 1.8960959456896205,
+            "mae": 1.327971505433449,
+            "max_abs_error": 7.297092612767301,
+            "bias": -0.11432250949397152
+          },
+          "delayed_precursor_group_5": {
+            "rmse": 0.5403057237750036,
+            "mae": 0.37944750432938096,
+            "max_abs_error": 1.868417816506735,
+            "bias": -0.10735114798969964
+          },
+          "delayed_precursor_group_6": {
+            "rmse": 0.09132618975798229,
+            "mae": 0.06591282575728795,
+            "max_abs_error": 0.35115614567223474,
+            "bias": -0.0027564822975670302
+          },
+          "fuel_temperature_K": {
+            "rmse": 0.18643052222999157,
+            "mae": 0.14583163864873627,
+            "max_abs_error": 0.57544223852301,
+            "bias": 0.061847644764592445
+          },
+          "block_temperature_1_K": {
+            "rmse": 0.12189795514816665,
+            "mae": 0.08428893628422866,
+            "max_abs_error": 0.6092824532254326,
+            "bias": -0.031760802480806226
+          },
+          "block_temperature_2_K": {
+            "rmse": 0.1275085885486637,
+            "mae": 0.08646855492880044,
+            "max_abs_error": 0.6688181642019799,
+            "bias": -0.024803538990076607
+          },
+          "block_temperature_3_K": {
+            "rmse": 0.1282396118943403,
+            "mae": 0.09028115317224118,
+            "max_abs_error": 0.6691896551144509,
+            "bias": -0.03061139174524433
+          },
+          "core_outlet_temperature_K": {
+            "rmse": 3.400689061097706,
+            "mae": 2.330124629905009,
+            "max_abs_error": 14.664328206180926,
+            "bias": -0.6394003738432481
+          },
+          "shaft_speed_rad_s": {
+            "rmse": 222.38063975632105,
+            "mae": 124.63281898464413,
+            "max_abs_error": 1333.6447811092135,
+            "bias": 17.30033460991742
+          },
+          "recuperator_wall_1_K": {
+            "rmse": 2.353689478616591,
+            "mae": 1.8034896521793606,
+            "max_abs_error": 9.003195315248718,
+            "bias": -0.12839964244666624
+          },
+          "recuperator_wall_2_K": {
+            "rmse": 0.4928761121890304,
+            "mae": 0.35900891446092287,
+            "max_abs_error": 2.1262273940772047,
+            "bias": -0.1003891514083132
+          },
+          "recuperator_wall_3_K": {
+            "rmse": 1.9008773854694525,
+            "mae": 1.205032307835922,
+            "max_abs_error": 8.873962284515414,
+            "bias": -0.11865772815167934
+          },
+          "radiator_temperature_K": {
+            "rmse": 0.11968406485681118,
+            "mae": 0.08334183292468297,
+            "max_abs_error": 0.5802318160880304,
+            "bias": -0.024227216675269968
+          },
+          "generator_electrical_power_W": {
+            "rmse": 1396.5330267727902,
+            "mae": 1056.7841596922888,
+            "max_abs_error": 5365.598364965277,
+            "bias": -412.092916875973
+          },
+          "cycle_mass_flow_kg_s": {
+            "rmse": 0.14696005927288638,
+            "mae": 0.09355595091261006,
+            "max_abs_error": 0.6496494737157952,
+            "bias": 0.0053155059954722375
+          }
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Validation diagnostics only; the Stage 8C test split has already been inspected and is not re-evaluated here.",
+    "Scenario sampling is within the Stage 7E empirical parameter domain; this is not a true extrapolation test.",
+    "The reference trajectories are generated by the reduced-order File 74 model, not experimental plant measurements.",
+    "The 26 kW boundary discrepancy remains recorded but unallocated.",
+    "No predictive uncertainty calibration, physical validation, or safety certification is established."
+  ],
+  "worst_validation_trajectories": [
+    {
+      "sample_id": "S7P_SYN_0080",
+      "forcing_profile": "fission_down",
+      "scenario_origin": "synthetic_gaussian_copula",
+      "valid_time_rows": 13,
+      "normalized_mse": 0.17530475556850433,
+      "normalized_rmse": 0.4186941087245941
+    },
+    {
+      "sample_id": "S7P_SYN_0125",
+      "forcing_profile": "fission_down",
+      "scenario_origin": "synthetic_gaussian_copula",
+      "valid_time_rows": 13,
+      "normalized_mse": 0.13708610832691193,
+      "normalized_rmse": 0.3702514171600342
+    },
+    {
+      "sample_id": "77",
+      "forcing_profile": "fission_up",
+      "scenario_origin": "original_stage6b",
+      "valid_time_rows": 13,
+      "normalized_mse": 0.11524869501590729,
+      "normalized_rmse": 0.33948299288749695
+    },
+    {
+      "sample_id": "S7P_SYN_0123",
+      "forcing_profile": "combined_opposite",
+      "scenario_origin": "synthetic_gaussian_copula",
+      "valid_time_rows": 13,
+      "normalized_mse": 0.10495969653129578,
+      "normalized_rmse": 0.3239748477935791
+    },
+    {
+      "sample_id": "13",
+      "forcing_profile": "load_down",
+      "scenario_origin": "original_stage6b",
+      "valid_time_rows": 13,
+      "normalized_mse": 0.09486261010169983,
+      "normalized_rmse": 0.3079977333545685
+    },
+    {
+      "sample_id": "126",
+      "forcing_profile": "fission_down",
+      "scenario_origin": "original_stage6b",
+      "valid_time_rows": 13,
+      "normalized_mse": 0.0669311061501503,
+      "normalized_rmse": 0.25871047377586365
+    },
+    {
+      "sample_id": "63",
+      "forcing_profile": "fission_up",
+      "scenario_origin": "original_stage6b",
+      "valid_time_rows": 6,
+      "normalized_mse": 0.05750267580151558,
+      "normalized_rmse": 0.23979716002941132
+    },
+    {
+      "sample_id": "S7P_SYN_0127",
+      "forcing_profile": "fission_up",
+      "scenario_origin": "synthetic_gaussian_copula",
+      "valid_time_rows": 13,
+      "normalized_mse": 0.05206076800823212,
+      "normalized_rmse": 0.2281682938337326
+    },
+    {
+      "sample_id": "S7P_SYN_0025",
+      "forcing_profile": "combined_opposite",
+      "scenario_origin": "synthetic_gaussian_copula",
+      "valid_time_rows": 13,
+      "normalized_mse": 0.042507950216531754,
+      "normalized_rmse": 0.2061745673418045
+    },
+    {
+      "sample_id": "S7P_SYN_0090",
+      "forcing_profile": "fission_up",
+      "scenario_origin": "synthetic_gaussian_copula",
+      "valid_time_rows": 13,
+      "normalized_mse": 0.03973644971847534,
+      "normalized_rmse": 0.19934003055095673
+    }
+  ],
+  "best_validation_trajectory": {
+    "sample_id": "21",
+    "forcing_profile": "load_down",
+    "scenario_origin": "original_stage6b",
+    "valid_time_rows": 13,
+    "normalized_mse": 0.007359103765338659,
+    "normalized_rmse": 0.08578521758317947
+  },
+  "time_window_metrics": [
+    {
+      "time_window_s": "0-1",
+      "valid_time_rows": 126,
+      "normalized_rmse": 0.08414824357603584,
+      "normalized_mae": 0.06028418400641546
+    },
+    {
+      "time_window_s": "1-2",
+      "valid_time_rows": 126,
+      "normalized_rmse": 0.11488486647955151,
+      "normalized_mae": 0.08237157326110747
+    },
+    {
+      "time_window_s": "2-3",
+      "valid_time_rows": 106,
+      "normalized_rmse": 0.15888701603350508,
+      "normalized_mae": 0.1079809615825966
+    },
+    {
+      "time_window_s": "3-4",
+      "valid_time_rows": 124,
+      "normalized_rmse": 0.22303841291430973,
+      "normalized_mae": 0.1510552012504684
+    },
+    {
+      "time_window_s": "4-5",
+      "valid_time_rows": 121,
+      "normalized_rmse": 0.30848466814921915,
+      "normalized_mae": 0.20490519398205198
+    }
+  ],
+  "interpretation": "Use subgroup and time-window errors to identify weak transient regimes and states. Do not interpret low surrogate error as evidence that the underlying plant model is physically correct."
+}

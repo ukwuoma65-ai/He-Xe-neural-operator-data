@@ -1,0 +1,1289 @@
+{
+  "stage": "9D",
+  "status": "SHIFTED_WINDOW_CONTROL_RESPONSE_GATE_FAILED",
+  "checkpoint_sha256": "7606a02b35fa4703ed0289cbf36f6c645b1ee6cf05751269e1ca3bf7e049be7e",
+  "file74_sha256": "dc05253177bbdf15ec6d49d987806249d1e0166b9d4e7fdb6c232fdd77cc94f8",
+  "stage7_script_sha256": "9da7ba3a9442751bee6cd5c4c3a4d509dc01ab27dad89099e21e7dc88e19d5e1",
+  "stage9c_architecture_script_sha256": "b124a676941d359aeeb4b6a70e8f6edb33d92bf0031d63ee3714167207db1505",
+  "device": "cpu",
+  "design": {
+    "reference_solver": "File 74 BDF rtol=1e-7 atol=1e-9 max_step=0.05",
+    "reconditioning_interval_s": 0.5,
+    "prediction_horizon_s": 5.0,
+    "window_start_times_s": [
+      0.5,
+      1.0,
+      1.5,
+      2.0,
+      2.5
+    ],
+    "lead_times_s": [
+      "0.5s",
+      "1.0s",
+      "2.0s",
+      "5.0s"
+    ],
+    "heldout_stage7_test_scenarios": 42,
+    "successful_baseline_scenarios": 41,
+    "calibration_scenarios": [
+      "101",
+      "17",
+      "22",
+      "46",
+      "52",
+      "6",
+      "64",
+      "70",
+      "79",
+      "89",
+      "S7P_SYN_0008",
+      "S7P_SYN_0015",
+      "S7P_SYN_0031",
+      "S7P_SYN_0063",
+      "S7P_SYN_0073",
+      "S7P_SYN_0077",
+      "S7P_SYN_0085",
+      "S7P_SYN_0091",
+      "S7P_SYN_0103",
+      "S7P_SYN_0111"
+    ],
+    "evaluation_scenarios": [
+      "14",
+      "19",
+      "24",
+      "51",
+      "55",
+      "62",
+      "68",
+      "73",
+      "87",
+      "95",
+      "S7P_SYN_0011",
+      "S7P_SYN_0016",
+      "S7P_SYN_0036",
+      "S7P_SYN_0062",
+      "S7P_SYN_0071",
+      "S7P_SYN_0074",
+      "S7P_SYN_0081",
+      "S7P_SYN_0089",
+      "S7P_SYN_0094",
+      "S7P_SYN_0105",
+      "S7P_SYN_0114"
+    ],
+    "stress_scenarios": [
+      "14",
+      "19",
+      "24",
+      "51"
+    ],
+    "stress_policies": [
+      "alternating_0p5s",
+      "block_1s"
+    ],
+    "uncertainty_method": "scenario-level split-conformal absolute residual quantiles; max score across rolling windows for each state/lead",
+    "uncertainty_scope": "empirical internal calibration for the Stage 7 nominal forcing distribution; not a probabilistic plant-safety guarantee"
+  },
+  "baseline_rolling_metrics": {
+    "0.5s": {
+      "generator_electrical_power_W": {
+        "n_window_predictions": 205,
+        "median_state_value_relative_error": 0.0268212560440728,
+        "median_response_increment_relative_error": 8.527689088437796,
+        "mean_absolute_error": 3158.3641051526783,
+        "rmse": 3917.9762173824756,
+        "direction_evaluable_predictions": 121,
+        "direction_match_fraction": 0.5289256198347108
+      },
+      "shaft_speed_rad_s": {
+        "n_window_predictions": 205,
+        "median_state_value_relative_error": 0.0133029745402858,
+        "median_response_increment_relative_error": 0.6533699693946613,
+        "mean_absolute_error": 106.3456525477717,
+        "rmse": 136.02113813401513,
+        "direction_evaluable_predictions": 205,
+        "direction_match_fraction": 0.8048780487804879
+      },
+      "fuel_temperature_K": {
+        "n_window_predictions": 205,
+        "median_state_value_relative_error": 0.0006372939270448,
+        "median_response_increment_relative_error": 0.248498237780036,
+        "mean_absolute_error": 0.7121245116732497,
+        "rmse": 0.8278720537785098,
+        "direction_evaluable_predictions": 205,
+        "direction_match_fraction": 0.7317073170731707
+      },
+      "core_outlet_temperature_K": {
+        "n_window_predictions": 205,
+        "median_state_value_relative_error": 0.0024365239028033,
+        "median_response_increment_relative_error": 2.402717879596719,
+        "mean_absolute_error": 2.840200650916788,
+        "rmse": 3.566272572549271,
+        "direction_evaluable_predictions": 205,
+        "direction_match_fraction": 0.45365853658536587
+      }
+    },
+    "1.0s": {
+      "generator_electrical_power_W": {
+        "n_window_predictions": 205,
+        "median_state_value_relative_error": 0.0240216174562165,
+        "median_response_increment_relative_error": 5.488529947238452,
+        "mean_absolute_error": 2860.647491073469,
+        "rmse": 3621.0000741967156,
+        "direction_evaluable_predictions": 134,
+        "direction_match_fraction": 0.48507462686567165
+      },
+      "shaft_speed_rad_s": {
+        "n_window_predictions": 205,
+        "median_state_value_relative_error": 0.0147613521056602,
+        "median_response_increment_relative_error": 0.4605812914251102,
+        "mean_absolute_error": 108.001425898765,
+        "rmse": 135.1690707170723,
+        "direction_evaluable_predictions": 205,
+        "direction_match_fraction": 0.7951219512195122
+      },
+      "fuel_temperature_K": {
+        "n_window_predictions": 205,
+        "median_state_value_relative_error": 0.000599223443303,
+        "median_response_increment_relative_error": 0.18523846312453063,
+        "mean_absolute_error": 0.6792187540621187,
+        "rmse": 0.7863327270489925,
+        "direction_evaluable_predictions": 205,
+        "direction_match_fraction": 0.9414634146341463
+      },
+      "core_outlet_temperature_K": {
+        "n_window_predictions": 205,
+        "median_state_value_relative_error": 0.0024989605624596,
+        "median_response_increment_relative_error": 1.2521167896123313,
+        "mean_absolute_error": 3.0186844960434263,
+        "rmse": 3.9283768503671377,
+        "direction_evaluable_predictions": 205,
+        "direction_match_fraction": 0.5463414634146342
+      }
+    },
+    "2.0s": {
+      "generator_electrical_power_W": {
+        "n_window_predictions": 205,
+        "median_state_value_relative_error": 0.0244502594320427,
+        "median_response_increment_relative_error": 3.984761128535777,
+        "mean_absolute_error": 3024.882650990277,
+        "rmse": 3876.31807397576,
+        "direction_evaluable_predictions": 135,
+        "direction_match_fraction": 0.562962962962963
+      },
+      "shaft_speed_rad_s": {
+        "n_window_predictions": 205,
+        "median_state_value_relative_error": 0.0126908732986226,
+        "median_response_increment_relative_error": 0.32526124547159024,
+        "mean_absolute_error": 104.75354693722396,
+        "rmse": 138.0957078411604,
+        "direction_evaluable_predictions": 205,
+        "direction_match_fraction": 0.8439024390243902
+      },
+      "fuel_temperature_K": {
+        "n_window_predictions": 205,
+        "median_state_value_relative_error": 0.0005099511444102,
+        "median_response_increment_relative_error": 0.12016992018622345,
+        "mean_absolute_error": 0.5972686438097221,
+        "rmse": 0.7148389467717388,
+        "direction_evaluable_predictions": 205,
+        "direction_match_fraction": 0.9902439024390244
+      },
+      "core_outlet_temperature_K": {
+        "n_window_predictions": 205,
+        "median_state_value_relative_error": 0.0022737354242659,
+        "median_response_increment_relative_error": 0.8389313522084232,
+        "mean_absolute_error": 2.8039941475329657,
+        "rmse": 3.781980295301085,
+        "direction_evaluable_predictions": 205,
+        "direction_match_fraction": 0.6195121951219512
+      }
+    },
+    "5.0s": {
+      "generator_electrical_power_W": {
+        "n_window_predictions": 205,
+        "median_state_value_relative_error": 0.0341316528277741,
+        "median_response_increment_relative_error": 6.580121527905417,
+        "mean_absolute_error": 4008.192336995576,
+        "rmse": 4964.83760709121,
+        "direction_evaluable_predictions": 135,
+        "direction_match_fraction": 0.6592592592592592
+      },
+      "shaft_speed_rad_s": {
+        "n_window_predictions": 205,
+        "median_state_value_relative_error": 0.0219729262206135,
+        "median_response_increment_relative_error": 0.2920332518255366,
+        "mean_absolute_error": 208.86115228997895,
+        "rmse": 293.9774847969262,
+        "direction_evaluable_predictions": 205,
+        "direction_match_fraction": 0.9024390243902439
+      },
+      "fuel_temperature_K": {
+        "n_window_predictions": 205,
+        "median_state_value_relative_error": 0.0009084623948399,
+        "median_response_increment_relative_error": 0.13141251618399014,
+        "mean_absolute_error": 1.1041583455088706,
+        "rmse": 1.361582655002302,
+        "direction_evaluable_predictions": 205,
+        "direction_match_fraction": 0.9804878048780488
+      },
+      "core_outlet_temperature_K": {
+        "n_window_predictions": 205,
+        "median_state_value_relative_error": 0.0029097691135074,
+        "median_response_increment_relative_error": 0.4770616717331125,
+        "mean_absolute_error": 3.873636301906177,
+        "rmse": 5.533993946516979,
+        "direction_evaluable_predictions": 205,
+        "direction_match_fraction": 0.824390243902439
+      }
+    }
+  },
+  "scenario_level_uncertainty_calibration": {
+    "0.5s": {
+      "reactor_power_state": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 0.0008530015560015425,
+        "simultaneous_over_rolling_windows_q95_abs_error": 0.0012015461852372677,
+        "evaluation_scenario_coverage_at_90pct": 0.8571428571428571,
+        "evaluation_scenario_coverage_at_95pct": 0.9523809523809523
+      },
+      "delayed_precursor_group_1": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 1.570111461209308,
+        "simultaneous_over_rolling_windows_q95_abs_error": 1.9525065133930184,
+        "evaluation_scenario_coverage_at_90pct": 0.8571428571428571,
+        "evaluation_scenario_coverage_at_95pct": 1.0
+      },
+      "delayed_precursor_group_2": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 11.030829370589345,
+        "simultaneous_over_rolling_windows_q95_abs_error": 12.781662474837503,
+        "evaluation_scenario_coverage_at_90pct": 0.8095238095238095,
+        "evaluation_scenario_coverage_at_95pct": 1.0
+      },
+      "delayed_precursor_group_3": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 6.739664137050568,
+        "simultaneous_over_rolling_windows_q95_abs_error": 8.399823356929119,
+        "evaluation_scenario_coverage_at_90pct": 0.9047619047619048,
+        "evaluation_scenario_coverage_at_95pct": 1.0
+      },
+      "delayed_precursor_group_4": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 17.902387654849008,
+        "simultaneous_over_rolling_windows_q95_abs_error": 21.202503905929916,
+        "evaluation_scenario_coverage_at_90pct": 1.0,
+        "evaluation_scenario_coverage_at_95pct": 1.0
+      },
+      "delayed_precursor_group_5": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 4.322102562447981,
+        "simultaneous_over_rolling_windows_q95_abs_error": 4.8887096782691515,
+        "evaluation_scenario_coverage_at_90pct": 1.0,
+        "evaluation_scenario_coverage_at_95pct": 1.0
+      },
+      "delayed_precursor_group_6": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 0.43300598303130755,
+        "simultaneous_over_rolling_windows_q95_abs_error": 0.44623857182148186,
+        "evaluation_scenario_coverage_at_90pct": 1.0,
+        "evaluation_scenario_coverage_at_95pct": 1.0
+      },
+      "fuel_temperature_K": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 1.6143227333473078,
+        "simultaneous_over_rolling_windows_q95_abs_error": 1.731998977731564,
+        "evaluation_scenario_coverage_at_90pct": 0.9047619047619048,
+        "evaluation_scenario_coverage_at_95pct": 0.9523809523809523
+      },
+      "block_temperature_1_K": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 0.9660691372710062,
+        "simultaneous_over_rolling_windows_q95_abs_error": 1.0828801234907814,
+        "evaluation_scenario_coverage_at_90pct": 1.0,
+        "evaluation_scenario_coverage_at_95pct": 1.0
+      },
+      "block_temperature_2_K": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 0.9610881259449116,
+        "simultaneous_over_rolling_windows_q95_abs_error": 1.0977477435972105,
+        "evaluation_scenario_coverage_at_90pct": 1.0,
+        "evaluation_scenario_coverage_at_95pct": 1.0
+      },
+      "block_temperature_3_K": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 1.008588547528234,
+        "simultaneous_over_rolling_windows_q95_abs_error": 1.0663913548528399,
+        "evaluation_scenario_coverage_at_90pct": 1.0,
+        "evaluation_scenario_coverage_at_95pct": 1.0
+      },
+      "core_outlet_temperature_K": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 9.305355483535664,
+        "simultaneous_over_rolling_windows_q95_abs_error": 12.213943677723478,
+        "evaluation_scenario_coverage_at_90pct": 0.9523809523809523,
+        "evaluation_scenario_coverage_at_95pct": 1.0
+      },
+      "shaft_speed_rad_s": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 310.2240525992411,
+        "simultaneous_over_rolling_windows_q95_abs_error": 365.0191041584512,
+        "evaluation_scenario_coverage_at_90pct": 0.9047619047619048,
+        "evaluation_scenario_coverage_at_95pct": 1.0
+      },
+      "recuperator_wall_1_K": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 9.902183183910893,
+        "simultaneous_over_rolling_windows_q95_abs_error": 18.96612026163791,
+        "evaluation_scenario_coverage_at_90pct": 0.9523809523809523,
+        "evaluation_scenario_coverage_at_95pct": 1.0
+      },
+      "recuperator_wall_2_K": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 3.1085085645116806,
+        "simultaneous_over_rolling_windows_q95_abs_error": 3.21664147763056,
+        "evaluation_scenario_coverage_at_90pct": 1.0,
+        "evaluation_scenario_coverage_at_95pct": 1.0
+      },
+      "recuperator_wall_3_K": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 5.575218458625102,
+        "simultaneous_over_rolling_windows_q95_abs_error": 12.184444738121954,
+        "evaluation_scenario_coverage_at_90pct": 0.9047619047619048,
+        "evaluation_scenario_coverage_at_95pct": 1.0
+      },
+      "radiator_temperature_K": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 0.32661030139661307,
+        "simultaneous_over_rolling_windows_q95_abs_error": 0.34304165482569715,
+        "evaluation_scenario_coverage_at_90pct": 1.0,
+        "evaluation_scenario_coverage_at_95pct": 1.0
+      },
+      "generator_electrical_power_W": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 7540.5779736548575,
+        "simultaneous_over_rolling_windows_q95_abs_error": 9332.211918879286,
+        "evaluation_scenario_coverage_at_90pct": 0.7619047619047619,
+        "evaluation_scenario_coverage_at_95pct": 0.8571428571428571
+      },
+      "cycle_mass_flow_kg_s": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 0.37126838764945536,
+        "simultaneous_over_rolling_windows_q95_abs_error": 0.4440509003062205,
+        "evaluation_scenario_coverage_at_90pct": 1.0,
+        "evaluation_scenario_coverage_at_95pct": 1.0
+      }
+    },
+    "1.0s": {
+      "reactor_power_state": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 0.0009946445613145949,
+        "simultaneous_over_rolling_windows_q95_abs_error": 0.0011125959803117702,
+        "evaluation_scenario_coverage_at_90pct": 0.9047619047619048,
+        "evaluation_scenario_coverage_at_95pct": 0.9523809523809523
+      },
+      "delayed_precursor_group_1": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 1.4908035505432053,
+        "simultaneous_over_rolling_windows_q95_abs_error": 1.7508705407672096,
+        "evaluation_scenario_coverage_at_90pct": 0.9047619047619048,
+        "evaluation_scenario_coverage_at_95pct": 1.0
+      },
+      "delayed_precursor_group_2": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 10.10782587036374,
+        "simultaneous_over_rolling_windows_q95_abs_error": 11.115362640688545,
+        "evaluation_scenario_coverage_at_90pct": 0.9047619047619048,
+        "evaluation_scenario_coverage_at_95pct": 1.0
+      },
+      "delayed_precursor_group_3": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 5.8376057730129105,
+        "simultaneous_over_rolling_windows_q95_abs_error": 7.175109702762711,
+        "evaluation_scenario_coverage_at_90pct": 1.0,
+        "evaluation_scenario_coverage_at_95pct": 1.0
+      },
+      "delayed_precursor_group_4": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 14.906258656479622,
+        "simultaneous_over_rolling_windows_q95_abs_error": 18.21934919141131,
+        "evaluation_scenario_coverage_at_90pct": 1.0,
+        "evaluation_scenario_coverage_at_95pct": 1.0
+      },
+      "delayed_precursor_group_5": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 3.104058758794963,
+        "simultaneous_over_rolling_windows_q95_abs_error": 3.7102034444587844,
+        "evaluation_scenario_coverage_at_90pct": 1.0,
+        "evaluation_scenario_coverage_at_95pct": 1.0
+      },
+      "delayed_precursor_group_6": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 0.43364105721639135,
+        "simultaneous_over_rolling_windows_q95_abs_error": 0.5054938000887432,
+        "evaluation_scenario_coverage_at_90pct": 0.9047619047619048,
+        "evaluation_scenario_coverage_at_95pct": 0.9523809523809523
+      },
+      "fuel_temperature_K": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 1.5537095804179444,
+        "simultaneous_over_rolling_windows_q95_abs_error": 1.5699101304387568,
+        "evaluation_scenario_coverage_at_90pct": 0.9047619047619048,
+        "evaluation_scenario_coverage_at_95pct": 0.9047619047619048
+      },
+      "block_temperature_1_K": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 1.036965408789115,
+        "simultaneous_over_rolling_windows_q95_abs_error": 1.1598566413578055,
+        "evaluation_scenario_coverage_at_90pct": 1.0,
+        "evaluation_scenario_coverage_at_95pct": 1.0
+      },
+      "block_temperature_2_K": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 1.020788484002992,
+        "simultaneous_over_rolling_windows_q95_abs_error": 1.1507094880660134,
+        "evaluation_scenario_coverage_at_90pct": 1.0,
+        "evaluation_scenario_coverage_at_95pct": 1.0
+      },
+      "block_temperature_3_K": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 1.0200493281721492,
+        "simultaneous_over_rolling_windows_q95_abs_error": 1.096894948148588,
+        "evaluation_scenario_coverage_at_90pct": 1.0,
+        "evaluation_scenario_coverage_at_95pct": 1.0
+      },
+      "core_outlet_temperature_K": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 12.096998683293918,
+        "simultaneous_over_rolling_windows_q95_abs_error": 13.296717335164317,
+        "evaluation_scenario_coverage_at_90pct": 1.0,
+        "evaluation_scenario_coverage_at_95pct": 1.0
+      },
+      "shaft_speed_rad_s": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 353.6889985994867,
+        "simultaneous_over_rolling_windows_q95_abs_error": 364.19942285979505,
+        "evaluation_scenario_coverage_at_90pct": 1.0,
+        "evaluation_scenario_coverage_at_95pct": 1.0
+      },
+      "recuperator_wall_1_K": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 11.554268325115004,
+        "simultaneous_over_rolling_windows_q95_abs_error": 17.172484705443367,
+        "evaluation_scenario_coverage_at_90pct": 1.0,
+        "evaluation_scenario_coverage_at_95pct": 1.0
+      },
+      "recuperator_wall_2_K": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 2.7974883263759693,
+        "simultaneous_over_rolling_windows_q95_abs_error": 3.4529942082633625,
+        "evaluation_scenario_coverage_at_90pct": 1.0,
+        "evaluation_scenario_coverage_at_95pct": 1.0
+      },
+      "recuperator_wall_3_K": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 4.972719372407084,
+        "simultaneous_over_rolling_windows_q95_abs_error": 10.190402303582516,
+        "evaluation_scenario_coverage_at_90pct": 0.9047619047619048,
+        "evaluation_scenario_coverage_at_95pct": 1.0
+      },
+      "radiator_temperature_K": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 0.273681701052908,
+        "simultaneous_over_rolling_windows_q95_abs_error": 0.36590815534424337,
+        "evaluation_scenario_coverage_at_90pct": 0.8571428571428571,
+        "evaluation_scenario_coverage_at_95pct": 1.0
+      },
+      "generator_electrical_power_W": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 7476.925062277529,
+        "simultaneous_over_rolling_windows_q95_abs_error": 9403.508876254593,
+        "evaluation_scenario_coverage_at_90pct": 0.8571428571428571,
+        "evaluation_scenario_coverage_at_95pct": 0.9047619047619048
+      },
+      "cycle_mass_flow_kg_s": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 0.3601015882736265,
+        "simultaneous_over_rolling_windows_q95_abs_error": 0.42475479182301035,
+        "evaluation_scenario_coverage_at_90pct": 1.0,
+        "evaluation_scenario_coverage_at_95pct": 1.0
+      }
+    },
+    "2.0s": {
+      "reactor_power_state": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 0.001230471190040383,
+        "simultaneous_over_rolling_windows_q95_abs_error": 0.0015447182076749888,
+        "evaluation_scenario_coverage_at_90pct": 0.9047619047619048,
+        "evaluation_scenario_coverage_at_95pct": 1.0
+      },
+      "delayed_precursor_group_1": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 0.9433894537505694,
+        "simultaneous_over_rolling_windows_q95_abs_error": 1.214692905479751,
+        "evaluation_scenario_coverage_at_90pct": 0.9047619047619048,
+        "evaluation_scenario_coverage_at_95pct": 1.0
+      },
+      "delayed_precursor_group_2": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 5.679091476777103,
+        "simultaneous_over_rolling_windows_q95_abs_error": 6.9133465213672025,
+        "evaluation_scenario_coverage_at_90pct": 0.8571428571428571,
+        "evaluation_scenario_coverage_at_95pct": 0.9047619047619048
+      },
+      "delayed_precursor_group_3": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 3.588275344864087,
+        "simultaneous_over_rolling_windows_q95_abs_error": 3.736172861626983,
+        "evaluation_scenario_coverage_at_90pct": 0.9523809523809523,
+        "evaluation_scenario_coverage_at_95pct": 0.9523809523809523
+      },
+      "delayed_precursor_group_4": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 8.67687207012932,
+        "simultaneous_over_rolling_windows_q95_abs_error": 11.325111661597475,
+        "evaluation_scenario_coverage_at_90pct": 0.9047619047619048,
+        "evaluation_scenario_coverage_at_95pct": 1.0
+      },
+      "delayed_precursor_group_5": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 3.954919854801119,
+        "simultaneous_over_rolling_windows_q95_abs_error": 4.18419067836021,
+        "evaluation_scenario_coverage_at_90pct": 0.9047619047619048,
+        "evaluation_scenario_coverage_at_95pct": 0.9047619047619048
+      },
+      "delayed_precursor_group_6": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 0.6520570619923092,
+        "simultaneous_over_rolling_windows_q95_abs_error": 0.8585099729594958,
+        "evaluation_scenario_coverage_at_90pct": 0.9047619047619048,
+        "evaluation_scenario_coverage_at_95pct": 1.0
+      },
+      "fuel_temperature_K": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 1.4410450898974432,
+        "simultaneous_over_rolling_windows_q95_abs_error": 1.698265052427132,
+        "evaluation_scenario_coverage_at_90pct": 0.8571428571428571,
+        "evaluation_scenario_coverage_at_95pct": 1.0
+      },
+      "block_temperature_1_K": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 0.8403050065683146,
+        "simultaneous_over_rolling_windows_q95_abs_error": 1.1313400828595377,
+        "evaluation_scenario_coverage_at_90pct": 0.9523809523809523,
+        "evaluation_scenario_coverage_at_95pct": 1.0
+      },
+      "block_temperature_2_K": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 0.7973932149267284,
+        "simultaneous_over_rolling_windows_q95_abs_error": 1.1080722563941663,
+        "evaluation_scenario_coverage_at_90pct": 1.0,
+        "evaluation_scenario_coverage_at_95pct": 1.0
+      },
+      "block_temperature_3_K": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 0.7830805610088873,
+        "simultaneous_over_rolling_windows_q95_abs_error": 1.0446698664923133,
+        "evaluation_scenario_coverage_at_90pct": 0.9523809523809523,
+        "evaluation_scenario_coverage_at_95pct": 1.0
+      },
+      "core_outlet_temperature_K": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 14.132899153935455,
+        "simultaneous_over_rolling_windows_q95_abs_error": 15.031476364232844,
+        "evaluation_scenario_coverage_at_90pct": 1.0,
+        "evaluation_scenario_coverage_at_95pct": 1.0
+      },
+      "shaft_speed_rad_s": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 387.8478398342968,
+        "simultaneous_over_rolling_windows_q95_abs_error": 396.1383726944596,
+        "evaluation_scenario_coverage_at_90pct": 1.0,
+        "evaluation_scenario_coverage_at_95pct": 1.0
+      },
+      "recuperator_wall_1_K": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 10.664699496834828,
+        "simultaneous_over_rolling_windows_q95_abs_error": 13.833402188861328,
+        "evaluation_scenario_coverage_at_90pct": 1.0,
+        "evaluation_scenario_coverage_at_95pct": 1.0
+      },
+      "recuperator_wall_2_K": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 2.4269482542862306,
+        "simultaneous_over_rolling_windows_q95_abs_error": 3.6868861668644968,
+        "evaluation_scenario_coverage_at_90pct": 0.9047619047619048,
+        "evaluation_scenario_coverage_at_95pct": 1.0
+      },
+      "recuperator_wall_3_K": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 5.29396995871673,
+        "simultaneous_over_rolling_windows_q95_abs_error": 7.296154637142195,
+        "evaluation_scenario_coverage_at_90pct": 0.9047619047619048,
+        "evaluation_scenario_coverage_at_95pct": 1.0
+      },
+      "radiator_temperature_K": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 0.3321530654889102,
+        "simultaneous_over_rolling_windows_q95_abs_error": 0.34460157681570536,
+        "evaluation_scenario_coverage_at_90pct": 0.9047619047619048,
+        "evaluation_scenario_coverage_at_95pct": 0.9047619047619048
+      },
+      "generator_electrical_power_W": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 8901.155969571919,
+        "simultaneous_over_rolling_windows_q95_abs_error": 12944.670368448627,
+        "evaluation_scenario_coverage_at_90pct": 0.9523809523809523,
+        "evaluation_scenario_coverage_at_95pct": 1.0
+      },
+      "cycle_mass_flow_kg_s": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 0.3374462851846567,
+        "simultaneous_over_rolling_windows_q95_abs_error": 0.36672201689307604,
+        "evaluation_scenario_coverage_at_90pct": 1.0,
+        "evaluation_scenario_coverage_at_95pct": 1.0
+      }
+    },
+    "5.0s": {
+      "reactor_power_state": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 0.005057488768163587,
+        "simultaneous_over_rolling_windows_q95_abs_error": 0.005325359579677058,
+        "evaluation_scenario_coverage_at_90pct": 1.0,
+        "evaluation_scenario_coverage_at_95pct": 1.0
+      },
+      "delayed_precursor_group_1": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 10.700460568536073,
+        "simultaneous_over_rolling_windows_q95_abs_error": 11.478909256926272,
+        "evaluation_scenario_coverage_at_90pct": 1.0,
+        "evaluation_scenario_coverage_at_95pct": 1.0
+      },
+      "delayed_precursor_group_2": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 68.25688340290799,
+        "simultaneous_over_rolling_windows_q95_abs_error": 74.46781771608221,
+        "evaluation_scenario_coverage_at_90pct": 1.0,
+        "evaluation_scenario_coverage_at_95pct": 1.0
+      },
+      "delayed_precursor_group_3": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 40.72860874774051,
+        "simultaneous_over_rolling_windows_q95_abs_error": 43.17237244355783,
+        "evaluation_scenario_coverage_at_90pct": 1.0,
+        "evaluation_scenario_coverage_at_95pct": 1.0
+      },
+      "delayed_precursor_group_4": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 88.61044300509093,
+        "simultaneous_over_rolling_windows_q95_abs_error": 92.11718390030728,
+        "evaluation_scenario_coverage_at_90pct": 1.0,
+        "evaluation_scenario_coverage_at_95pct": 1.0
+      },
+      "delayed_precursor_group_5": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 20.149476412932927,
+        "simultaneous_over_rolling_windows_q95_abs_error": 21.169684030030112,
+        "evaluation_scenario_coverage_at_90pct": 1.0,
+        "evaluation_scenario_coverage_at_95pct": 1.0
+      },
+      "delayed_precursor_group_6": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 3.002193877282025,
+        "simultaneous_over_rolling_windows_q95_abs_error": 3.1422918036709007,
+        "evaluation_scenario_coverage_at_90pct": 1.0,
+        "evaluation_scenario_coverage_at_95pct": 1.0
+      },
+      "fuel_temperature_K": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 3.6742089736142134,
+        "simultaneous_over_rolling_windows_q95_abs_error": 4.365605030388451,
+        "evaluation_scenario_coverage_at_90pct": 1.0,
+        "evaluation_scenario_coverage_at_95pct": 1.0
+      },
+      "block_temperature_1_K": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 1.5624905023225892,
+        "simultaneous_over_rolling_windows_q95_abs_error": 1.9271092002206842,
+        "evaluation_scenario_coverage_at_90pct": 0.9523809523809523,
+        "evaluation_scenario_coverage_at_95pct": 1.0
+      },
+      "block_temperature_2_K": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 1.5029526987846111,
+        "simultaneous_over_rolling_windows_q95_abs_error": 1.8472785725501808,
+        "evaluation_scenario_coverage_at_90pct": 1.0,
+        "evaluation_scenario_coverage_at_95pct": 1.0
+      },
+      "block_temperature_3_K": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 1.6477069789654024,
+        "simultaneous_over_rolling_windows_q95_abs_error": 1.9249037190390936,
+        "evaluation_scenario_coverage_at_90pct": 1.0,
+        "evaluation_scenario_coverage_at_95pct": 1.0
+      },
+      "core_outlet_temperature_K": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 18.500406826775475,
+        "simultaneous_over_rolling_windows_q95_abs_error": 29.03271260406393,
+        "evaluation_scenario_coverage_at_90pct": 1.0,
+        "evaluation_scenario_coverage_at_95pct": 1.0
+      },
+      "shaft_speed_rad_s": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 829.6069055398475,
+        "simultaneous_over_rolling_windows_q95_abs_error": 1310.9603972237028,
+        "evaluation_scenario_coverage_at_90pct": 1.0,
+        "evaluation_scenario_coverage_at_95pct": 1.0
+      },
+      "recuperator_wall_1_K": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 13.92255016796048,
+        "simultaneous_over_rolling_windows_q95_abs_error": 14.996129796950186,
+        "evaluation_scenario_coverage_at_90pct": 0.9523809523809523,
+        "evaluation_scenario_coverage_at_95pct": 0.9523809523809523
+      },
+      "recuperator_wall_2_K": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 4.032166603135238,
+        "simultaneous_over_rolling_windows_q95_abs_error": 4.3931731806367225,
+        "evaluation_scenario_coverage_at_90pct": 0.8571428571428571,
+        "evaluation_scenario_coverage_at_95pct": 0.8571428571428571
+      },
+      "recuperator_wall_3_K": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 11.408814241003938,
+        "simultaneous_over_rolling_windows_q95_abs_error": 12.073446184399018,
+        "evaluation_scenario_coverage_at_90pct": 1.0,
+        "evaluation_scenario_coverage_at_95pct": 1.0
+      },
+      "radiator_temperature_K": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 0.8731157462086117,
+        "simultaneous_over_rolling_windows_q95_abs_error": 1.5842417524693815,
+        "evaluation_scenario_coverage_at_90pct": 0.9523809523809523,
+        "evaluation_scenario_coverage_at_95pct": 1.0
+      },
+      "generator_electrical_power_W": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 12020.0008829601,
+        "simultaneous_over_rolling_windows_q95_abs_error": 14406.633038971675,
+        "evaluation_scenario_coverage_at_90pct": 1.0,
+        "evaluation_scenario_coverage_at_95pct": 1.0
+      },
+      "cycle_mass_flow_kg_s": {
+        "calibration_scenarios": 20,
+        "evaluation_scenarios": 21,
+        "simultaneous_over_rolling_windows_q90_abs_error": 0.5695877994247576,
+        "simultaneous_over_rolling_windows_q95_abs_error": 0.5943654299289682,
+        "evaluation_scenario_coverage_at_90pct": 1.0,
+        "evaluation_scenario_coverage_at_95pct": 1.0
+      }
+    }
+  },
+  "switched_control_history_metrics": {
+    "alternating_0p5s": {
+      "0.5s": {
+        "generator_electrical_power_W": {
+          "n_window_predictions": 20,
+          "median_state_value_relative_error": 0.030766661407819,
+          "median_response_increment_relative_error": 1.6412908327947717,
+          "mean_absolute_error": 3749.2309245543875,
+          "rmse": 4611.481598258918,
+          "direction_evaluable_predictions": 20,
+          "direction_match_fraction": 0.4
+        },
+        "shaft_speed_rad_s": {
+          "n_window_predictions": 20,
+          "median_state_value_relative_error": 0.016626545279925,
+          "median_response_increment_relative_error": 0.4235550698738993,
+          "mean_absolute_error": 117.46723836770225,
+          "rmse": 143.46774088858209,
+          "direction_evaluable_predictions": 20,
+          "direction_match_fraction": 1.0
+        },
+        "fuel_temperature_K": {
+          "n_window_predictions": 20,
+          "median_state_value_relative_error": 0.0007992398788134499,
+          "median_response_increment_relative_error": 0.1874747060097316,
+          "mean_absolute_error": 0.8240729870748964,
+          "rmse": 0.9249927960257053,
+          "direction_evaluable_predictions": 20,
+          "direction_match_fraction": 0.95
+        },
+        "core_outlet_temperature_K": {
+          "n_window_predictions": 20,
+          "median_state_value_relative_error": 0.00143784597251215,
+          "median_response_increment_relative_error": 1.181097115400579,
+          "mean_absolute_error": 2.2866023452613433,
+          "rmse": 3.121832923200094,
+          "direction_evaluable_predictions": 20,
+          "direction_match_fraction": 0.65
+        }
+      },
+      "1.0s": {
+        "generator_electrical_power_W": {
+          "n_window_predictions": 20,
+          "median_state_value_relative_error": 0.030606299516074152,
+          "median_response_increment_relative_error": 4.785671579166526,
+          "mean_absolute_error": 3367.658091186634,
+          "rmse": 3907.9363748557166,
+          "direction_evaluable_predictions": 20,
+          "direction_match_fraction": 0.55
+        },
+        "shaft_speed_rad_s": {
+          "n_window_predictions": 20,
+          "median_state_value_relative_error": 0.017959784122156902,
+          "median_response_increment_relative_error": 0.3634443049579763,
+          "mean_absolute_error": 125.78680952854957,
+          "rmse": 157.7372736217967,
+          "direction_evaluable_predictions": 20,
+          "direction_match_fraction": 1.0
+        },
+        "fuel_temperature_K": {
+          "n_window_predictions": 20,
+          "median_state_value_relative_error": 0.00079912508591455,
+          "median_response_increment_relative_error": 0.17878123460172213,
+          "mean_absolute_error": 0.8370460255784338,
+          "rmse": 0.916340102497876,
+          "direction_evaluable_predictions": 20,
+          "direction_match_fraction": 1.0
+        },
+        "core_outlet_temperature_K": {
+          "n_window_predictions": 20,
+          "median_state_value_relative_error": 0.0017018958261982501,
+          "median_response_increment_relative_error": 1.0489298204485233,
+          "mean_absolute_error": 2.9762271683104755,
+          "rmse": 4.357928531756965,
+          "direction_evaluable_predictions": 20,
+          "direction_match_fraction": 0.75
+        }
+      },
+      "2.0s": {
+        "generator_electrical_power_W": {
+          "n_window_predictions": 20,
+          "median_state_value_relative_error": 0.02502935033278425,
+          "median_response_increment_relative_error": 1.0588807893249808,
+          "mean_absolute_error": 2655.674297320603,
+          "rmse": 3251.4971744865793,
+          "direction_evaluable_predictions": 20,
+          "direction_match_fraction": 0.75
+        },
+        "shaft_speed_rad_s": {
+          "n_window_predictions": 20,
+          "median_state_value_relative_error": 0.0278999054480501,
+          "median_response_increment_relative_error": 0.2785847946556961,
+          "mean_absolute_error": 163.00251332901968,
+          "rmse": 187.63581524397347,
+          "direction_evaluable_predictions": 20,
+          "direction_match_fraction": 1.0
+        },
+        "fuel_temperature_K": {
+          "n_window_predictions": 20,
+          "median_state_value_relative_error": 0.0006245765183133,
+          "median_response_increment_relative_error": 0.08363050183358967,
+          "mean_absolute_error": 0.67939289704359,
+          "rmse": 0.7743796618660972,
+          "direction_evaluable_predictions": 20,
+          "direction_match_fraction": 1.0
+        },
+        "core_outlet_temperature_K": {
+          "n_window_predictions": 20,
+          "median_state_value_relative_error": 0.0018418090464176,
+          "median_response_increment_relative_error": 1.0107628601539314,
+          "mean_absolute_error": 2.435784088841359,
+          "rmse": 3.4081072135795516,
+          "direction_evaluable_predictions": 20,
+          "direction_match_fraction": 0.7
+        }
+      },
+      "5.0s": {
+        "generator_electrical_power_W": {
+          "n_window_predictions": 20,
+          "median_state_value_relative_error": 0.024612267892605448,
+          "median_response_increment_relative_error": 1.11735578247076,
+          "mean_absolute_error": 3206.651369975259,
+          "rmse": 3742.3202765823703,
+          "direction_evaluable_predictions": 20,
+          "direction_match_fraction": 0.85
+        },
+        "shaft_speed_rad_s": {
+          "n_window_predictions": 20,
+          "median_state_value_relative_error": 0.0107977165610783,
+          "median_response_increment_relative_error": 0.24170563517998314,
+          "mean_absolute_error": 134.0141208850734,
+          "rmse": 193.49009873220152,
+          "direction_evaluable_predictions": 20,
+          "direction_match_fraction": 1.0
+        },
+        "fuel_temperature_K": {
+          "n_window_predictions": 20,
+          "median_state_value_relative_error": 0.0009408778997325,
+          "median_response_increment_relative_error": 0.0627927113766505,
+          "mean_absolute_error": 1.090943052168018,
+          "rmse": 1.2666261140317348,
+          "direction_evaluable_predictions": 20,
+          "direction_match_fraction": 1.0
+        },
+        "core_outlet_temperature_K": {
+          "n_window_predictions": 20,
+          "median_state_value_relative_error": 0.00425706104435025,
+          "median_response_increment_relative_error": 0.8562126684067961,
+          "mean_absolute_error": 4.593409597127868,
+          "rmse": 5.810872984843756,
+          "direction_evaluable_predictions": 20,
+          "direction_match_fraction": 0.9
+        }
+      }
+    },
+    "block_1s": {
+      "0.5s": {
+        "generator_electrical_power_W": {
+          "n_window_predictions": 20,
+          "median_state_value_relative_error": 0.0321762778214513,
+          "median_response_increment_relative_error": 1.533885734268332,
+          "mean_absolute_error": 3428.9423067415637,
+          "rmse": 3869.557042640128,
+          "direction_evaluable_predictions": 20,
+          "direction_match_fraction": 0.7
+        },
+        "shaft_speed_rad_s": {
+          "n_window_predictions": 20,
+          "median_state_value_relative_error": 0.016725683748673947,
+          "median_response_increment_relative_error": 0.3867408188485567,
+          "mean_absolute_error": 118.36225427261957,
+          "rmse": 147.3516201037374,
+          "direction_evaluable_predictions": 20,
+          "direction_match_fraction": 1.0
+        },
+        "fuel_temperature_K": {
+          "n_window_predictions": 20,
+          "median_state_value_relative_error": 0.00078984070409995,
+          "median_response_increment_relative_error": 0.16582861929123105,
+          "mean_absolute_error": 0.8276484462629241,
+          "rmse": 0.9269827348264215,
+          "direction_evaluable_predictions": 20,
+          "direction_match_fraction": 0.95
+        },
+        "core_outlet_temperature_K": {
+          "n_window_predictions": 20,
+          "median_state_value_relative_error": 0.00160811961446105,
+          "median_response_increment_relative_error": 1.2957797194059877,
+          "mean_absolute_error": 2.316041180163404,
+          "rmse": 3.028341394982788,
+          "direction_evaluable_predictions": 20,
+          "direction_match_fraction": 0.65
+        }
+      },
+      "1.0s": {
+        "generator_electrical_power_W": {
+          "n_window_predictions": 20,
+          "median_state_value_relative_error": 0.03336887865047105,
+          "median_response_increment_relative_error": 0.8729346155968714,
+          "mean_absolute_error": 3563.2933844028885,
+          "rmse": 4359.77453674286,
+          "direction_evaluable_predictions": 20,
+          "direction_match_fraction": 0.6
+        },
+        "shaft_speed_rad_s": {
+          "n_window_predictions": 20,
+          "median_state_value_relative_error": 0.019125531561834302,
+          "median_response_increment_relative_error": 0.3241252408737598,
+          "mean_absolute_error": 123.61562867954008,
+          "rmse": 153.761694520821,
+          "direction_evaluable_predictions": 20,
+          "direction_match_fraction": 1.0
+        },
+        "fuel_temperature_K": {
+          "n_window_predictions": 20,
+          "median_state_value_relative_error": 0.0008242850034126,
+          "median_response_increment_relative_error": 0.1748354521120179,
+          "mean_absolute_error": 0.834493330811631,
+          "rmse": 0.9193472430190511,
+          "direction_evaluable_predictions": 20,
+          "direction_match_fraction": 1.0
+        },
+        "core_outlet_temperature_K": {
+          "n_window_predictions": 20,
+          "median_state_value_relative_error": 0.0015126012464054001,
+          "median_response_increment_relative_error": 1.0403799710410366,
+          "mean_absolute_error": 3.040030105633383,
+          "rmse": 4.405649310530456,
+          "direction_evaluable_predictions": 20,
+          "direction_match_fraction": 0.75
+        }
+      },
+      "2.0s": {
+        "generator_electrical_power_W": {
+          "n_window_predictions": 20,
+          "median_state_value_relative_error": 0.02442945454413695,
+          "median_response_increment_relative_error": 1.854080086469501,
+          "mean_absolute_error": 2716.4106541710266,
+          "rmse": 3270.89619650756,
+          "direction_evaluable_predictions": 20,
+          "direction_match_fraction": 0.7
+        },
+        "shaft_speed_rad_s": {
+          "n_window_predictions": 20,
+          "median_state_value_relative_error": 0.0276885229674326,
+          "median_response_increment_relative_error": 0.32422081840643147,
+          "mean_absolute_error": 162.84346420316382,
+          "rmse": 186.17660650700242,
+          "direction_evaluable_predictions": 20,
+          "direction_match_fraction": 1.0
+        },
+        "fuel_temperature_K": {
+          "n_window_predictions": 20,
+          "median_state_value_relative_error": 0.00061325536753505,
+          "median_response_increment_relative_error": 0.06666972346578487,
+          "mean_absolute_error": 0.6809081660855668,
+          "rmse": 0.7725033268579876,
+          "direction_evaluable_predictions": 20,
+          "direction_match_fraction": 1.0
+        },
+        "core_outlet_temperature_K": {
+          "n_window_predictions": 20,
+          "median_state_value_relative_error": 0.0019824375591783,
+          "median_response_increment_relative_error": 1.025598303417482,
+          "mean_absolute_error": 2.48609500203317,
+          "rmse": 3.4111789843591813,
+          "direction_evaluable_predictions": 20,
+          "direction_match_fraction": 0.7
+        }
+      },
+      "5.0s": {
+        "generator_electrical_power_W": {
+          "n_window_predictions": 20,
+          "median_state_value_relative_error": 0.02215875085587055,
+          "median_response_increment_relative_error": 1.137071981996931,
+          "mean_absolute_error": 3161.8962201961344,
+          "rmse": 3957.6798531734553,
+          "direction_evaluable_predictions": 20,
+          "direction_match_fraction": 0.7
+        },
+        "shaft_speed_rad_s": {
+          "n_window_predictions": 20,
+          "median_state_value_relative_error": 0.01442717179619655,
+          "median_response_increment_relative_error": 0.21391580397947568,
+          "mean_absolute_error": 125.6695062693847,
+          "rmse": 185.9307233363955,
+          "direction_evaluable_predictions": 20,
+          "direction_match_fraction": 1.0
+        },
+        "fuel_temperature_K": {
+          "n_window_predictions": 20,
+          "median_state_value_relative_error": 0.00095636875170785,
+          "median_response_increment_relative_error": 0.06731621424387813,
+          "mean_absolute_error": 1.0977100680769696,
+          "rmse": 1.2714188174568997,
+          "direction_evaluable_predictions": 20,
+          "direction_match_fraction": 1.0
+        },
+        "core_outlet_temperature_K": {
+          "n_window_predictions": 20,
+          "median_state_value_relative_error": 0.0034646583256116997,
+          "median_response_increment_relative_error": 0.8226902709581307,
+          "mean_absolute_error": 4.51657067389084,
+          "rmse": 5.801176978993179,
+          "direction_evaluable_predictions": 20,
+          "direction_match_fraction": 0.9
+        }
+      }
+    }
+  },
+  "diagnostic_gate_checks_against_existing_Stage9C_thresholds": {
+    "0.5s": {
+      "generator_electrical_power_W": {
+        "median_response_increment_relative_error_le_0p25": false,
+        "direction_match_ge_0p95": false,
+        "metrics": {
+          "n_window_predictions": 205,
+          "median_state_value_relative_error": 0.0268212560440728,
+          "median_response_increment_relative_error": 8.527689088437796,
+          "mean_absolute_error": 3158.3641051526783,
+          "rmse": 3917.9762173824756,
+          "direction_evaluable_predictions": 121,
+          "direction_match_fraction": 0.5289256198347108
+        }
+      },
+      "shaft_speed_rad_s": {
+        "median_response_increment_relative_error_le_0p25": false,
+        "direction_match_ge_0p95": false,
+        "metrics": {
+          "n_window_predictions": 205,
+          "median_state_value_relative_error": 0.0133029745402858,
+          "median_response_increment_relative_error": 0.6533699693946613,
+          "mean_absolute_error": 106.3456525477717,
+          "rmse": 136.02113813401513,
+          "direction_evaluable_predictions": 205,
+          "direction_match_fraction": 0.8048780487804879
+        }
+      }
+    },
+    "5.0s": {
+      "generator_electrical_power_W": {
+        "median_response_increment_relative_error_le_0p25": false,
+        "direction_match_ge_0p95": false,
+        "metrics": {
+          "n_window_predictions": 205,
+          "median_state_value_relative_error": 0.0341316528277741,
+          "median_response_increment_relative_error": 6.580121527905417,
+          "mean_absolute_error": 4008.192336995576,
+          "rmse": 4964.83760709121,
+          "direction_evaluable_predictions": 135,
+          "direction_match_fraction": 0.6592592592592592
+        }
+      },
+      "shaft_speed_rad_s": {
+        "median_response_increment_relative_error_le_0p25": false,
+        "direction_match_ge_0p95": false,
+        "metrics": {
+          "n_window_predictions": 205,
+          "median_state_value_relative_error": 0.0219729262206135,
+          "median_response_increment_relative_error": 0.2920332518255366,
+          "mean_absolute_error": 208.86115228997895,
+          "rmse": 293.9774847969262,
+          "direction_evaluable_predictions": 205,
+          "direction_match_fraction": 0.9024390243902439
+        }
+      }
+    }
+  },
+  "failures": [
+    {
+      "sample_id": "S7P_SYN_0060",
+      "policy": "baseline",
+      "error_type": "ValueError",
+      "error": "No in-domain compressor speed or flow coordinate"
+    }
+  ],
+  "switched_history_failures": [],
+  "interpretation": {
+    "reconditioning": "Each 5-s forecast is reinitialized from the corresponding File 74 state every 0.5 s. This tests repeated state reconditioning, not estimator error.",
+    "switched_histories": "Alternating and 1-s block command changes are outside the Stage 9C constant +/-2% perturbation pattern. Results are OOD stress diagnostics.",
+    "uncertainty": "Candidate-specific scenario-level residual intervals were calibrated from 20 held-out scenarios and evaluated on 21 separate scenarios. They apply only to the tested Stage 7 nominal forcing distribution, are based on a small internal split, and do not certify uncertainty under optimized/switched control histories.",
+    "physical_actuator": "Not established. The manipulated input remains a model-level total generator-load command; no generator/converter actuator, bus/dump split, or dump-heat rejection model is validated.",
+    "safety": "No authoritative plant safety limits or safety guarantee are inferred from this validation.",
+    "control_response_fidelity": "Absolute state-value errors are modest, but response-increment magnitude and direction are poor for generator electrical power and shaft speed. This is not sufficient for predictive control.",
+    "reconditioning_distribution_shift": "The 19-state conditioning vector is drawn from the Stage 9C training initial-state distribution at t=0.5 s. At later reconditioning times, a substantial fraction of conditioning features exceed 3 training standard deviations, indicating a strong state-conditioning distribution shift."
+  },
+  "decision": {
+    "nominal_mpc_execution_authorized": false,
+    "shifted_window_response_gate_passed": false,
+    "reason": "The surrogate's absolute state predictions look accurate, but response-increment magnitude and direction fail the existing control-oriented criteria. Later reconditioned states also move substantially outside the training initial-state conditioning distribution.",
+    "next_action": "Expand training to include shifted initial states at successive 0.5-s control updates and piecewise generator-load command histories, then retrain once and repeat the Stage 9D validation."
+  },
+  "elapsed_minutes": 14.929036871592205,
+  "conditioning_distribution_shift": {
+    "0.5": {
+      "scenario_state_rows": 41,
+      "median_absolute_training_zscore": 0.7237267520153484,
+      "p95_absolute_training_zscore": 1.7560404172026616,
+      "fraction_conditioning_features_beyond_3sigma": 0.0012836970474967907,
+      "fraction_scenarios_with_any_conditioning_feature_beyond_3sigma": 0.024390243902439025
+    },
+    "1.0": {
+      "scenario_state_rows": 41,
+      "median_absolute_training_zscore": 1.7392665198881625,
+      "p95_absolute_training_zscore": 4.033221246780586,
+      "fraction_conditioning_features_beyond_3sigma": 0.110397946084724,
+      "fraction_scenarios_with_any_conditioning_feature_beyond_3sigma": 0.8536585365853658
+    },
+    "1.5": {
+      "scenario_state_rows": 41,
+      "median_absolute_training_zscore": 2.4670128164647465,
+      "p95_absolute_training_zscore": 6.139749798418996,
+      "fraction_conditioning_features_beyond_3sigma": 0.4326059050064185,
+      "fraction_scenarios_with_any_conditioning_feature_beyond_3sigma": 1.0
+    },
+    "2.0": {
+      "scenario_state_rows": 41,
+      "median_absolute_training_zscore": 3.1894573860427267,
+      "p95_absolute_training_zscore": 8.164200211530597,
+      "fraction_conditioning_features_beyond_3sigma": 0.5224646983311938,
+      "fraction_scenarios_with_any_conditioning_feature_beyond_3sigma": 1.0
+    },
+    "2.5": {
+      "scenario_state_rows": 41,
+      "median_absolute_training_zscore": 3.7364276518260575,
+      "p95_absolute_training_zscore": 10.14117491079184,
+      "fraction_conditioning_features_beyond_3sigma": 0.5596919127086007,
+      "fraction_scenarios_with_any_conditioning_feature_beyond_3sigma": 1.0
+    }
+  },
+  "validation_script_sha256": "1dba50a6b177d0d4e4ec3383293f6b14a9bd652c59b5f292d63a43f81188e2d2"
+}

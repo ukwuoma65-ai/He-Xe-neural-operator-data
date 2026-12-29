@@ -1,0 +1,4 @@
+case,kind,source,compressor_kW_ideal_cp,turbine_kW_ideal_cp,net_shaft_kW_ideal_cp,required_shaft_from_stated_electric_and_eta_kW,ideal_cp_screening_shaft_shortfall_kW,implied_cp_if_no_mechanical_parasitics_J_kgK,fission_kWt,heat_to_coolant_kWt,electrical_output_kWe,computed_conversion_efficiency_pct
+Li_2025_Table1_Calculated,rated_steady_state,"Li 2025 Table 1, PDF p10",210.8786760763933,385.1201922798083,174.241516203415,,,,,,,
+Li_2025_10000s_startup_checkpoint,startup_checkpoint,"Li 2025 startup stage 5, PDF p10",,,,,,,416.0,390.0,98.0,25.128205128205128
+Sandia_2006_Fig2_27,rated_steady_state,"Sandia 2006 Figure 2-27, PDF p77",190.19333239025536,276.41430974050445,86.22097735024909,105.26315789473685,19.042180544487763,507.536923311171,,,,

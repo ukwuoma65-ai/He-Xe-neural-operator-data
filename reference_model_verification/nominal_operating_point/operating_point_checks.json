@@ -1,0 +1,47 @@
+{
+  "status": "SCREENING_ONLY_NOT_DYNAMIC_VALIDATION",
+  "cases": [
+    {
+      "case": "Li_2025_Table1",
+      "input_provenance": "Li et al. (2025), Table 1, Calculated column",
+      "gas_molar_mass_kg_per_mol": 0.04,
+      "ideal_monatomic_cp_J_kgK_for_screening_only": 519.6539136345775,
+      "compressor_pressure_ratio_high_low": 1.86,
+      "compressor_temperature_ratio_high_low": 1.4022309711286087,
+      "turbine_pressure_ratio_high_low": 1.8145695364238412,
+      "turbine_temperature_ratio_high_low": 1.2521964406397839,
+      "compressor_power_kW_ideal_cp_screening": 210.8786760763933,
+      "turbine_power_kW_ideal_cp_screening": 385.1201922798083,
+      "net_shaft_power_kW_ideal_cp_screening": 174.241516203415,
+      "necessary_ratio_checks_pass": true,
+      "turbine_pressure_ratio_independently_documented": true,
+      "note": "Energy numbers use IDEAL monatomic cp, not the source nonideal property model; do not interpret discrepancy as source error."
+    },
+    {
+      "case": "Sandia_2006_Fig2_27",
+      "input_provenance": "Wright et al. (2006), Fig. 2-27 schematic (rounded/illustrative)",
+      "gas_molar_mass_kg_per_mol": 0.05,
+      "ideal_monatomic_cp_J_kgK_for_screening_only": 415.7231309076619,
+      "compressor_pressure_ratio_high_low": 1.846153846153846,
+      "compressor_temperature_ratio_high_low": 1.379746835443038,
+      "turbine_pressure_ratio_high_low": null,
+      "turbine_temperature_ratio_high_low": 1.255868544600939,
+      "compressor_power_kW_ideal_cp_screening": 190.1933323902553,
+      "turbine_power_kW_ideal_cp_screening": 276.4143097405044,
+      "net_shaft_power_kW_ideal_cp_screening": 86.22097735024909,
+      "necessary_ratio_checks_pass": true,
+      "turbine_pressure_ratio_independently_documented": false,
+      "note": "Energy numbers use IDEAL monatomic cp, not the source nonideal property model; do not interpret discrepancy as source error.",
+      "published_electrical_kW": 100.0,
+      "screening_net_shaft_minus_published_electric_kW": -13.779022649750914,
+      "necessary_net_shaft_at_least_electric_pass": false
+    }
+  ],
+  "limitations": [
+    "No compressor or turbine polynomial map evaluated.",
+    "Source A Table 1 differs from its later startup checkpoint.",
+    "Ideal-gas cp is a transparent screening assumption, not NuHeXSys nonideal cp.",
+    "Sandia Figure 2-27 pressure values are rounded schematic state labels; turbine exit pressure not inferred.",
+    "Never combine Sandia and NuHeXSys rated states as one physical loop."
+  ]
+}

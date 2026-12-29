@@ -1,0 +1,136 @@
+{
+  "stage": "8B temporal-resolution convergence",
+  "created_utc": "2026-11-16T04:41:47.790399+00:00",
+  "parameter_csv": "/mnt/d/PHD/HeXe_Space_Reactor_Risk_MPC/stage7_data/production_256/production_scenario_parameters.csv",
+  "parameter_csv_sha256": "4bc7cf5d2626beaa375c38046eddb4de4aa97b1bbf7847bbc19cd4fcb378ecb2",
+  "horizon_status_csv": "/mnt/d/PHD/HeXe_Space_Reactor_Risk_MPC/stage7_data/production_256/production_horizon_status.csv",
+  "horizon_status_csv_sha256": "0b3d5dc1571378a1f762d4239ae9beefe57845493bb3ce5b24418a14b22df42e",
+  "stage7_generator": "/mnt/d/PHD/HeXe_Space_Reactor_Risk_MPC/Stage7A_Admissible_Data_Generator.py",
+  "stage7_sha256": "9da7ba3a9442751bee6cd5c4c3a4d509dc01ab27dad89099e21e7dc88e19d5e1",
+  "file74": "/mnt/d/PHD/HeXe_Space_Reactor_Risk_MPC/74_master_coupled_reference_model.py",
+  "file74_sha256": "dc05253177bbdf15ec6d49d987806249d1e0166b9d4e7fdb6c232fdd77cc94f8",
+  "production_scenarios": 252,
+  "selected_scenarios": 12,
+  "completed_scenarios": 12,
+  "failed_scenarios": 0,
+  "horizon_s": 5.0,
+  "dt_levels_s": [
+    0.5,
+    0.25,
+    0.125,
+    0.0625
+  ],
+  "solver": {
+    "method": "BDF",
+    "rtol": 1e-06,
+    "atol": 1e-09,
+    "max_step": "dt",
+    "forcing_boundaries": "exactly segmented"
+  },
+  "finest_reference_dt_s": 0.0625,
+  "aggregate_errors_vs_finest": {
+    "0.5": {
+      "metric_count": 336,
+      "median_max_relative_difference_percent": 1.4293965447469156e-05,
+      "maximum_max_relative_difference_percent": 0.10916465251615652
+    },
+    "0.25": {
+      "metric_count": 336,
+      "median_max_relative_difference_percent": 1.3868140639420608e-05,
+      "maximum_max_relative_difference_percent": 0.7506759488331894
+    },
+    "0.125": {
+      "metric_count": 336,
+      "median_max_relative_difference_percent": 7.7254818082772e-06,
+      "maximum_max_relative_difference_percent": 0.4477347831762909
+    }
+  },
+  "scenario_status": [
+    {
+      "sample_id": "48",
+      "forcing_profile": "combined_opposite",
+      "scenario_origin": "original_stage6b",
+      "status": "completed",
+      "failure": ""
+    },
+    {
+      "sample_id": "S7P_SYN_0054",
+      "forcing_profile": "combined_opposite",
+      "scenario_origin": "synthetic_gaussian_copula",
+      "status": "completed",
+      "failure": ""
+    },
+    {
+      "sample_id": "52",
+      "forcing_profile": "combined_same",
+      "scenario_origin": "original_stage6b",
+      "status": "completed",
+      "failure": ""
+    },
+    {
+      "sample_id": "S7P_SYN_0049",
+      "forcing_profile": "combined_same",
+      "scenario_origin": "synthetic_gaussian_copula",
+      "status": "completed",
+      "failure": ""
+    },
+    {
+      "sample_id": "40",
+      "forcing_profile": "fission_down",
+      "scenario_origin": "original_stage6b",
+      "status": "completed",
+      "failure": ""
+    },
+    {
+      "sample_id": "S7P_SYN_0096",
+      "forcing_profile": "fission_down",
+      "scenario_origin": "synthetic_gaussian_copula",
+      "status": "completed",
+      "failure": ""
+    },
+    {
+      "sample_id": "43",
+      "forcing_profile": "fission_up",
+      "scenario_origin": "original_stage6b",
+      "status": "completed",
+      "failure": ""
+    },
+    {
+      "sample_id": "S7P_SYN_0104",
+      "forcing_profile": "fission_up",
+      "scenario_origin": "synthetic_gaussian_copula",
+      "status": "completed",
+      "failure": ""
+    },
+    {
+      "sample_id": "21",
+      "forcing_profile": "load_down",
+      "scenario_origin": "original_stage6b",
+      "status": "completed",
+      "failure": ""
+    },
+    {
+      "sample_id": "S7P_SYN_0101",
+      "forcing_profile": "load_down",
+      "scenario_origin": "synthetic_gaussian_copula",
+      "status": "completed",
+      "failure": ""
+    },
+    {
+      "sample_id": "20",
+      "forcing_profile": "load_up",
+      "scenario_origin": "original_stage6b",
+      "status": "completed",
+      "failure": ""
+    },
+    {
+      "sample_id": "S7P_SYN_0081",
+      "forcing_profile": "load_up",
+      "scenario_origin": "synthetic_gaussian_copula",
+      "status": "completed",
+      "failure": ""
+    }
+  ],
+  "interpretation": "Numerical convergence assessment of the File 74 reduced-order plant. The finest-resolution trajectory is a numerical comparator, not physical truth. No physical validation or safety certification is implied.",
+  "elapsed_wall_time_s": 466.84369468688965
+}

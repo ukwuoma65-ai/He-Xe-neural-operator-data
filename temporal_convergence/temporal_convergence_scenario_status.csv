@@ -1,0 +1,13 @@
+sample_id,forcing_profile,scenario_origin,status,failure
+48,combined_opposite,original_stage6b,completed,
+S7P_SYN_0054,combined_opposite,synthetic_gaussian_copula,completed,
+52,combined_same,original_stage6b,completed,
+S7P_SYN_0049,combined_same,synthetic_gaussian_copula,completed,
+40,fission_down,original_stage6b,completed,
+S7P_SYN_0096,fission_down,synthetic_gaussian_copula,completed,
+43,fission_up,original_stage6b,completed,
+S7P_SYN_0104,fission_up,synthetic_gaussian_copula,completed,
+21,load_down,original_stage6b,completed,
+S7P_SYN_0101,load_down,synthetic_gaussian_copula,completed,
+20,load_up,original_stage6b,completed,
+S7P_SYN_0081,load_up,synthetic_gaussian_copula,completed,

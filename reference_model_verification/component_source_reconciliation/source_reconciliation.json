@@ -1,0 +1,103 @@
+{
+  "status": "BLOCKED_SOURCE_PROVENANCE_NOT_VALIDATED",
+  "source": {
+    "SAND2006-2518_section_2_3_3": "132 kWe NGST/CNREC concept: rated shaft speed 59850 rpm; gas 5 wt% He, approximately 63.5 mol% He",
+    "table_2_9": "Compressor table has NGST/CNREC caption yet C-30 heading; 50.81 mm tip radius, 96300 rpm, design PR 3.7",
+    "table_2_10": "Turbine table has NGST/CNREC caption yet C-30 heading; 54.61 mm tip radius, 96000 rpm, design PR 3.7",
+    "table_2_8_vs_2_12": "Printed turbine exponents and coefficient columns are identical in C-30 Table 2-8 and NGST/CNREC Table 2-12",
+    "fig_2_22": "132 kWe compressor x-axis is corrected/equivalent mass flow; nominal compressor Tin 400 K, Pin 2.068 MPa",
+    "fig_2_23": "132 kWe turbine x-axis is actual mass flow; nominal turbine Tin 1194 K, Pin 3.945 MPa; design speed 59850 rpm",
+    "eq_2_31_2_32": "Dimensionless mass flow and speed require matching tip radius, gas constant, gamma, inlet state, and shaft speed (rev/s)",
+    "source_reconciliation": "No statement here establishes that Table 2-9/2-10 radii belong to the fitted 132 kWe polynomials."
+  },
+  "tested_cases": [
+    {
+      "case": "section_59850_plus_unresolved_table_geometry",
+      "component": "compressor",
+      "gas_molar_mass_kg_mol": 0.05,
+      "speed_rpm": 59850.0,
+      "flow_kg_s": 4.5,
+      "reduced_flow": 0.042096046398173305,
+      "reduced_speed": 0.3044427485116597,
+      "pressure_ratio": 2.0181796456367493,
+      "temperature_ratio": 1.3830213563974483,
+      "ratio_check": true
+    },
+    {
+      "case": "section_59850_plus_unresolved_table_geometry",
+      "component": "turbine",
+      "gas_molar_mass_kg_mol": 0.05,
+      "speed_rpm": 59850.0,
+      "flow_kg_s": 4.5,
+      "reduced_flow": 0.03300433911480967,
+      "reduced_speed": 0.18938974006936088,
+      "pressure_ratio": 0.6342924616626887,
+      "temperature_ratio": 0.8492643040428222,
+      "ratio_check": false
+    },
+    {
+      "case": "table_2_9_2_10_speed_and_geometry",
+      "component": "compressor",
+      "gas_molar_mass_kg_mol": 0.05,
+      "speed_rpm": 96300.0,
+      "flow_kg_s": 4.5,
+      "reduced_flow": 0.042096046398173305,
+      "reduced_speed": 0.48985524948492615,
+      "pressure_ratio": 4.802119295786506,
+      "temperature_ratio": 2.228191223572657,
+      "ratio_check": true
+    },
+    {
+      "case": "table_2_9_2_10_speed_and_geometry",
+      "component": "turbine",
+      "gas_molar_mass_kg_mol": 0.05,
+      "speed_rpm": 96000.0,
+      "flow_kg_s": 4.5,
+      "reduced_flow": 0.03300433911480967,
+      "reduced_speed": 0.3037830417152656,
+      "pressure_ratio": 0.39542385156194626,
+      "temperature_ratio": 0.758910346390539,
+      "ratio_check": false
+    },
+    {
+      "case": "section_speed_table_geometry_40g_per_mol_sensitivity",
+      "component": "compressor",
+      "gas_molar_mass_kg_mol": 0.04,
+      "speed_rpm": 59850.0,
+      "flow_kg_s": 4.5,
+      "reduced_flow": 0.04706481066515034,
+      "reduced_speed": 0.27230187237157755,
+      "pressure_ratio": 1.476885225430352,
+      "temperature_ratio": 1.2729011368977456,
+      "ratio_check": true
+    },
+    {
+      "case": "section_speed_table_geometry_40g_per_mol_sensitivity",
+      "component": "turbine",
+      "gas_molar_mass_kg_mol": 0.04,
+      "speed_rpm": 59850.0,
+      "flow_kg_s": 4.5,
+      "reduced_flow": 0.03689997290658483,
+      "reduced_speed": 0.16939533321444264,
+      "pressure_ratio": 0.5662813844160797,
+      "temperature_ratio": 0.8083967067512516,
+      "ratio_check": false
+    }
+  ],
+  "issues": [
+    "CRITICAL: printed turbine coefficients in Tables 2-8 and 2-12 are identical despite distinct machine descriptions; publication provenance cannot be resolved computationally.",
+    "CRITICAL: Tables 2-9/10 design speeds ~96000 rpm and table PR 3.7 conflict with the 132 kWe prose/figure rated speed 59850 rpm and fitted-map reference.",
+    "The available tables do not unequivocally establish the actual tip radii used for the 132 kWe polynomial regressions.",
+    "The assumed flow 4.5 kg/s is a diagnostic trial; cannot be treated as a verified design coordinate.",
+    "Evaluating fits beyond the documented source performance domain gives negative/unphysical ratios; clipping or fitting would conceal this.",
+    "No numeric raw design curves/validated map grids are supplied with the printed tables; comparisons remain source consistency tests, not quantitative validation.",
+    "For turbine ratios the source defines inlet/outlet, hence values under one are inadmissible for an operating turbine.",
+    "Need correct source map geometry and fit provenance, or select a distinct fully characterized machine, before shaft dynamics."
+  ],
+  "decision": "Do not use these polynomial tables in the dynamic plant. No free geometry/radius fit and no control implementation.",
+  "next_required_evidence": [
+    "Source-confirmed geometry used to fit Tables 2-11/2-12",
+    "Independent raw 132-kWe map points or original implementation",
+    "Clarification whether Table 2-12 is intentionally identical to C-30 Table 2-8"
+  ]
+}

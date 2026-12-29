@@ -1,0 +1,1280 @@
+{
+  "stage": "9B",
+  "status": "UNCERTAINTY_INTERFACES_DEFINED_WITH_EXPLICIT_LIMITATIONS",
+  "project": "HeXe_Space_Reactor_Risk_MPC",
+  "interface_version": 2,
+  "control_formulation_binding": {
+    "candidate_input": "generator_load_command_W",
+    "primary_output": "generator_electrical_power_W",
+    "secondary_outputs": [
+      "shaft_speed_rad_s",
+      "fuel_temperature_K",
+      "core_outlet_temperature_K"
+    ],
+    "status": "NUMERIC_HELD_COMMAND_GATE_PASSED_PHYSICAL_ACTUATOR_AND_CANDIDATE_UNCERTAINTY_PENDING",
+    "generator_control_surrogate_trained": true,
+    "candidate_specific_uncertainty_calibrated": false,
+    "promoted_stage9C_checkpoint_sha256": "7606a02b35fa4703ed0289cbf36f6c645b1ee6cf05751269e1ca3bf7e049be7e",
+    "stage9C_report_sha256": "a18451af56eb300281174dfbc96eaeb3484385ef995d852ebe27c426505719fd",
+    "test_data_used_in_stage9C_promotion_gate": true,
+    "Stage8E_intervals_apply_to": "original Stage8C conditional FNO only",
+    "Stage8E_intervals_transfer_to_current_stage9C_FNO": false,
+    "generator_load_command_is": "provisional MODEL-LEVEL manipulated input; demand reference frozen independently",
+    "no_certified_actuator_bounds": true,
+    "no_certified_safety_bounds": true
+  },
+  "frozen_inputs": {
+    "stage9A_interface_sha256": "75d0328b453e21518bd92cfc5f6a003d06a6ed03704e78cb7476e89c48b1375a",
+    "stage9C_checkpoint_sha256": "7606a02b35fa4703ed0289cbf36f6c645b1ee6cf05751269e1ca3bf7e049be7e",
+    "stage9C_control_report_sha256": "a18451af56eb300281174dfbc96eaeb3484385ef995d852ebe27c426505719fd",
+    "stage8A_manifest_sha256": "8d7c6ed662bf1bebde13c44bdc69eb2c2b46e1ea04fcbcb05ead25c9793e0a0f",
+    "stage8E_report_sha256": "32b45fe69ab66a487bad152ee7f25ba67dfbe796b7b2eb302768f45f9b9a4383",
+    "stage7_parameter_table_sha256": "4bc7cf5d2626beaa375c38046eddb4de4aa97b1bbf7847bbc19cd4fcb378ecb2",
+    "stage7_manifest_sha256": "56eccba6e5ec7ce0fadf7f1a4b1796dc69651594071f2cc91be723f7aed05b33",
+    "stage6_summary_sha256": "2cc105f50192b5b12c32aa517dca89d9d794c153a61b83ed5b17281398e01402"
+  },
+  "uncertainty_sources": {
+    "A_surrogate_residual": {
+      "status": "AVAILABLE_RETROSPECTIVE_ONLY",
+      "source": "stage8_data/stage8E_uncertainty/stage8E_uncertainty_evidence_report.json",
+      "calibration_method": {
+        "method": "trajectory-level maximum absolute residual calibration",
+        "grouping": "separate for each state and 1-second horizon bin",
+        "nominal_levels": [
+          "90%",
+          "95%"
+        ],
+        "quantile": "finite-sample order statistic ceil((n+1)*(1-alpha)); no interpolation",
+        "interval_form": "prediction +/- calibrated half-width in original physical units",
+        "dependence_unit": "scenario trajectory, not individual time point",
+        "independent_guarantee": false,
+        "reason": "Validation trajectories were previously used for architecture selection and Stage 8D diagnostics; this is retrospective calibration, not untouched conformal calibration."
+      },
+      "validation_scenarios": 36,
+      "validation_rows": 461,
+      "state_order": [
+        "reactor_power_state",
+        "delayed_precursor_group_1",
+        "delayed_precursor_group_2",
+        "delayed_precursor_group_3",
+        "delayed_precursor_group_4",
+        "delayed_precursor_group_5",
+        "delayed_precursor_group_6",
+        "fuel_temperature_K",
+        "block_temperature_1_K",
+        "block_temperature_2_K",
+        "block_temperature_3_K",
+        "core_outlet_temperature_K",
+        "shaft_speed_rad_s",
+        "recuperator_wall_1_K",
+        "recuperator_wall_2_K",
+        "recuperator_wall_3_K",
+        "radiator_temperature_K",
+        "generator_electrical_power_W",
+        "cycle_mass_flow_kg_s"
+      ],
+      "horizon_bins": [
+        "0-1s",
+        "1-2s",
+        "2-3s",
+        "3-4s",
+        "4-5s"
+      ],
+      "intervals_by_state_and_bin": {
+        "reactor_power_state": {
+          "0-1s": {
+            "calibration_scenarios": 36,
+            "half_width_90_physical_units": 0.00022702629810722463,
+            "half_width_95_physical_units": 0.0007574581053368945,
+            "same_validation_empirical_coverage_90": 0.9666666666666667,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "1-2s": {
+            "calibration_scenarios": 36,
+            "half_width_90_physical_units": 0.00015214281286191067,
+            "half_width_95_physical_units": 0.0006978904323067248,
+            "same_validation_empirical_coverage_90": 0.9555555555555556,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "2-3s": {
+            "calibration_scenarios": 36,
+            "half_width_90_physical_units": 0.0002491603356400418,
+            "half_width_95_physical_units": 0.0007635735393929366,
+            "same_validation_empirical_coverage_90": 0.971830985915493,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "3-4s": {
+            "calibration_scenarios": 35,
+            "half_width_90_physical_units": 0.0003434555279442364,
+            "half_width_95_physical_units": 0.00040812667505862876,
+            "same_validation_empirical_coverage_90": 0.9438202247191011,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "4-5s": {
+            "calibration_scenarios": 35,
+            "half_width_90_physical_units": 0.0005783718443640451,
+            "half_width_95_physical_units": 0.0007334684455677642,
+            "same_validation_empirical_coverage_90": 0.9834710743801653,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          }
+        },
+        "delayed_precursor_group_1": {
+          "0-1s": {
+            "calibration_scenarios": 36,
+            "half_width_90_physical_units": 0.23023372023453703,
+            "half_width_95_physical_units": 0.5735218046465889,
+            "same_validation_empirical_coverage_90": 0.9666666666666667,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "1-2s": {
+            "calibration_scenarios": 36,
+            "half_width_90_physical_units": 0.23013894200266805,
+            "half_width_95_physical_units": 0.49728130274888827,
+            "same_validation_empirical_coverage_90": 0.9555555555555556,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "2-3s": {
+            "calibration_scenarios": 36,
+            "half_width_90_physical_units": 0.21535737758676987,
+            "half_width_95_physical_units": 0.2220508866448654,
+            "same_validation_empirical_coverage_90": 0.9577464788732394,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "3-4s": {
+            "calibration_scenarios": 35,
+            "half_width_90_physical_units": 0.38292068807641044,
+            "half_width_95_physical_units": 0.49136757393716834,
+            "same_validation_empirical_coverage_90": 0.9775280898876404,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "4-5s": {
+            "calibration_scenarios": 35,
+            "half_width_90_physical_units": 0.7717072063460364,
+            "half_width_95_physical_units": 0.8332888897857629,
+            "same_validation_empirical_coverage_90": 0.9834710743801653,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          }
+        },
+        "delayed_precursor_group_2": {
+          "0-1s": {
+            "calibration_scenarios": 36,
+            "half_width_90_physical_units": 1.7171239549206803,
+            "half_width_95_physical_units": 3.475125585740898,
+            "same_validation_empirical_coverage_90": 0.9666666666666667,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "1-2s": {
+            "calibration_scenarios": 36,
+            "half_width_90_physical_units": 1.5047827789530857,
+            "half_width_95_physical_units": 3.224585760253831,
+            "same_validation_empirical_coverage_90": 0.9555555555555556,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "2-3s": {
+            "calibration_scenarios": 36,
+            "half_width_90_physical_units": 1.3650409506226424,
+            "half_width_95_physical_units": 1.74619624450861,
+            "same_validation_empirical_coverage_90": 0.9577464788732394,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "3-4s": {
+            "calibration_scenarios": 35,
+            "half_width_90_physical_units": 2.469574051647214,
+            "half_width_95_physical_units": 3.0784553055709694,
+            "same_validation_empirical_coverage_90": 0.9775280898876404,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "4-5s": {
+            "calibration_scenarios": 35,
+            "half_width_90_physical_units": 4.503672919599921,
+            "half_width_95_physical_units": 5.654492900110199,
+            "same_validation_empirical_coverage_90": 0.9834710743801653,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          }
+        },
+        "delayed_precursor_group_3": {
+          "0-1s": {
+            "calibration_scenarios": 36,
+            "half_width_90_physical_units": 1.021787389388919,
+            "half_width_95_physical_units": 1.6443765059593716,
+            "same_validation_empirical_coverage_90": 0.9666666666666667,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "1-2s": {
+            "calibration_scenarios": 36,
+            "half_width_90_physical_units": 0.9932473940170894,
+            "half_width_95_physical_units": 1.74341533457482,
+            "same_validation_empirical_coverage_90": 0.9777777777777777,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "2-3s": {
+            "calibration_scenarios": 36,
+            "half_width_90_physical_units": 0.8497519556804036,
+            "half_width_95_physical_units": 0.8975925815320807,
+            "same_validation_empirical_coverage_90": 0.9577464788732394,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "3-4s": {
+            "calibration_scenarios": 35,
+            "half_width_90_physical_units": 1.4086809798645845,
+            "half_width_95_physical_units": 1.636996373115835,
+            "same_validation_empirical_coverage_90": 0.9662921348314607,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "4-5s": {
+            "calibration_scenarios": 35,
+            "half_width_90_physical_units": 2.779391323128948,
+            "half_width_95_physical_units": 3.347065527286759,
+            "same_validation_empirical_coverage_90": 0.9834710743801653,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          }
+        },
+        "delayed_precursor_group_4": {
+          "0-1s": {
+            "calibration_scenarios": 36,
+            "half_width_90_physical_units": 2.5283693051242153,
+            "half_width_95_physical_units": 4.161599041835871,
+            "same_validation_empirical_coverage_90": 0.9777777777777777,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "1-2s": {
+            "calibration_scenarios": 36,
+            "half_width_90_physical_units": 2.2902927626601013,
+            "half_width_95_physical_units": 2.5244302052014973,
+            "same_validation_empirical_coverage_90": 0.9777777777777777,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "2-3s": {
+            "calibration_scenarios": 36,
+            "half_width_90_physical_units": 2.1835321058533737,
+            "half_width_95_physical_units": 3.3869109403676703,
+            "same_validation_empirical_coverage_90": 0.9577464788732394,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "3-4s": {
+            "calibration_scenarios": 35,
+            "half_width_90_physical_units": 3.5781119700477575,
+            "half_width_95_physical_units": 4.965475310138572,
+            "same_validation_empirical_coverage_90": 0.9550561797752809,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "4-5s": {
+            "calibration_scenarios": 35,
+            "half_width_90_physical_units": 6.375566800539673,
+            "half_width_95_physical_units": 7.297092612767301,
+            "same_validation_empirical_coverage_90": 0.9752066115702479,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          }
+        },
+        "delayed_precursor_group_5": {
+          "0-1s": {
+            "calibration_scenarios": 36,
+            "half_width_90_physical_units": 0.8733620014845656,
+            "half_width_95_physical_units": 1.7296289439636894,
+            "same_validation_empirical_coverage_90": 0.9777777777777777,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "1-2s": {
+            "calibration_scenarios": 36,
+            "half_width_90_physical_units": 0.6155308719062305,
+            "half_width_95_physical_units": 0.7355408739658742,
+            "same_validation_empirical_coverage_90": 0.9777777777777777,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "2-3s": {
+            "calibration_scenarios": 36,
+            "half_width_90_physical_units": 0.5711257565926644,
+            "half_width_95_physical_units": 1.5368225518959662,
+            "same_validation_empirical_coverage_90": 0.9577464788732394,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "3-4s": {
+            "calibration_scenarios": 35,
+            "half_width_90_physical_units": 0.9942250174844958,
+            "half_width_95_physical_units": 1.4735519006626419,
+            "same_validation_empirical_coverage_90": 0.9550561797752809,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "4-5s": {
+            "calibration_scenarios": 35,
+            "half_width_90_physical_units": 1.7923403750701254,
+            "half_width_95_physical_units": 2.1600563979654908,
+            "same_validation_empirical_coverage_90": 0.9752066115702479,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          }
+        },
+        "delayed_precursor_group_6": {
+          "0-1s": {
+            "calibration_scenarios": 36,
+            "half_width_90_physical_units": 0.11959346613218713,
+            "half_width_95_physical_units": 0.32166604166513935,
+            "same_validation_empirical_coverage_90": 0.9777777777777777,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "1-2s": {
+            "calibration_scenarios": 36,
+            "half_width_90_physical_units": 0.08288431899313764,
+            "half_width_95_physical_units": 0.2653776456190826,
+            "same_validation_empirical_coverage_90": 0.9555555555555556,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "2-3s": {
+            "calibration_scenarios": 36,
+            "half_width_90_physical_units": 0.102654623178978,
+            "half_width_95_physical_units": 0.3094111396513881,
+            "same_validation_empirical_coverage_90": 0.971830985915493,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "3-4s": {
+            "calibration_scenarios": 35,
+            "half_width_90_physical_units": 0.18318162846628638,
+            "half_width_95_physical_units": 0.20247155579386344,
+            "same_validation_empirical_coverage_90": 0.9662921348314607,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "4-5s": {
+            "calibration_scenarios": 35,
+            "half_width_90_physical_units": 0.3202819178907248,
+            "half_width_95_physical_units": 0.35115614567223474,
+            "same_validation_empirical_coverage_90": 0.9834710743801653,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          }
+        },
+        "fuel_temperature_K": {
+          "0-1s": {
+            "calibration_scenarios": 36,
+            "half_width_90_physical_units": 0.222688386485288,
+            "half_width_95_physical_units": 0.581852693508381,
+            "same_validation_empirical_coverage_90": 0.9666666666666667,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "1-2s": {
+            "calibration_scenarios": 36,
+            "half_width_90_physical_units": 0.21680102264622292,
+            "half_width_95_physical_units": 0.5851459844309375,
+            "same_validation_empirical_coverage_90": 0.9555555555555556,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "2-3s": {
+            "calibration_scenarios": 36,
+            "half_width_90_physical_units": 0.2728541553794912,
+            "half_width_95_physical_units": 0.4501185244344015,
+            "same_validation_empirical_coverage_90": 0.9577464788732394,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "3-4s": {
+            "calibration_scenarios": 35,
+            "half_width_90_physical_units": 0.3882636153871317,
+            "half_width_95_physical_units": 0.44941114719722464,
+            "same_validation_empirical_coverage_90": 0.9662921348314607,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "4-5s": {
+            "calibration_scenarios": 35,
+            "half_width_90_physical_units": 0.5049159795726155,
+            "half_width_95_physical_units": 0.57544223852301,
+            "same_validation_empirical_coverage_90": 0.9834710743801653,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          }
+        },
+        "block_temperature_1_K": {
+          "0-1s": {
+            "calibration_scenarios": 36,
+            "half_width_90_physical_units": 0.10422777521932858,
+            "half_width_95_physical_units": 0.17493982756252535,
+            "same_validation_empirical_coverage_90": 0.9777777777777777,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "1-2s": {
+            "calibration_scenarios": 36,
+            "half_width_90_physical_units": 0.143176865176315,
+            "half_width_95_physical_units": 0.15817358800438797,
+            "same_validation_empirical_coverage_90": 0.9777777777777777,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "2-3s": {
+            "calibration_scenarios": 36,
+            "half_width_90_physical_units": 0.20974887039176338,
+            "half_width_95_physical_units": 0.2540760589583897,
+            "same_validation_empirical_coverage_90": 0.9577464788732394,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "3-4s": {
+            "calibration_scenarios": 35,
+            "half_width_90_physical_units": 0.2896625394420198,
+            "half_width_95_physical_units": 0.33648458003813175,
+            "same_validation_empirical_coverage_90": 0.9662921348314607,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "4-5s": {
+            "calibration_scenarios": 35,
+            "half_width_90_physical_units": 0.461988688352335,
+            "half_width_95_physical_units": 0.7643390621989283,
+            "same_validation_empirical_coverage_90": 0.9752066115702479,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          }
+        },
+        "block_temperature_2_K": {
+          "0-1s": {
+            "calibration_scenarios": 36,
+            "half_width_90_physical_units": 0.10728847167899858,
+            "half_width_95_physical_units": 0.16499288244915533,
+            "same_validation_empirical_coverage_90": 0.9777777777777777,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "1-2s": {
+            "calibration_scenarios": 36,
+            "half_width_90_physical_units": 0.1561616010517355,
+            "half_width_95_physical_units": 0.177127360008285,
+            "same_validation_empirical_coverage_90": 0.9777777777777777,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "2-3s": {
+            "calibration_scenarios": 36,
+            "half_width_90_physical_units": 0.23133470456536998,
+            "half_width_95_physical_units": 0.2730755833981675,
+            "same_validation_empirical_coverage_90": 0.9577464788732394,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "3-4s": {
+            "calibration_scenarios": 35,
+            "half_width_90_physical_units": 0.31860883211732016,
+            "half_width_95_physical_units": 0.37723719446353243,
+            "same_validation_empirical_coverage_90": 0.9662921348314607,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "4-5s": {
+            "calibration_scenarios": 35,
+            "half_width_90_physical_units": 0.5007984279454831,
+            "half_width_95_physical_units": 0.8326090546919431,
+            "same_validation_empirical_coverage_90": 0.9752066115702479,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          }
+        },
+        "block_temperature_3_K": {
+          "0-1s": {
+            "calibration_scenarios": 36,
+            "half_width_90_physical_units": 0.12518399455723284,
+            "half_width_95_physical_units": 0.14985967468055605,
+            "same_validation_empirical_coverage_90": 0.9777777777777777,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "1-2s": {
+            "calibration_scenarios": 36,
+            "half_width_90_physical_units": 0.13988394562477424,
+            "half_width_95_physical_units": 0.1593166795981915,
+            "same_validation_empirical_coverage_90": 0.9777777777777777,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "2-3s": {
+            "calibration_scenarios": 36,
+            "half_width_90_physical_units": 0.19331918982038587,
+            "half_width_95_physical_units": 0.2795198729546655,
+            "same_validation_empirical_coverage_90": 0.9436619718309859,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "3-4s": {
+            "calibration_scenarios": 35,
+            "half_width_90_physical_units": 0.2820234863396536,
+            "half_width_95_physical_units": 0.41406628988113425,
+            "same_validation_empirical_coverage_90": 0.9550561797752809,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "4-5s": {
+            "calibration_scenarios": 35,
+            "half_width_90_physical_units": 0.5365761253108303,
+            "half_width_95_physical_units": 0.7825706060599487,
+            "same_validation_empirical_coverage_90": 0.9834710743801653,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          }
+        },
+        "core_outlet_temperature_K": {
+          "0-1s": {
+            "calibration_scenarios": 36,
+            "half_width_90_physical_units": 3.5951429991609984,
+            "half_width_95_physical_units": 6.532568377383768,
+            "same_validation_empirical_coverage_90": 0.9777777777777777,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "1-2s": {
+            "calibration_scenarios": 36,
+            "half_width_90_physical_units": 3.5242990915115797,
+            "half_width_95_physical_units": 4.792697299571273,
+            "same_validation_empirical_coverage_90": 0.9777777777777777,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "2-3s": {
+            "calibration_scenarios": 36,
+            "half_width_90_physical_units": 4.872060107073821,
+            "half_width_95_physical_units": 7.151177773967447,
+            "same_validation_empirical_coverage_90": 0.9577464788732394,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "3-4s": {
+            "calibration_scenarios": 35,
+            "half_width_90_physical_units": 7.265683150441191,
+            "half_width_95_physical_units": 10.551183340174134,
+            "same_validation_empirical_coverage_90": 0.9550561797752809,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "4-5s": {
+            "calibration_scenarios": 35,
+            "half_width_90_physical_units": 10.453897814883476,
+            "half_width_95_physical_units": 14.664328206180926,
+            "same_validation_empirical_coverage_90": 0.9504132231404959,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          }
+        },
+        "shaft_speed_rad_s": {
+          "0-1s": {
+            "calibration_scenarios": 36,
+            "half_width_90_physical_units": 78.69580298659821,
+            "half_width_95_physical_units": 97.61484976738575,
+            "same_validation_empirical_coverage_90": 0.9777777777777777,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "1-2s": {
+            "calibration_scenarios": 36,
+            "half_width_90_physical_units": 154.43439796580788,
+            "half_width_95_physical_units": 262.9257176759929,
+            "same_validation_empirical_coverage_90": 0.9555555555555556,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "2-3s": {
+            "calibration_scenarios": 36,
+            "half_width_90_physical_units": 333.48883715696957,
+            "half_width_95_physical_units": 434.1907423902103,
+            "same_validation_empirical_coverage_90": 0.9577464788732394,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "3-4s": {
+            "calibration_scenarios": 35,
+            "half_width_90_physical_units": 499.4815986822541,
+            "half_width_95_physical_units": 591.2526995846547,
+            "same_validation_empirical_coverage_90": 0.9662921348314607,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "4-5s": {
+            "calibration_scenarios": 35,
+            "half_width_90_physical_units": 673.731665772425,
+            "half_width_95_physical_units": 1333.6447811092135,
+            "same_validation_empirical_coverage_90": 0.9504132231404959,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          }
+        },
+        "recuperator_wall_1_K": {
+          "0-1s": {
+            "calibration_scenarios": 36,
+            "half_width_90_physical_units": 2.7411679160186395,
+            "half_width_95_physical_units": 3.076462164799864,
+            "same_validation_empirical_coverage_90": 0.9777777777777777,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "1-2s": {
+            "calibration_scenarios": 36,
+            "half_width_90_physical_units": 3.2348338058104673,
+            "half_width_95_physical_units": 3.978692001539571,
+            "same_validation_empirical_coverage_90": 0.9666666666666667,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "2-3s": {
+            "calibration_scenarios": 36,
+            "half_width_90_physical_units": 3.5744381358477995,
+            "half_width_95_physical_units": 4.277279865783271,
+            "same_validation_empirical_coverage_90": 0.9577464788732394,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "3-4s": {
+            "calibration_scenarios": 35,
+            "half_width_90_physical_units": 4.544374176125871,
+            "half_width_95_physical_units": 6.915789635809801,
+            "same_validation_empirical_coverage_90": 0.9662921348314607,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "4-5s": {
+            "calibration_scenarios": 35,
+            "half_width_90_physical_units": 6.978648821387765,
+            "half_width_95_physical_units": 9.003195315248718,
+            "same_validation_empirical_coverage_90": 0.9669421487603306,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          }
+        },
+        "recuperator_wall_2_K": {
+          "0-1s": {
+            "calibration_scenarios": 36,
+            "half_width_90_physical_units": 0.4513057695246516,
+            "half_width_95_physical_units": 1.2569120993573506,
+            "same_validation_empirical_coverage_90": 0.9666666666666667,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "1-2s": {
+            "calibration_scenarios": 36,
+            "half_width_90_physical_units": 0.7096619484473194,
+            "half_width_95_physical_units": 0.8469785405224002,
+            "same_validation_empirical_coverage_90": 0.9777777777777777,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "2-3s": {
+            "calibration_scenarios": 36,
+            "half_width_90_physical_units": 0.9163856369744963,
+            "half_width_95_physical_units": 0.9899056853852244,
+            "same_validation_empirical_coverage_90": 0.971830985915493,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "3-4s": {
+            "calibration_scenarios": 35,
+            "half_width_90_physical_units": 1.2858059035172573,
+            "half_width_95_physical_units": 1.3153175602589045,
+            "same_validation_empirical_coverage_90": 0.9775280898876404,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "4-5s": {
+            "calibration_scenarios": 35,
+            "half_width_90_physical_units": 1.904403988498757,
+            "half_width_95_physical_units": 2.202629565148868,
+            "same_validation_empirical_coverage_90": 0.9752066115702479,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          }
+        },
+        "recuperator_wall_3_K": {
+          "0-1s": {
+            "calibration_scenarios": 36,
+            "half_width_90_physical_units": 1.2339326436333522,
+            "half_width_95_physical_units": 1.689555512739048,
+            "same_validation_empirical_coverage_90": 0.9777777777777777,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "1-2s": {
+            "calibration_scenarios": 36,
+            "half_width_90_physical_units": 2.0226683406756365,
+            "half_width_95_physical_units": 2.9275084240769615,
+            "same_validation_empirical_coverage_90": 0.9666666666666667,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "2-3s": {
+            "calibration_scenarios": 36,
+            "half_width_90_physical_units": 2.5660161981053875,
+            "half_width_95_physical_units": 3.035501555386247,
+            "same_validation_empirical_coverage_90": 0.9577464788732394,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "3-4s": {
+            "calibration_scenarios": 35,
+            "half_width_90_physical_units": 3.701207338612562,
+            "half_width_95_physical_units": 4.741496583031676,
+            "same_validation_empirical_coverage_90": 0.9550561797752809,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "4-5s": {
+            "calibration_scenarios": 35,
+            "half_width_90_physical_units": 6.398446555617227,
+            "half_width_95_physical_units": 8.873962284515414,
+            "same_validation_empirical_coverage_90": 0.9752066115702479,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          }
+        },
+        "radiator_temperature_K": {
+          "0-1s": {
+            "calibration_scenarios": 36,
+            "half_width_90_physical_units": 0.08276198474976582,
+            "half_width_95_physical_units": 0.11879723730959313,
+            "same_validation_empirical_coverage_90": 0.9666666666666667,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "1-2s": {
+            "calibration_scenarios": 36,
+            "half_width_90_physical_units": 0.11864340199952039,
+            "half_width_95_physical_units": 0.26411546034239564,
+            "same_validation_empirical_coverage_90": 0.9555555555555556,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "2-3s": {
+            "calibration_scenarios": 36,
+            "half_width_90_physical_units": 0.19033656428132417,
+            "half_width_95_physical_units": 0.3451865141855137,
+            "same_validation_empirical_coverage_90": 0.9577464788732394,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "3-4s": {
+            "calibration_scenarios": 35,
+            "half_width_90_physical_units": 0.3183473989949448,
+            "half_width_95_physical_units": 0.4875110396480409,
+            "same_validation_empirical_coverage_90": 0.9438202247191011,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "4-5s": {
+            "calibration_scenarios": 35,
+            "half_width_90_physical_units": 0.41017863341176053,
+            "half_width_95_physical_units": 0.8011582049021513,
+            "same_validation_empirical_coverage_90": 0.9504132231404959,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          }
+        },
+        "generator_electrical_power_W": {
+          "0-1s": {
+            "calibration_scenarios": 36,
+            "half_width_90_physical_units": 2755.7619701563817,
+            "half_width_95_physical_units": 3230.577841651393,
+            "same_validation_empirical_coverage_90": 0.9777777777777777,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "1-2s": {
+            "calibration_scenarios": 36,
+            "half_width_90_physical_units": 2742.9913129113993,
+            "half_width_95_physical_units": 4029.7486341452895,
+            "same_validation_empirical_coverage_90": 0.9666666666666667,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "2-3s": {
+            "calibration_scenarios": 36,
+            "half_width_90_physical_units": 2887.009801677181,
+            "half_width_95_physical_units": 3456.466252415543,
+            "same_validation_empirical_coverage_90": 0.9577464788732394,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "3-4s": {
+            "calibration_scenarios": 35,
+            "half_width_90_physical_units": 3277.5147598388285,
+            "half_width_95_physical_units": 3686.7434794863802,
+            "same_validation_empirical_coverage_90": 0.9662921348314607,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "4-5s": {
+            "calibration_scenarios": 35,
+            "half_width_90_physical_units": 3288.4054894287838,
+            "half_width_95_physical_units": 5594.406360345194,
+            "same_validation_empirical_coverage_90": 0.9504132231404959,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          }
+        },
+        "cycle_mass_flow_kg_s": {
+          "0-1s": {
+            "calibration_scenarios": 36,
+            "half_width_90_physical_units": 0.07472757027700849,
+            "half_width_95_physical_units": 0.09555143309927683,
+            "same_validation_empirical_coverage_90": 0.9777777777777777,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "1-2s": {
+            "calibration_scenarios": 36,
+            "half_width_90_physical_units": 0.19411665456147498,
+            "half_width_95_physical_units": 0.25924937040260865,
+            "same_validation_empirical_coverage_90": 0.9777777777777777,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "2-3s": {
+            "calibration_scenarios": 36,
+            "half_width_90_physical_units": 0.2540696617250817,
+            "half_width_95_physical_units": 0.3284564074632712,
+            "same_validation_empirical_coverage_90": 0.9577464788732394,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "3-4s": {
+            "calibration_scenarios": 35,
+            "half_width_90_physical_units": 0.3133205685127112,
+            "half_width_95_physical_units": 0.43560983732813163,
+            "same_validation_empirical_coverage_90": 0.9438202247191011,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          },
+          "4-5s": {
+            "calibration_scenarios": 35,
+            "half_width_90_physical_units": 0.5213762176126995,
+            "half_width_95_physical_units": 0.6496494737157952,
+            "same_validation_empirical_coverage_90": 0.9834710743801653,
+            "same_validation_empirical_coverage_95": 1.0,
+            "interpretation": "retrospective surrogate-to-File-74 residual interval; not true-plant uncertainty or a safety margin"
+          }
+        }
+      },
+      "permitted_role": "HISTORICAL STAGE8C EVIDENCE ONLY. These widths MUST NOT tighten Stage9C constraints or be labelled calibrated for the retrained checkpoint.",
+      "prohibited_interpretation": [
+        "independent conformal guarantee",
+        "true-plant prediction interval",
+        "certified safety margin",
+        "probability of constraint satisfaction"
+      ]
+    },
+    "B_parameter_uncertainty": {
+      "status": "JOINT_SCENARIO_SUPPORT_AVAILABLE_NOT_PROBABILITY_CALIBRATED",
+      "provenance": {
+        "stage7_parameter_table": "stage7_data/production_256/production_scenario_parameters.csv",
+        "stage7_manifest": "stage7_data/production_256/production_manifest.json",
+        "stage6_summary": "stage6_uncertainty_outputs/stage6_summary.json",
+        "stage6_method": "Latin-hypercube scenario propagation; independent uniform design points",
+        "stage6_initial_samples_requested": 128,
+        "stage6_initial_samples_valid": 128,
+        "stage6_transient_samples_valid": 8,
+        "stage6_safety_limit_assessment": "Not performed: plant-specific fuel, coolant, shaft and generator operating limits were not supplied or independently established. Reported excursions are descriptive only.",
+        "stage7_split_used": "train",
+        "joint_training_scenario_count": 178,
+        "parameter_columns": [
+          "fission_power_multiplier",
+          "G_fuel_coolant_W_K",
+          "G_fuel_block_W_K",
+          "G_block_radial_W_K",
+          "G_block_coolant_W_K_each",
+          "mass_flow_kg_s",
+          "compressor_inlet_pressure_MPa",
+          "shaft_speed_reference_rad_s",
+          "compressor_map_flow_scale",
+          "turbine_map_flow_scale",
+          "compressor_isentropic_efficiency",
+          "turbine_isentropic_efficiency",
+          "recuperator_UA_W_K",
+          "recuperator_mass_kg",
+          "recuperator_cp_J_kgK",
+          "radiator_mass_kg",
+          "radiator_cp_J_kgK",
+          "radiator_area_m2",
+          "radiator_gas_UA_W_K",
+          "radiator_emissivity",
+          "space_temperature_K",
+          "shaft_inertia_kg_m2",
+          "generator_time_constant_s",
+          "generator_efficiency",
+          "generator_load_W",
+          "shaft_mechanical_loss_fraction",
+          "thermal_network_model_form_factor",
+          "component_map_model_form_factor",
+          "legacy_convection_multiplier",
+          "unallocated_boundary_term_W"
+        ],
+        "joint_scenario_csv": "stage9_data/stage9B_parameter_scenarios_train.csv",
+        "sampling_interpretation": "Use complete rows as joint conditioning scenarios to preserve observed dependence. Do not independently sample each column or interpret row frequency as a calibrated posterior.",
+        "known_design caveat": "Stage 7 scenarios inherit the documented Stage 6 screening/design assumptions. Some parameters are analyst-selected proxies and some may overlap; inspect the preserved warning fields before assigning physical uncertainty meaning."
+      },
+      "parameter_marginal_summary": {
+        "fission_power_multiplier": {
+          "min": 0.9507617969405252,
+          "q05": 0.9545762939026721,
+          "median": 1.0045354289046617,
+          "q95": 1.0464158007752518,
+          "max": 1.0495319979047286,
+          "units": "as encoded in Stage 7/8 input name and source table",
+          "interpretation": "empirical training-scenario support; not a validated physical probability distribution or safety bound"
+        },
+        "G_fuel_coolant_W_K": {
+          "min": 1102.4716111256068,
+          "q05": 1266.8373177997448,
+          "median": 2728.1877536360935,
+          "q95": 4232.417873463951,
+          "max": 4397.361511215206,
+          "units": "as encoded in Stage 7/8 input name and source table",
+          "interpretation": "empirical training-scenario support; not a validated physical probability distribution or safety bound"
+        },
+        "G_fuel_block_W_K": {
+          "min": 127.45950867174986,
+          "q05": 145.4369723932793,
+          "median": 323.0589373278518,
+          "q95": 483.0025066696239,
+          "max": 495.3085747474875,
+          "units": "as encoded in Stage 7/8 input name and source table",
+          "interpretation": "empirical training-scenario support; not a validated physical probability distribution or safety bound"
+        },
+        "G_block_radial_W_K": {
+          "min": 60.3275423217105,
+          "q05": 69.50057408259157,
+          "median": 144.82068787441222,
+          "q95": 229.62003463586518,
+          "max": 238.87147103744007,
+          "units": "as encoded in Stage 7/8 input name and source table",
+          "interpretation": "empirical training-scenario support; not a validated physical probability distribution or safety bound"
+        },
+        "G_block_coolant_W_K_each": {
+          "min": 330.1649126938367,
+          "q05": 383.127145852712,
+          "median": 805.5630940551125,
+          "q95": 1262.8960766007801,
+          "max": 1298.9775622036211,
+          "units": "as encoded in Stage 7/8 input name and source table",
+          "interpretation": "empirical training-scenario support; not a validated physical probability distribution or safety bound"
+        },
+        "mass_flow_kg_s": {
+          "min": 2.994058661758683,
+          "q05": 3.0291573347065803,
+          "median": 3.3163880893067414,
+          "q95": 3.608316472162541,
+          "max": 3.6376980996260793,
+          "units": "as encoded in Stage 7/8 input name and source table",
+          "interpretation": "empirical training-scenario support; not a validated physical probability distribution or safety bound"
+        },
+        "compressor_inlet_pressure_MPa": {
+          "min": 1.470219277303335,
+          "q05": 1.4725680461050084,
+          "median": 1.4991016323843696,
+          "q95": 1.5259585121374164,
+          "max": 1.529751672927721,
+          "units": "as encoded in Stage 7/8 input name and source table",
+          "interpretation": "empirical training-scenario support; not a validated physical probability distribution or safety bound"
+        },
+        "shaft_speed_reference_rad_s": {
+          "min": 5702.060335276159,
+          "q05": 5728.215260843411,
+          "median": 6004.227505601553,
+          "q95": 6272.271310715614,
+          "max": 6297.156553336186,
+          "units": "as encoded in Stage 7/8 input name and source table",
+          "interpretation": "empirical training-scenario support; not a validated physical probability distribution or safety bound"
+        },
+        "compressor_map_flow_scale": {
+          "min": 1.0037994809445323,
+          "q05": 1.0078479631198658,
+          "median": 1.0528866268040533,
+          "q95": 1.1033026622141602,
+          "max": 1.1079466492532195,
+          "units": "as encoded in Stage 7/8 input name and source table",
+          "interpretation": "empirical training-scenario support; not a validated physical probability distribution or safety bound"
+        },
+        "turbine_map_flow_scale": {
+          "min": 0.8283475895476342,
+          "q05": 0.8319590271009693,
+          "median": 0.87280677894232,
+          "q95": 0.9094363963002664,
+          "max": 0.9143796077934688,
+          "units": "as encoded in Stage 7/8 input name and source table",
+          "interpretation": "empirical training-scenario support; not a validated physical probability distribution or safety bound"
+        },
+        "compressor_isentropic_efficiency": {
+          "min": 0.6515007111232703,
+          "q05": 0.6590657571825985,
+          "median": 0.7182212859710716,
+          "q95": 0.7727763470564818,
+          "max": 0.779361771558882,
+          "units": "as encoded in Stage 7/8 input name and source table",
+          "interpretation": "empirical training-scenario support; not a validated physical probability distribution or safety bound"
+        },
+        "turbine_isentropic_efficiency": {
+          "min": 0.9001287040036219,
+          "q05": 0.9034909289053313,
+          "median": 0.9346560566797475,
+          "q95": 0.9667748330666518,
+          "max": 0.9694222514681252,
+          "units": "as encoded in Stage 7/8 input name and source table",
+          "interpretation": "empirical training-scenario support; not a validated physical probability distribution or safety bound"
+        },
+        "recuperator_UA_W_K": {
+          "min": 14994.458125756306,
+          "q05": 16747.641896008874,
+          "median": 29910.82514478483,
+          "q95": 41962.761604603504,
+          "max": 44072.35544749309,
+          "units": "as encoded in Stage 7/8 input name and source table",
+          "interpretation": "empirical training-scenario support; not a validated physical probability distribution or safety bound"
+        },
+        "recuperator_mass_kg": {
+          "min": 73.24347488617342,
+          "q05": 80.94195489287317,
+          "median": 137.9403565970427,
+          "q95": 200.7656433707908,
+          "max": 209.41345240461703,
+          "units": "as encoded in Stage 7/8 input name and source table",
+          "interpretation": "empirical training-scenario support; not a validated physical probability distribution or safety bound"
+        },
+        "recuperator_cp_J_kgK": {
+          "min": 502.1609699136279,
+          "q05": 515.0578872467161,
+          "median": 643.8617603937607,
+          "q95": 785.4630403154559,
+          "max": 798.0347104568696,
+          "units": "as encoded in Stage 7/8 input name and source table",
+          "interpretation": "empirical training-scenario support; not a validated physical probability distribution or safety bound"
+        },
+        "radiator_mass_kg": {
+          "min": 442.32520093448426,
+          "q05": 465.8778592576154,
+          "median": 888.2946012650644,
+          "q95": 1233.0410854053225,
+          "max": 1277.2227534103577,
+          "units": "as encoded in Stage 7/8 input name and source table",
+          "interpretation": "empirical training-scenario support; not a validated physical probability distribution or safety bound"
+        },
+        "radiator_cp_J_kgK": {
+          "min": 507.4932454741421,
+          "q05": 547.1304576990121,
+          "median": 966.5561793686713,
+          "q95": 1443.2217985670486,
+          "max": 1496.256625024601,
+          "units": "as encoded in Stage 7/8 input name and source table",
+          "interpretation": "empirical training-scenario support; not a validated physical probability distribution or safety bound"
+        },
+        "radiator_area_m2": {
+          "min": 151.46450840940125,
+          "q05": 169.23139851458478,
+          "median": 301.1630887571581,
+          "q95": 433.4474171297429,
+          "max": 449.7361597664497,
+          "units": "as encoded in Stage 7/8 input name and source table",
+          "interpretation": "empirical training-scenario support; not a validated physical probability distribution or safety bound"
+        },
+        "radiator_gas_UA_W_K": {
+          "min": 1821.7336587379916,
+          "q05": 1995.8085819718262,
+          "median": 3629.551399344878,
+          "q95": 5127.629778424839,
+          "max": 5382.228884255279,
+          "units": "as encoded in Stage 7/8 input name and source table",
+          "interpretation": "empirical training-scenario support; not a validated physical probability distribution or safety bound"
+        },
+        "radiator_emissivity": {
+          "min": 0.7509961903844508,
+          "q05": 0.7633511951722602,
+          "median": 0.8506353358941745,
+          "q95": 0.9369518057890558,
+          "max": 0.9499309517220772,
+          "units": "as encoded in Stage 7/8 input name and source table",
+          "interpretation": "empirical training-scenario support; not a validated physical probability distribution or safety bound"
+        },
+        "space_temperature_K": {
+          "min": 180.2795521609848,
+          "q05": 184.20222303505338,
+          "median": 225.65183809906569,
+          "q95": 266.35655620843033,
+          "max": 269.59207855687555,
+          "units": "as encoded in Stage 7/8 input name and source table",
+          "interpretation": "empirical training-scenario support; not a validated physical probability distribution or safety bound"
+        },
+        "shaft_inertia_kg_m2": {
+          "min": 0.0181864716091731,
+          "q05": 0.021846291426545716,
+          "median": 0.04547493913306235,
+          "q95": 0.06838113686424024,
+          "max": 0.0718916649328824,
+          "units": "as encoded in Stage 7/8 input name and source table",
+          "interpretation": "empirical training-scenario support; not a validated physical probability distribution or safety bound"
+        },
+        "generator_time_constant_s": {
+          "min": 0.1036619317766626,
+          "q05": 0.1413267428360354,
+          "median": 0.5581526872627036,
+          "q95": 0.9472654555141151,
+          "max": 0.99353060141587,
+          "units": "as encoded in Stage 7/8 input name and source table",
+          "interpretation": "empirical training-scenario support; not a validated physical probability distribution or safety bound"
+        },
+        "generator_efficiency": {
+          "min": 0.9006016045024889,
+          "q05": 0.905456442645587,
+          "median": 0.9460862127402386,
+          "q95": 0.9856804673187536,
+          "max": 0.9893943918474644,
+          "units": "as encoded in Stage 7/8 input name and source table",
+          "interpretation": "empirical training-scenario support; not a validated physical probability distribution or safety bound"
+        },
+        "generator_load_W": {
+          "min": 79289.12248382483,
+          "q05": 80600.44567441057,
+          "median": 96729.63213220282,
+          "q95": 115609.38887843382,
+          "max": 117441.62271999611,
+          "units": "as encoded in Stage 7/8 input name and source table",
+          "interpretation": "empirical training-scenario support; not a validated physical probability distribution or safety bound"
+        },
+        "shaft_mechanical_loss_fraction": {
+          "min": 0.0107463019879317,
+          "q05": 0.013320882554139326,
+          "median": 0.04514631044376645,
+          "q95": 0.07657266865459296,
+          "max": 0.0798109916133565,
+          "units": "as encoded in Stage 7/8 input name and source table",
+          "interpretation": "empirical training-scenario support; not a validated physical probability distribution or safety bound"
+        },
+        "thermal_network_model_form_factor": {
+          "min": 0.8520256993556168,
+          "q05": 0.8617295260245151,
+          "median": 1.0046593375809842,
+          "q95": 1.132719595764747,
+          "max": 1.1478003546843298,
+          "units": "as encoded in Stage 7/8 input name and source table",
+          "interpretation": "empirical training-scenario support; not a validated physical probability distribution or safety bound"
+        },
+        "component_map_model_form_factor": {
+          "min": 0.9509484581726128,
+          "q05": 0.9563198348144042,
+          "median": 1.0066339804576365,
+          "q95": 1.0441474125555525,
+          "max": 1.0491201988896233,
+          "units": "as encoded in Stage 7/8 input name and source table",
+          "interpretation": "empirical training-scenario support; not a validated physical probability distribution or safety bound"
+        },
+        "legacy_convection_multiplier": {
+          "min": 1.045457658213768,
+          "q05": 1.0501495546843054,
+          "median": 1.0981666689465355,
+          "q95": 1.1505538705511893,
+          "max": 1.1546026896512271,
+          "units": "as encoded in Stage 7/8 input name and source table",
+          "interpretation": "empirical training-scenario support; not a validated physical probability distribution or safety bound"
+        },
+        "unallocated_boundary_term_W": {
+          "min": 26000.0,
+          "q05": 26000.0,
+          "median": 26000.0,
+          "q95": 26000.0,
+          "max": 26000.0,
+          "units": "as encoded in Stage 7/8 input name and source table",
+          "interpretation": "empirical training-scenario support; not a validated physical probability distribution or safety bound"
+        }
+      },
+      "stage7_proxy_warnings": [
+        {
+          "field": "legacy_multiplier_overlap_warning",
+          "observed_values": [
+            "May overlap with thermal_network_model_form_factor"
+          ]
+        },
+        {
+          "field": "legacy_multiplier_mapping",
+          "observed_values": [
+            "G_block_coolant_W_K_each; analyst-selected proxy; not source-validated"
+          ]
+        },
+        {
+          "field": "rated_equilibrium_status",
+          "observed_values": [
+            "NOT_ESTABLISHED"
+          ]
+        }
+      ],
+      "permitted_role": "Propagate the preserved joint parameter rows through the candidate prediction/control workflow as design-domain scenarios.",
+      "prohibited_interpretation": [
+        "independent Gaussian parameter noise",
+        "independent resampling of marginal ranges",
+        "validated posterior distribution",
+        "plant safety limits"
+      ]
+    },
+    "C_structural_model_discrepancy": {
+      "status": "KNOWN_SCALAR_TERM_STATE_WISE_PROPAGATION_UNQUANTIFIED",
+      "known_unallocated_boundary_term_W": 26000.0,
+      "equivalent_kW": 26.0,
+      "evidence": "Stage 8A manifest records unallocated_boundary_term_W = 26000 W.",
+      "physical_origin": "UNRESOLVED",
+      "state_wise_mapping": "UNQUANTIFIED",
+      "probability_distribution": null,
+      "state_specific_bias_vector": null,
+      "allowed_use_in_stage9": "Carry as a separate structural-model discrepancy flag. Do not add it to the FNO residual intervals, convert it to Gaussian noise, allocate it among states, or use it as an arbitrary heat-transfer multiplier. If later sensitivity tests use assumed mappings, label each mapping as an explicit analyst-selected stress assumption, not measured uncertainty."
+    }
+  },
+  "anti_double_counting_rules": [
+    "Do not add Stage 8E residual half-widths to the parameter samples as if they were the same uncertainty source.",
+    "Do not treat Stage 7 parameter scenario spread as an independent noise term on top of the same scenario-conditioned inputs.",
+    "Do not absorb the 26 kW structural discrepancy into the Stage 8E residual intervals.",
+    "Do not infer physical safety limits from Stage 7/8 trajectory extrema or uncertainty widths.",
+    "Do not claim chance-constraint satisfaction from retrospective Stage 8E calibration."
+  ],
+  "stage9D_robustness_entry": {
+    "nominal_case": "Frozen File 74 reference model and selected Conditional FNO at nominal scenario parameters.",
+    "surrogate_error_case": "Candidate-specific Stage9C residuals NOT calibrated. Stage8E widths are historical baseline only and PROHIBITED as Stage9C model-error bands.",
+    "parameter_case": "Evaluate complete joint Stage 7 training scenarios; preserve row-wise parameter dependence.",
+    "structural_discrepancy_case": "Keep separate. No numerical state-wise robust tightening is justified until a defensible mapping or explicitly labelled analyst-selected stress model is provided.",
+    "safety_constraint_status": "NO AUTHORITATIVE NUMERICAL PLANT SAFETY LIMITS ESTABLISHED",
+    "chance_constraint_claims": "NOT PERMITTED",
+    "closed_loop_claims": "Conditional on the Stage 9C shifted-window/receding-horizon compatibility test."
+  },
+  "stage9B_decision": {
+    "pass": true,
+    "decision": "PASS_WITH_EXPLICIT_RESEARCH_LIMITATIONS",
+    "next_stage": "Conditional model-level nominal MPC research demonstration; require state-wise short-horizon validation and independent later controller evaluation.",
+    "must_not_do": [
+      "modify File 74",
+      "retrain the Stage 8C Conditional FNO without a demonstrated reason",
+      "repeat Stages 1-8 audits",
+      "invent actuator hardware limits or plant safety limits",
+      "collapse the three uncertainty sources into one variance or interval"
+    ]
+  }
+}

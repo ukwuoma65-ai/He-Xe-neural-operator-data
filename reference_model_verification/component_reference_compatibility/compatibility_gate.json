@@ -1,0 +1,253 @@
+{
+  "status": "CONDITIONAL_GO_SOURCE_AUDIT_ONLY_NO_DYNAMIC_MODEL",
+  "script": "06_reference_state_and_component_compatibility.py",
+  "sources": {
+    "A": {
+      "short": "Li 2025 NuHeXSys",
+      "plant": "direct He-Xe reactor-CBC",
+      "citation": "Progress in Nuclear Energy 180 (2025) 105610, Table 1 and startup section"
+    },
+    "B": {
+      "short": "Liu 2025 cold-end accidents",
+      "plant": "direct He-Xe reactor-CBC with NaK heat rejection",
+      "citation": "International Journal of Advanced Nuclear Reactor Design and Technology 7 (2025) 294-307, Table 1 and Sec. 1.2"
+    },
+    "C": {
+      "short": "Wright 2006 Sandia",
+      "plant": "multiple CBC machine/configuration designs",
+      "citation": "SAND2006-2518, Secs. 2.3/2.5 and Fig. 2-27"
+    },
+    "D": {
+      "short": "Yang 2026 lithium-cooled",
+      "plant": "indirect lithium-primary / He-Xe-secondary CBC",
+      "citation": "Nuclear Science and Engineering 200 (2026) 2616-2631, Table 2"
+    }
+  },
+  "states": [
+    {
+      "id": "A_Table1_calculated",
+      "source": "A",
+      "kind": "rated_table",
+      "M_kg_mol": 0.04,
+      "flow_kg_s": 3.31,
+      "T1_K": 304.8,
+      "T2_K": 427.4,
+      "T4_K": 1111.7,
+      "T5_K": 887.8,
+      "p1_MPa": 1.5,
+      "p2_MPa": 2.79,
+      "p4_MPa": 2.74,
+      "p5_MPa": 1.51,
+      "reactor_kWt": null,
+      "heat_to_gas_kWt": null,
+      "electric_kWe": null,
+      "shaft_rpm": null,
+      "provenance": "Li Table 1, Calculated column. No matched electrical power in this table.",
+      "compressor_PR": 1.86,
+      "turbine_PR_high_low": 1.8145695364238412,
+      "compressor_TR": 1.4022309711286087,
+      "turbine_TR_high_low": 1.2521964406397839,
+      "cp_ideal_screening_J_kgK": 519.6539136345775,
+      "compressor_kW_screening": 210.8786760763933,
+      "turbine_kW_screening": 385.1201922798083,
+      "net_shaft_kW_screening": 174.241516203415
+    },
+    {
+      "id": "A_startup_10000s",
+      "source": "A",
+      "kind": "startup_endpoint",
+      "M_kg_mol": 0.04,
+      "flow_kg_s": null,
+      "T1_K": null,
+      "T2_K": null,
+      "T4_K": null,
+      "T5_K": null,
+      "p1_MPa": null,
+      "p2_MPa": null,
+      "p4_MPa": null,
+      "p5_MPa": null,
+      "reactor_kWt": 416.0,
+      "heat_to_gas_kWt": 390.0,
+      "electric_kWe": 98.0,
+      "shaft_rpm": null,
+      "provenance": "Li reported startup checkpoint. Do not merge with Table 1."
+    },
+    {
+      "id": "B_Table1_simulation",
+      "source": "B",
+      "kind": "rated_table",
+      "M_kg_mol": null,
+      "flow_kg_s": 3.06,
+      "T1_K": null,
+      "T2_K": null,
+      "T4_K": 1147.92,
+      "T5_K": null,
+      "p1_MPa": null,
+      "p2_MPa": null,
+      "p4_MPa": 2.9027,
+      "p5_MPa": null,
+      "reactor_kWt": 390.61,
+      "heat_to_gas_kWt": null,
+      "electric_kWe": null,
+      "shaft_rpm": 60000,
+      "provenance": "Liu Table 1: reactor OUTLET temp/pressure = turbine inlet; no full cycle temperatures listed in that table."
+    },
+    {
+      "id": "C_Fig2_27_rounded",
+      "source": "C",
+      "kind": "illustrative_schematic",
+      "M_kg_mol": 0.05,
+      "flow_kg_s": 3.05,
+      "T1_K": 395.0,
+      "T2_K": 545.0,
+      "T4_K": 1070.0,
+      "T5_K": 852.0,
+      "p1_MPa": 1.3,
+      "p2_MPa": 2.4,
+      "p4_MPa": 2.56,
+      "p5_MPa": null,
+      "reactor_kWt": null,
+      "heat_to_gas_kWt": 370.0,
+      "electric_kWe": 100.0,
+      "shaft_rpm": null,
+      "provenance": "Sandia Figure 2-27 rounded schematic; NOT the NGST 132 kWe or C-30 map design state.",
+      "compressor_PR": 1.846153846153846,
+      "compressor_TR": 1.379746835443038,
+      "turbine_TR_high_low": 1.255868544600939,
+      "cp_ideal_screening_J_kgK": 415.723130907662,
+      "compressor_kW_screening": 190.19333239025536,
+      "turbine_kW_screening": 276.41430974050445,
+      "net_shaft_kW_screening": 86.22097735024909
+    },
+    {
+      "id": "D_Table2_calculated",
+      "source": "D",
+      "kind": "indirect_lithium_reference",
+      "M_kg_mol": null,
+      "flow_kg_s": null,
+      "T1_K": 401.23,
+      "T2_K": null,
+      "T4_K": null,
+      "T5_K": 1040.27,
+      "p1_MPa": 0.731,
+      "p2_MPa": null,
+      "p4_MPa": null,
+      "p5_MPa": 0.749,
+      "reactor_kWt": null,
+      "heat_to_gas_kWt": null,
+      "electric_kWe": 799.18,
+      "shaft_rpm": null,
+      "provenance": "Yang Table 2: 800-kW electrical system with lithium primary loop; not a direct He-Xe core."
+    }
+  ],
+  "component_evidence": [
+    {
+      "component": "point_kinetics",
+      "evidence_sources": "A/B/C/D",
+      "status": "RETAIN_VERIFY",
+      "reason": "Paper 1 six-group kinetics can be retained; preserve OpenMC parameter provenance"
+    },
+    {
+      "component": "core_thermal_feedback",
+      "evidence_sources": "A/B/C",
+      "status": "RETAIN_VERIFY",
+      "reason": "Paper 1 core physics; source-specific geometric/thermal data must remain consistent"
+    },
+    {
+      "component": "He_Xe_gas_properties",
+      "evidence_sources": "A/B/C/D",
+      "status": "BLOCK_PARAMETERIZATION",
+      "reason": "Paper 1 fixed caloric treatment is not full off-design nonideal enthalpy closure"
+    },
+    {
+      "component": "compressor_map",
+      "evidence_sources": "A/C/B",
+      "status": "BLOCK",
+      "reason": "File 01-03 polynomial reconstruction not validated; mismatched C30/NGST provenance"
+    },
+    {
+      "component": "turbine_map",
+      "evidence_sources": "A/C/B",
+      "status": "BLOCK",
+      "reason": "File 01-03 high/low ratio results unphysical at investigated candidate point"
+    },
+    {
+      "component": "shaft_inertia",
+      "evidence_sources": "C/B/A",
+      "status": "BLOCK_TARGET_VALUE",
+      "reason": "Dynamic equation available; matching machine inertia not yet demonstrated"
+    },
+    {
+      "component": "pressure_inventory",
+      "evidence_sources": "C/A",
+      "status": "BLOCK_TARGET_VALUE",
+      "reason": "Gas inventory and volume constraints exist for Sandia reference, not target plant"
+    },
+    {
+      "component": "recuperator_dynamics",
+      "evidence_sources": "B/C/D",
+      "status": "CONDITIONAL",
+      "reason": "Energy-balance equations available; matching geometry and capacitances not established"
+    },
+    {
+      "component": "cooler_radiator",
+      "evidence_sources": "B/C/D",
+      "status": "CONDITIONAL",
+      "reason": "Distinct heat-rejection architectures; target geometry/thermal parameters unknown"
+    },
+    {
+      "component": "generator_load_actuator",
+      "evidence_sources": "A/B/C/D",
+      "status": "BLOCK",
+      "reason": "Load balance known; admissible torque/efficiency/rate model missing"
+    },
+    {
+      "component": "safety_operating_constraints",
+      "evidence_sources": "A/B/C/D",
+      "status": "BLOCK",
+      "reason": "No agreed set of target operating envelope and limits from source evidence"
+    }
+  ],
+  "checks": {
+    "A_Table1_compressor_ratio_above_one": true,
+    "A_Table1_turbine_ratio_above_one": true,
+    "A_startup_electric_over_heat_matches_25p13pct": true,
+    "A_Table1_electric_not_reported_as_matched_state": true,
+    "A_vs_C_gas_molar_mass_same": false,
+    "A_vs_D_same_reactor_to_CBC_architecture": false,
+    "verified_compressor_map_for_target": false,
+    "verified_turbine_map_for_target": false,
+    "target_shaft_inertia_documented": false,
+    "target_pressure_inventory_parameters_documented": false,
+    "matched_electrical_output_for_A_Table1": false,
+    "ready_for_control_dataset_generation": false
+  },
+  "prior_file05_consistency": {
+    "path": "/mnt/d/PHD/HeXe_Space_Reactor_Risk_MPC/audit_outputs/file05_energy_balance/energy_balance_audit.json",
+    "exists": true,
+    "result": "PASS"
+  },
+  "gates": {
+    "G1_consistent_source_design_states": "PASS_SEPARATED",
+    "G2_target_thermophysical_backend": "BLOCKED",
+    "G3_validated_turbo_maps": "BLOCKED",
+    "G4_target_shaft_pressure_inventory": "BLOCKED",
+    "G5_generator_load_and_constraints": "BLOCKED",
+    "G6_independently_verified_dynamic_plant": "NOT_STARTED",
+    "G7_neural_operator_training": "NO_GO"
+  },
+  "interpretation": [
+    "A Table 1 and A startup endpoint are separate; never combine to infer a generator efficiency.",
+    "C 50-g/mol schematic and A 40-g/mol design are physically different configurations.",
+    "D has a lithium primary loop and is not an independent validation of direct He-Xe core coupling.",
+    "Ideal constant-cp shaft power is ONLY a screening calculation; it does not establish actual electric output.",
+    "Ratios above one are necessary checks, not validations of turbomachinery maps.",
+    "No control simulation, parameter tuning, plant verification or neural-operator training was run."
+  ],
+  "next_required_evidence": [
+    "Document the target-machine turbo compressor/turbine map origin and valid domain, with numerical curve agreement.",
+    "Document compatible shaft inertia, helium-xenon inventory and pressure/flow closure for the same target configuration.",
+    "Document enthalpy(T,p) and density(T,p) implementation with supported mixture coefficients.",
+    "Document and verify generator-load actuator and system safety operating bounds."
+  ]
+}

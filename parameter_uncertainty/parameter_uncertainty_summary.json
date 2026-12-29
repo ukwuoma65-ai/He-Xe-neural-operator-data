@@ -1,0 +1,3108 @@
+{
+  "project": "HeXe_Space_Reactor_Risk_MPC",
+  "stage": 6,
+  "method": "Latin-hypercube scenario propagation; independent uniform design points",
+  "seed": 20261112,
+  "n_samples_requested": 128,
+  "n_initial_valid": 128,
+  "n_initial_invalid_or_out_of_map": 0,
+  "initial_invalid_reasons": {},
+  "invalid_sample_diagnostics": {
+    "n_invalid": 0,
+    "n_valid": 128,
+    "failure_class_counts": {},
+    "parameter_medians_valid_vs_invalid": {}
+  },
+  "n_transient_requested": 8,
+  "n_transient_valid": 8,
+  "transient_horizon_s": 2.0,
+  "safety_limit_assessment": "Not performed: plant-specific fuel, coolant, shaft and generator operating limits were not supplied or independently established. Reported excursions are descriptive only.",
+  "baseline_stage5_nominal": {
+    "shaft_speed_rad_s": 6000.0,
+    "fission_power_kW": 416.0,
+    "fuel_temperature_K": 1056.0,
+    "core_outlet_temperature_K": 971.1516435583537,
+    "compressor_power_kW": 209.96805091418713,
+    "turbine_power_kW": 335.1507917604041,
+    "radiator_rejection_kW": 96.46198828505389,
+    "generator_output_kW": 98.0,
+    "whole_plant_energy_residual_W": 0.05167849575809669
+  },
+  "parameter_bounds": {
+    "fission_power_multiplier": [
+      0.95,
+      1.05
+    ],
+    "G_fuel_coolant_W_K": [
+      1100.0,
+      4400.0
+    ],
+    "G_fuel_block_W_K": [
+      125.0,
+      500.0
+    ],
+    "G_block_radial_W_K": [
+      60.0,
+      240.0
+    ],
+    "G_block_coolant_W_K_each": [
+      325.0,
+      1300.0
+    ],
+    "mass_flow_kg_s": [
+      2.98,
+      3.64
+    ],
+    "compressor_inlet_pressure_MPa": [
+      1.47,
+      1.53
+    ],
+    "shaft_speed_reference_rad_s": [
+      5700.0,
+      6300.0
+    ],
+    "compressor_map_flow_scale": [
+      1.003,
+      1.108
+    ],
+    "turbine_map_flow_scale": [
+      0.828,
+      0.915
+    ],
+    "compressor_isentropic_efficiency": [
+      0.65,
+      0.78
+    ],
+    "turbine_isentropic_efficiency": [
+      0.9,
+      0.97
+    ],
+    "recuperator_UA_W_K": [
+      14900.0,
+      44600.0
+    ],
+    "recuperator_mass_kg": [
+      70.0,
+      210.0
+    ],
+    "recuperator_cp_J_kgK": [
+      500.0,
+      800.0
+    ],
+    "radiator_mass_kg": [
+      427.5,
+      1282.5
+    ],
+    "radiator_cp_J_kgK": [
+      500.0,
+      1500.0
+    ],
+    "radiator_area_m2": [
+      150.0,
+      450.0
+    ],
+    "radiator_gas_UA_W_K": [
+      1800.0,
+      5400.0
+    ],
+    "radiator_emissivity": [
+      0.75,
+      0.95
+    ],
+    "space_temperature_K": [
+      180.0,
+      270.0
+    ],
+    "shaft_inertia_kg_m2": [
+      0.018,
+      0.072
+    ],
+    "generator_time_constant_s": [
+      0.1,
+      1.0
+    ],
+    "generator_efficiency": [
+      0.9,
+      0.99
+    ],
+    "generator_load_W": [
+      78400.0,
+      117600.0
+    ],
+    "shaft_mechanical_loss_fraction": [
+      0.01,
+      0.08
+    ],
+    "thermal_network_model_form_factor": [
+      0.85,
+      1.15
+    ],
+    "component_map_model_form_factor": [
+      0.95,
+      1.05
+    ]
+  },
+  "initial_ensemble_quantiles": {
+    "initial_fission_power_kW": {
+      "n": 128,
+      "minimum": 395.3864876787821,
+      "q05_ensemble": 397.3075658792257,
+      "median_ensemble": 416.05495406154813,
+      "q95_ensemble": 434.5769951313977,
+      "maximum": 436.6053111283671
+    },
+    "initial_fuel_temperature_rate_K_s": {
+      "n": 128,
+      "minimum": -0.45145349099884824,
+      "q05_ensemble": -0.159284025799299,
+      "median_ensemble": 0.9153304020909484,
+      "q95_ensemble": 1.697135682204085,
+      "maximum": 2.011831254068505
+    },
+    "initial_coolant_temperature_rate_K_s": {
+      "n": 128,
+      "minimum": -215.59270407938521,
+      "q05_ensemble": -99.18892928278234,
+      "median_ensemble": 566.0431468178288,
+      "q95_ensemble": 1438.0429719640642,
+      "maximum": 1652.7974869489146
+    },
+    "initial_compressor_power_kW": {
+      "n": 128,
+      "minimum": 152.08370751361986,
+      "q05_ensemble": 164.23021259228955,
+      "median_ensemble": 202.01060308868455,
+      "q95_ensemble": 253.52477466954912,
+      "maximum": 287.3354201661802
+    },
+    "initial_turbine_power_kW": {
+      "n": 128,
+      "minimum": 242.71435154898396,
+      "q05_ensemble": 257.58352737383194,
+      "median_ensemble": 315.61347783856485,
+      "q95_ensemble": 400.16049418289356,
+      "maximum": 438.61191010820187
+    },
+    "initial_radiator_rejection_kW": {
+      "n": 128,
+      "minimum": 31.700522664347844,
+      "q05_ensemble": 46.27643776319755,
+      "median_ensemble": 83.3118165819862,
+      "q95_ensemble": 150.7987219141893,
+      "maximum": 177.7276560281985
+    },
+    "initial_generator_output_kW": {
+      "n": 128,
+      "minimum": 98.0,
+      "q05_ensemble": 98.0,
+      "median_ensemble": 98.0,
+      "q95_ensemble": 98.0,
+      "maximum": 98.0
+    },
+    "initial_generator_power_rate_kW_s": {
+      "n": 128,
+      "minimum": -110.65683088148387,
+      "q05_ensemble": -58.845563564496125,
+      "median_ensemble": 0.09616317065785035,
+      "q95_ensemble": 56.313550881632,
+      "maximum": 96.61243155175602
+    },
+    "initial_shaft_acceleration_rad_s2": {
+      "n": 128,
+      "minimum": -176.99845233221052,
+      "q05_ensemble": -108.4161853055755,
+      "median_ensemble": 32.610906506129965,
+      "q95_ensemble": 183.78105308096994,
+      "maximum": 494.1478532054572
+    },
+    "initial_radiator_temperature_rate_K_s": {
+      "n": 128,
+      "minimum": 0.0013358155003288328,
+      "q05_ensemble": 0.04422221277407806,
+      "median_ensemble": 0.1626655033338436,
+      "q95_ensemble": 0.4429505591993712,
+      "maximum": 0.8085565665954219
+    },
+    "initial_cycle_mass_flow_kg_s": {
+      "n": 128,
+      "minimum": 2.9504290577606875,
+      "q05_ensemble": 3.037277476980468,
+      "median_ensemble": 3.3446405615386636,
+      "q95_ensemble": 3.7653487080807873,
+      "maximum": 4.060110294902972
+    }
+  },
+  "transient_ensemble_quantiles": {
+    "final_fuel_temperature_K": {
+      "n": 8,
+      "minimum": 1057.4372625185536,
+      "q05_ensemble": 1057.438107018225,
+      "median_ensemble": 1057.7861367100286,
+      "q95_ensemble": 1058.7778232300197,
+      "maximum": 1058.9133133153223
+    },
+    "max_fuel_temperature_K": {
+      "n": 8,
+      "minimum": 1057.4372625185536,
+      "q05_ensemble": 1057.438107018225,
+      "median_ensemble": 1057.7861367100286,
+      "q95_ensemble": 1058.7778232300197,
+      "maximum": 1058.9133133153223
+    },
+    "final_core_outlet_temperature_K": {
+      "n": 8,
+      "minimum": 952.9549206499876,
+      "q05_ensemble": 953.4905272172965,
+      "median_ensemble": 967.3841595193157,
+      "q95_ensemble": 989.6532896317832,
+      "maximum": 991.2757689506849
+    },
+    "max_core_outlet_temperature_K": {
+      "n": 8,
+      "minimum": 961.7714286082147,
+      "q05_ensemble": 963.827988745603,
+      "median_ensemble": 976.803705237256,
+      "q95_ensemble": 993.5404723286089,
+      "maximum": 993.8058527059923
+    },
+    "final_shaft_speed_rad_s": {
+      "n": 8,
+      "minimum": 5636.613322466053,
+      "q05_ensemble": 5695.335726462236,
+      "median_ensemble": 6016.583387604289,
+      "q95_ensemble": 6464.946376270681,
+      "maximum": 6483.564941711671
+    },
+    "final_generator_output_kW": {
+      "n": 8,
+      "minimum": 83.64077113159661,
+      "q05_ensemble": 85.23173679433856,
+      "median_ensemble": 100.36455412027544,
+      "q95_ensemble": 113.96583750312985,
+      "maximum": 114.58127007735438
+    },
+    "final_radiator_temperature_K": {
+      "n": 8,
+      "minimum": 307.02467192178466,
+      "q05_ensemble": 307.0374406110645,
+      "median_ensemble": 307.1332688074167,
+      "q95_ensemble": 307.3859576859011,
+      "maximum": 307.4188762174734
+    },
+    "min_state_temperature_K": {
+      "n": 8,
+      "minimum": 306.83223542,
+      "q05_ensemble": 306.83223542,
+      "median_ensemble": 306.83223542,
+      "q95_ensemble": 306.83223542,
+      "maximum": 306.83223542
+    },
+    "max_state_temperature_K": {
+      "n": 8,
+      "minimum": 1057.4372625185536,
+      "q05_ensemble": 1057.438107018225,
+      "median_ensemble": 1057.7861367100286,
+      "q95_ensemble": 1058.7778232300197,
+      "maximum": 1058.9133133153223
+    },
+    "max_shaft_speed_rad_s": {
+      "n": 8,
+      "minimum": 5738.981411253529,
+      "q05_ensemble": 5761.8749841740955,
+      "median_ensemble": 6016.583387604289,
+      "q95_ensemble": 6464.946376270681,
+      "maximum": 6483.564941711671
+    },
+    "min_shaft_speed_rad_s": {
+      "n": 8,
+      "minimum": 5636.613322466053,
+      "q05_ensemble": 5662.252968890868,
+      "median_ensemble": 5928.603307407309,
+      "q95_ensemble": 6134.255859995389,
+      "maximum": 6140.142963854303
+    },
+    "max_generator_output_kW": {
+      "n": 8,
+      "minimum": 98.0,
+      "q05_ensemble": 98.0,
+      "median_ensemble": 100.40510575294802,
+      "q95_ensemble": 113.96583750312985,
+      "maximum": 114.58127007735438
+    },
+    "min_generator_output_kW": {
+      "n": 8,
+      "minimum": 83.64077113159661,
+      "q05_ensemble": 85.23173679433856,
+      "median_ensemble": 97.95944836732744,
+      "q95_ensemble": 98.0,
+      "maximum": 98.0
+    },
+    "shaft_speed_excursion_from_6000_rad_s": {
+      "n": 8,
+      "minimum": 95.64455005509262,
+      "q05_ensemble": 120.8328304208184,
+      "median_ensemble": 273.9791974646573,
+      "q95_ensemble": 464.94637627068056,
+      "maximum": 483.56494171167105
+    },
+    "generator_excursion_from_98kW_kW": {
+      "n": 8,
+      "minimum": 0.0811032653451349,
+      "q05_ensemble": 1.73629114953795,
+      "median_ensemble": 10.842190171877284,
+      "q95_ensemble": 15.965837503129844,
+      "maximum": 16.581270077354375
+    }
+  },
+  "rank_sensitivity_initial": {
+    "initial_fission_power_kW": {
+      "fission_power_multiplier": {
+        "spearman_rho": 1.0,
+        "p_value_descriptive_only": 0.0
+      },
+      "shaft_speed_reference_rad_s": {
+        "spearman_rho": 0.17421832082036257,
+        "p_value_descriptive_only": 0.04920767615704418
+      },
+      "generator_time_constant_s": {
+        "spearman_rho": 0.16745444973448084,
+        "p_value_descriptive_only": 0.05885041914086052
+      },
+      "compressor_inlet_pressure_MPa": {
+        "spearman_rho": 0.16500526460355244,
+        "p_value_descriptive_only": 0.06270351743845082
+      },
+      "G_block_radial_W_K": {
+        "spearman_rho": -0.1562614447903314,
+        "p_value_descriptive_only": 0.07817230435058142
+      },
+      "recuperator_UA_W_K": {
+        "spearman_rho": 0.14883377586522614,
+        "p_value_descriptive_only": 0.09360198980234326
+      },
+      "thermal_network_model_form_factor": {
+        "spearman_rho": 0.12637909723493865,
+        "p_value_descriptive_only": 0.15517251247823616
+      },
+      "compressor_isentropic_efficiency": {
+        "spearman_rho": 0.11849935909174143,
+        "p_value_descriptive_only": 0.1827896643031618
+      },
+      "shaft_mechanical_loss_fraction": {
+        "spearman_rho": -0.10822765976927301,
+        "p_value_descriptive_only": 0.22397732086626404
+      },
+      "G_block_coolant_W_K_each": {
+        "spearman_rho": 0.10800448635780992,
+        "p_value_descriptive_only": 0.22493961720500968
+      },
+      "mass_flow_kg_s": {
+        "spearman_rho": -0.10625343343709943,
+        "p_value_descriptive_only": 0.23259129366064163
+      },
+      "space_temperature_K": {
+        "spearman_rho": 0.1033807910639077,
+        "p_value_descriptive_only": 0.24553581590611034
+      },
+      "shaft_inertia_kg_m2": {
+        "spearman_rho": 0.08647683574436915,
+        "p_value_descriptive_only": 0.3317496082840227
+      },
+      "generator_efficiency": {
+        "spearman_rho": -0.08298617469327961,
+        "p_value_descriptive_only": 0.3517093845635646
+      },
+      "turbine_isentropic_efficiency": {
+        "spearman_rho": 0.06849707013367515,
+        "p_value_descriptive_only": 0.44233472110944033
+      },
+      "turbine_map_flow_scale": {
+        "spearman_rho": 0.04919543123969968,
+        "p_value_descriptive_only": 0.5813205114587573
+      },
+      "radiator_mass_kg": {
+        "spearman_rho": -0.048680415674784844,
+        "p_value_descriptive_only": 0.5852880394021935
+      },
+      "radiator_cp_J_kgK": {
+        "spearman_rho": 0.030631981322102177,
+        "p_value_descriptive_only": 0.7314162706120362
+      },
+      "component_map_model_form_factor": {
+        "spearman_rho": 0.026826588536898004,
+        "p_value_descriptive_only": 0.7637310016208114
+      },
+      "radiator_gas_UA_W_K": {
+        "spearman_rho": -0.015215848745650977,
+        "p_value_descriptive_only": 0.8646414627246735
+      },
+      "radiator_emissivity": {
+        "spearman_rho": -0.012703717267899652,
+        "p_value_descriptive_only": 0.8868256951293759
+      },
+      "compressor_map_flow_scale": {
+        "spearman_rho": -0.011696575718732833,
+        "p_value_descriptive_only": 0.8957452632546434
+      },
+      "recuperator_mass_kg": {
+        "spearman_rho": 0.006019959714338033,
+        "p_value_descriptive_only": 0.9462309877917443
+      },
+      "G_fuel_coolant_W_K": {
+        "spearman_rho": -0.005716672770554843,
+        "p_value_descriptive_only": 0.9489361286110208
+      },
+      "generator_load_W": {
+        "spearman_rho": 0.004926982237685405,
+        "p_value_descriptive_only": 0.9559823546753904
+      },
+      "radiator_area_m2": {
+        "spearman_rho": 0.0036394433253982787,
+        "p_value_descriptive_only": 0.9674778134465476
+      },
+      "recuperator_cp_J_kgK": {
+        "spearman_rho": 0.0018941127998535067,
+        "p_value_descriptive_only": 0.9830707668267349
+      },
+      "G_fuel_block_W_K": {
+        "spearman_rho": 0.0005493499359091741,
+        "p_value_descriptive_only": 0.9950896774933218
+      }
+    },
+    "initial_fuel_temperature_rate_K_s": {
+      "G_fuel_coolant_W_K": {
+        "spearman_rho": -0.9483153268632118,
+        "p_value_descriptive_only": 1.1584720357889564e-64
+      },
+      "recuperator_mass_kg": {
+        "spearman_rho": 0.16148599157663432,
+        "p_value_descriptive_only": 0.06859856621139633
+      },
+      "recuperator_UA_W_K": {
+        "spearman_rho": 0.1428481505218824,
+        "p_value_descriptive_only": 0.10771501021862236
+      },
+      "space_temperature_K": {
+        "spearman_rho": -0.13830456876030028,
+        "p_value_descriptive_only": 0.1194990438400025
+      },
+      "mass_flow_kg_s": {
+        "spearman_rho": -0.1335778703534151,
+        "p_value_descriptive_only": 0.13279240697000508
+      },
+      "radiator_gas_UA_W_K": {
+        "spearman_rho": -0.12097715619849846,
+        "p_value_descriptive_only": 0.17374281121039478
+      },
+      "compressor_isentropic_efficiency": {
+        "spearman_rho": -0.12020463285112616,
+        "p_value_descriptive_only": 0.176527234640818
+      },
+      "fission_power_multiplier": {
+        "spearman_rho": 0.11801867789782089,
+        "p_value_descriptive_only": 0.18458396066820346
+      },
+      "shaft_mechanical_loss_fraction": {
+        "spearman_rho": -0.10315189525727887,
+        "p_value_descriptive_only": 0.2465883098208359
+      },
+      "shaft_inertia_kg_m2": {
+        "spearman_rho": 0.0995124519318806,
+        "p_value_descriptive_only": 0.26374339342231257
+      },
+      "G_block_coolant_W_K_each": {
+        "spearman_rho": 0.08232809924922174,
+        "p_value_descriptive_only": 0.35555479067950246
+      },
+      "shaft_speed_reference_rad_s": {
+        "spearman_rho": 0.08167002380516389,
+        "p_value_descriptive_only": 0.3594262949024167
+      },
+      "component_map_model_form_factor": {
+        "spearman_rho": -0.07013939754623695,
+        "p_value_descriptive_only": 0.4314447203453679
+      },
+      "radiator_emissivity": {
+        "spearman_rho": -0.06853140450466948,
+        "p_value_descriptive_only": 0.44210547715871895
+      },
+      "radiator_area_m2": {
+        "spearman_rho": 0.06477179088079106,
+        "p_value_descriptive_only": 0.46760356993271446
+      },
+      "radiator_cp_J_kgK": {
+        "spearman_rho": -0.06326107855704083,
+        "p_value_descriptive_only": 0.47807171013689187
+      },
+      "radiator_mass_kg": {
+        "spearman_rho": 0.06116095953122139,
+        "p_value_descriptive_only": 0.4928318290069577
+      },
+      "generator_time_constant_s": {
+        "spearman_rho": 0.060897729353598246,
+        "p_value_descriptive_only": 0.4946987372872926
+      },
+      "compressor_map_flow_scale": {
+        "spearman_rho": 0.05962735762680828,
+        "p_value_descriptive_only": 0.5037608562633751
+      },
+      "compressor_inlet_pressure_MPa": {
+        "spearman_rho": 0.054997939937740346,
+        "p_value_descriptive_only": 0.53750277983998
+      },
+      "G_fuel_block_W_K": {
+        "spearman_rho": -0.052182521516205824,
+        "p_value_descriptive_only": 0.5585577148509429
+      },
+      "turbine_map_flow_scale": {
+        "spearman_rho": 0.04887497711041933,
+        "p_value_descriptive_only": 0.5837877351228248
+      },
+      "turbine_isentropic_efficiency": {
+        "spearman_rho": -0.04238005859732649,
+        "p_value_descriptive_only": 0.6347972550129404
+      },
+      "thermal_network_model_form_factor": {
+        "spearman_rho": -0.041367194652993954,
+        "p_value_descriptive_only": 0.6429173103849288
+      },
+      "generator_load_W": {
+        "spearman_rho": 0.015770921076725876,
+        "p_value_descriptive_only": 0.8597532705997485
+      },
+      "generator_efficiency": {
+        "spearman_rho": -0.008715207837392418,
+        "p_value_descriptive_only": 0.922221407106875
+      },
+      "recuperator_cp_J_kgK": {
+        "spearman_rho": -0.004566471342245009,
+        "p_value_descriptive_only": 0.9592002733040569
+      },
+      "G_block_radial_W_K": {
+        "spearman_rho": 0.0034219923091008972,
+        "p_value_descriptive_only": 0.9694199927398226
+      }
+    },
+    "initial_coolant_temperature_rate_K_s": {
+      "G_fuel_coolant_W_K": {
+        "spearman_rho": 0.9222898736495146,
+        "p_value_descriptive_only": 7.347014222140808e-54
+      },
+      "shaft_inertia_kg_m2": {
+        "spearman_rho": -0.14982947262406152,
+        "p_value_descriptive_only": 0.0914033972306137
+      },
+      "compressor_isentropic_efficiency": {
+        "spearman_rho": 0.14641892510529209,
+        "p_value_descriptive_only": 0.09910841301481982
+      },
+      "component_map_model_form_factor": {
+        "spearman_rho": 0.14227018861014465,
+        "p_value_descriptive_only": 0.10916145341215379
+      },
+      "space_temperature_K": {
+        "spearman_rho": 0.14043329976194835,
+        "p_value_descriptive_only": 0.11385948082962954
+      },
+      "shaft_speed_reference_rad_s": {
+        "spearman_rho": -0.139477659769273,
+        "p_value_descriptive_only": 0.11636505945654595
+      },
+      "mass_flow_kg_s": {
+        "spearman_rho": 0.10148667826405419,
+        "p_value_descriptive_only": 0.2543392242815978
+      },
+      "G_block_coolant_W_K_each": {
+        "spearman_rho": -0.09895165720563999,
+        "p_value_descriptive_only": 0.2664573992572602
+      },
+      "radiator_cp_J_kgK": {
+        "spearman_rho": 0.09772706464017579,
+        "p_value_descriptive_only": 0.2724497162360775
+      },
+      "recuperator_mass_kg": {
+        "spearman_rho": -0.09769273026918146,
+        "p_value_descriptive_only": 0.2726190278315923
+      },
+      "turbine_isentropic_efficiency": {
+        "spearman_rho": 0.09473997436366965,
+        "p_value_descriptive_only": 0.2874462842264555
+      },
+      "radiator_gas_UA_W_K": {
+        "spearman_rho": 0.07186183849111884,
+        "p_value_descriptive_only": 0.42019026408717197
+      },
+      "shaft_mechanical_loss_fraction": {
+        "spearman_rho": 0.07138115729719831,
+        "p_value_descriptive_only": 0.4233137757364037
+      },
+      "compressor_inlet_pressure_MPa": {
+        "spearman_rho": -0.06728392235854239,
+        "p_value_descriptive_only": 0.4504776881739697
+      },
+      "radiator_mass_kg": {
+        "spearman_rho": -0.0543741988646768,
+        "p_value_descriptive_only": 0.5421332173903792
+      },
+      "radiator_area_m2": {
+        "spearman_rho": -0.04476057498626625,
+        "p_value_descriptive_only": 0.6158842563384098
+      },
+      "radiator_emissivity": {
+        "spearman_rho": 0.04276345907342977,
+        "p_value_descriptive_only": 0.6317347850716041
+      },
+      "G_fuel_block_W_K": {
+        "spearman_rho": -0.03771058414209851,
+        "p_value_descriptive_only": 0.6725786420728013
+      },
+      "thermal_network_model_form_factor": {
+        "spearman_rho": 0.023959668558872,
+        "p_value_descriptive_only": 0.7883513543250502
+      },
+      "recuperator_cp_J_kgK": {
+        "spearman_rho": -0.02344465299395715,
+        "p_value_descriptive_only": 0.7927971779484627
+      },
+      "generator_time_constant_s": {
+        "spearman_rho": -0.01868934261124336,
+        "p_value_descriptive_only": 0.8341439380666188
+      },
+      "compressor_map_flow_scale": {
+        "spearman_rho": -0.018134270280168466,
+        "p_value_descriptive_only": 0.8390022249915865
+      },
+      "generator_load_W": {
+        "spearman_rho": -0.012017029848013184,
+        "p_value_descriptive_only": 0.89290575175195
+      },
+      "generator_efficiency": {
+        "spearman_rho": -0.007187328328145027,
+        "p_value_descriptive_only": 0.9358247345696943
+      },
+      "recuperator_UA_W_K": {
+        "spearman_rho": 0.006603644021241531,
+        "p_value_descriptive_only": 0.9410266177109534
+      },
+      "fission_power_multiplier": {
+        "spearman_rho": 0.0049670390038454495,
+        "p_value_descriptive_only": 0.9556248509619818
+      },
+      "turbine_map_flow_scale": {
+        "spearman_rho": -0.004623695293902216,
+        "p_value_descriptive_only": 0.9586894473706941
+      },
+      "G_block_radial_W_K": {
+        "spearman_rho": -0.004240294817798938,
+        "p_value_descriptive_only": 0.9621122910080058
+      }
+    },
+    "initial_compressor_power_kW": {
+      "shaft_speed_reference_rad_s": {
+        "spearman_rho": 0.6982409357260574,
+        "p_value_descriptive_only": 5.1516614215527274e-20
+      },
+      "radiator_gas_UA_W_K": {
+        "spearman_rho": 0.5128296099615455,
+        "p_value_descriptive_only": 6.06097823744898e-10
+      },
+      "compressor_isentropic_efficiency": {
+        "spearman_rho": -0.4182727522431789,
+        "p_value_descriptive_only": 8.971431640050213e-07
+      },
+      "compressor_map_flow_scale": {
+        "spearman_rho": -0.22712758652261492,
+        "p_value_descriptive_only": 0.009930638891747522
+      },
+      "component_map_model_form_factor": {
+        "spearman_rho": -0.21905900933894892,
+        "p_value_descriptive_only": 0.01298030763680802
+      },
+      "radiator_emissivity": {
+        "spearman_rho": 0.18428401391686502,
+        "p_value_descriptive_only": 0.03731029225442913
+      },
+      "G_fuel_block_W_K": {
+        "spearman_rho": -0.16612685405603367,
+        "p_value_descriptive_only": 0.060914174665609964
+      },
+      "generator_load_W": {
+        "spearman_rho": 0.12319172312763231,
+        "p_value_descriptive_only": 0.16594063651861488
+      },
+      "space_temperature_K": {
+        "spearman_rho": 0.12215596960263687,
+        "p_value_descriptive_only": 0.16955666998579694
+      },
+      "generator_time_constant_s": {
+        "spearman_rho": 0.07396195751693829,
+        "p_value_descriptive_only": 0.40670130719999686
+      },
+      "generator_efficiency": {
+        "spearman_rho": -0.06864585240798389,
+        "p_value_descriptive_only": 0.441341816013741
+      },
+      "fission_power_multiplier": {
+        "spearman_rho": 0.06627678080937557,
+        "p_value_descriptive_only": 0.457301135054664
+      },
+      "G_block_coolant_W_K_each": {
+        "spearman_rho": -0.06073177989379234,
+        "p_value_descriptive_only": 0.4958776179645157
+      },
+      "compressor_inlet_pressure_MPa": {
+        "spearman_rho": 0.05910661966672769,
+        "p_value_descriptive_only": 0.5075003683984581
+      },
+      "shaft_mechanical_loss_fraction": {
+        "spearman_rho": -0.05896355978758469,
+        "p_value_descriptive_only": 0.5085302225895717
+      },
+      "recuperator_mass_kg": {
+        "spearman_rho": -0.05111815601538179,
+        "p_value_descriptive_only": 0.5666193661079815
+      },
+      "shaft_inertia_kg_m2": {
+        "spearman_rho": 0.04920687603003113,
+        "p_value_descriptive_only": 0.5812324855266228
+      },
+      "mass_flow_kg_s": {
+        "spearman_rho": -0.040531724958798754,
+        "p_value_descriptive_only": 0.6496471340446244
+      },
+      "radiator_mass_kg": {
+        "spearman_rho": -0.03835721479582494,
+        "p_value_descriptive_only": 0.6672949190459679
+      },
+      "G_fuel_coolant_W_K": {
+        "spearman_rho": 0.03735579564182384,
+        "p_value_descriptive_only": 0.6754844981400249
+      },
+      "recuperator_cp_J_kgK": {
+        "spearman_rho": 0.03452321003479216,
+        "p_value_descriptive_only": 0.6988529415834642
+      },
+      "recuperator_UA_W_K": {
+        "spearman_rho": 0.03256042849295001,
+        "p_value_descriptive_only": 0.7152142341190871
+      },
+      "turbine_map_flow_scale": {
+        "spearman_rho": 0.030099798571690168,
+        "p_value_descriptive_only": 0.7359087290016457
+      },
+      "radiator_area_m2": {
+        "spearman_rho": -0.025024034059696026,
+        "p_value_descriptive_only": 0.779185024148772
+      },
+      "G_block_radial_W_K": {
+        "spearman_rho": 0.022139946896172862,
+        "p_value_descriptive_only": 0.8040894474104013
+      },
+      "turbine_isentropic_efficiency": {
+        "spearman_rho": -0.019021241530855153,
+        "p_value_descriptive_only": 0.8312419563650616
+      },
+      "thermal_network_model_form_factor": {
+        "spearman_rho": -0.016669337117744,
+        "p_value_descriptive_only": 0.8518527745387893
+      },
+      "radiator_cp_J_kgK": {
+        "spearman_rho": 0.011307452847463834,
+        "p_value_descriptive_only": 0.8991950129931531
+      }
+    },
+    "initial_turbine_power_kW": {
+      "radiator_gas_UA_W_K": {
+        "spearman_rho": 0.7924716169199779,
+        "p_value_descriptive_only": 7.821656790785996e-29
+      },
+      "shaft_speed_reference_rad_s": {
+        "spearman_rho": 0.5127666636147226,
+        "p_value_descriptive_only": 6.095224234975986e-10
+      },
+      "compressor_map_flow_scale": {
+        "spearman_rho": -0.2614562351217726,
+        "p_value_descriptive_only": 0.002872556702677498
+      },
+      "radiator_emissivity": {
+        "spearman_rho": 0.2011135780992492,
+        "p_value_descriptive_only": 0.02282625609361591
+      },
+      "generator_time_constant_s": {
+        "spearman_rho": 0.16601812854788497,
+        "p_value_descriptive_only": 0.06108578122035516
+      },
+      "turbine_isentropic_efficiency": {
+        "spearman_rho": 0.14663637612158945,
+        "p_value_descriptive_only": 0.09860234072480582
+      },
+      "G_fuel_coolant_W_K": {
+        "spearman_rho": 0.1314033601904413,
+        "p_value_descriptive_only": 0.13927551153222473
+      },
+      "G_fuel_block_W_K": {
+        "spearman_rho": -0.13094556857718365,
+        "p_value_descriptive_only": 0.1406705510969321
+      },
+      "generator_load_W": {
+        "spearman_rho": 0.12377540743453577,
+        "p_value_descriptive_only": 0.16392828813426807
+      },
+      "generator_efficiency": {
+        "spearman_rho": -0.11052234023072699,
+        "p_value_descriptive_only": 0.21425133869520707
+      },
+      "compressor_inlet_pressure_MPa": {
+        "spearman_rho": 0.09443096502472073,
+        "p_value_descriptive_only": 0.2890284714271663
+      },
+      "space_temperature_K": {
+        "spearman_rho": 0.09395600622596594,
+        "p_value_descriptive_only": 0.2914716355071503
+      },
+      "recuperator_mass_kg": {
+        "spearman_rho": -0.09373855520966856,
+        "p_value_descriptive_only": 0.2925947567745087
+      },
+      "fission_power_multiplier": {
+        "spearman_rho": 0.08184169566013551,
+        "p_value_descriptive_only": 0.35841382318812975
+      },
+      "radiator_mass_kg": {
+        "spearman_rho": 0.06386193004944149,
+        "p_value_descriptive_only": 0.47389315426915773
+      },
+      "recuperator_cp_J_kgK": {
+        "spearman_rho": 0.061315464200695835,
+        "p_value_descriptive_only": 0.49173777501352
+      },
+      "recuperator_UA_W_K": {
+        "spearman_rho": 0.05994781175608863,
+        "p_value_descriptive_only": 0.5014667815546734
+      },
+      "radiator_cp_J_kgK": {
+        "spearman_rho": 0.0562110877128731,
+        "p_value_descriptive_only": 0.5285533770706142
+      },
+      "compressor_isentropic_efficiency": {
+        "spearman_rho": -0.05550723310748947,
+        "p_value_descriptive_only": 0.5337365777331138
+      },
+      "shaft_inertia_kg_m2": {
+        "spearman_rho": 0.04694652993957151,
+        "p_value_descriptive_only": 0.5987358598636104
+      },
+      "component_map_model_form_factor": {
+        "spearman_rho": -0.04674624610877128,
+        "p_value_descriptive_only": 0.6002981172921604
+      },
+      "G_block_radial_W_K": {
+        "spearman_rho": -0.04283785021058414,
+        "p_value_descriptive_only": 0.6311412949496381
+      },
+      "thermal_network_model_form_factor": {
+        "spearman_rho": -0.038431605932979306,
+        "p_value_descriptive_only": 0.6666880950789048
+      },
+      "turbine_map_flow_scale": {
+        "spearman_rho": 0.02560771836659952,
+        "p_value_descriptive_only": 0.7741710907457572
+      },
+      "shaft_mechanical_loss_fraction": {
+        "spearman_rho": -0.02510414759201611,
+        "p_value_descriptive_only": 0.7784962943214067
+      },
+      "G_block_coolant_W_K_each": {
+        "spearman_rho": -0.007925517304522981,
+        "p_value_descriptive_only": 0.9292497843596693
+      },
+      "mass_flow_kg_s": {
+        "spearman_rho": -0.002557910639077092,
+        "p_value_descriptive_only": 0.9771392595085909
+      },
+      "radiator_area_m2": {
+        "spearman_rho": 0.0012360373557956418,
+        "p_value_descriptive_only": 0.9889520542856067
+      }
+    },
+    "initial_radiator_rejection_kW": {
+      "radiator_area_m2": {
+        "spearman_rho": 0.8065658762131477,
+        "p_value_descriptive_only": 1.4990750551191355e-30
+      },
+      "space_temperature_K": {
+        "spearman_rho": -0.5790377220289324,
+        "p_value_descriptive_only": 8.086235516868505e-13
+      },
+      "radiator_emissivity": {
+        "spearman_rho": 0.27868636696575716,
+        "p_value_descriptive_only": 0.0014455411995332615
+      },
+      "recuperator_cp_J_kgK": {
+        "spearman_rho": -0.18329976194836112,
+        "p_value_descriptive_only": 0.03835526701585418
+      },
+      "generator_efficiency": {
+        "spearman_rho": 0.16949734480864312,
+        "p_value_descriptive_only": 0.055787047668123015
+      },
+      "radiator_mass_kg": {
+        "spearman_rho": 0.14641892510529209,
+        "p_value_descriptive_only": 0.09910841301481982
+      },
+      "G_fuel_coolant_W_K": {
+        "spearman_rho": -0.14134888298846365,
+        "p_value_descriptive_only": 0.11149849266329923
+      },
+      "shaft_speed_reference_rad_s": {
+        "spearman_rho": -0.11495719648416039,
+        "p_value_descriptive_only": 0.1963149296971115
+      },
+      "shaft_mechanical_loss_fraction": {
+        "spearman_rho": 0.11150086980406516,
+        "p_value_descriptive_only": 0.21019672638961484
+      },
+      "compressor_inlet_pressure_MPa": {
+        "spearman_rho": 0.1092805804797656,
+        "p_value_descriptive_only": 0.21947648734710212
+      },
+      "generator_time_constant_s": {
+        "spearman_rho": 0.10369552279802233,
+        "p_value_descriptive_only": 0.2440937258533436
+      },
+      "component_map_model_form_factor": {
+        "spearman_rho": -0.10249954220838674,
+        "p_value_descriptive_only": 0.24960503746930937
+      },
+      "radiator_cp_J_kgK": {
+        "spearman_rho": -0.06604216260758103,
+        "p_value_descriptive_only": 0.45889888323142985
+      },
+      "G_block_coolant_W_K_each": {
+        "spearman_rho": 0.06398210034792162,
+        "p_value_descriptive_only": 0.473059829970294
+      },
+      "fission_power_multiplier": {
+        "spearman_rho": -0.06212804431422816,
+        "p_value_descriptive_only": 0.4860051232589186
+      },
+      "thermal_network_model_form_factor": {
+        "spearman_rho": 0.056892052737593846,
+        "p_value_descriptive_only": 0.5235629524704284
+      },
+      "turbine_map_flow_scale": {
+        "spearman_rho": 0.05383629371909906,
+        "p_value_descriptive_only": 0.5461421615204187
+      },
+      "recuperator_UA_W_K": {
+        "spearman_rho": 0.048554522981138985,
+        "p_value_descriptive_only": 0.5862597665567946
+      },
+      "shaft_inertia_kg_m2": {
+        "spearman_rho": -0.03975920161142647,
+        "p_value_descriptive_only": 0.6558951661426675
+      },
+      "G_fuel_block_W_K": {
+        "spearman_rho": -0.03713834462552646,
+        "p_value_descriptive_only": 0.6772678747889905
+      },
+      "compressor_map_flow_scale": {
+        "spearman_rho": -0.03632576451199414,
+        "p_value_descriptive_only": 0.6839478366000041
+      },
+      "G_block_radial_W_K": {
+        "spearman_rho": -0.03539873649514741,
+        "p_value_descriptive_only": 0.691598563585691
+      },
+      "turbine_isentropic_efficiency": {
+        "spearman_rho": 0.021579152169932246,
+        "p_value_descriptive_only": 0.8089557307050488
+      },
+      "recuperator_mass_kg": {
+        "spearman_rho": 0.018225828602819995,
+        "p_value_descriptive_only": 0.8382004352860648
+      },
+      "radiator_gas_UA_W_K": {
+        "spearman_rho": 0.017928264054202527,
+        "p_value_descriptive_only": 0.8408068544237358
+      },
+      "generator_load_W": {
+        "spearman_rho": 0.011616462186412744,
+        "p_value_descriptive_only": 0.8964553488058288
+      },
+      "mass_flow_kg_s": {
+        "spearman_rho": 0.006185909174143928,
+        "p_value_descriptive_only": 0.9447510736497999
+      },
+      "compressor_isentropic_efficiency": {
+        "spearman_rho": -0.00020600622596594027,
+        "p_value_descriptive_only": 0.9981586191905545
+      }
+    },
+    "initial_generator_power_rate_kW_s": {
+      "generator_load_W": {
+        "spearman_rho": 0.9451336751510712,
+        "p_value_descriptive_only": 4.5194000492054804e-63
+      },
+      "component_map_model_form_factor": {
+        "spearman_rho": -0.19595197765976924,
+        "p_value_descriptive_only": 0.026641387506461337
+      },
+      "G_block_radial_W_K": {
+        "spearman_rho": 0.18356871452114998,
+        "p_value_descriptive_only": 0.038067309612630565
+      },
+      "shaft_inertia_kg_m2": {
+        "spearman_rho": 0.1303161051089544,
+        "p_value_descriptive_only": 0.14260603147059886
+      },
+      "radiator_cp_J_kgK": {
+        "spearman_rho": 0.12907434535799303,
+        "p_value_descriptive_only": 0.14648333619373594
+      },
+      "compressor_inlet_pressure_MPa": {
+        "spearman_rho": 0.12045641823841786,
+        "p_value_descriptive_only": 0.17561613237326718
+      },
+      "G_block_coolant_W_K_each": {
+        "spearman_rho": -0.11738349203442593,
+        "p_value_descriptive_only": 0.1869747043853749
+      },
+      "compressor_map_flow_scale": {
+        "spearman_rho": -0.11583272294451565,
+        "p_value_descriptive_only": 0.1929063342651576
+      },
+      "shaft_speed_reference_rad_s": {
+        "spearman_rho": 0.11507736678264054,
+        "p_value_descriptive_only": 0.19584451931203525
+      },
+      "thermal_network_model_form_factor": {
+        "spearman_rho": -0.11342931697491303,
+        "p_value_descriptive_only": 0.20236729988950725
+      },
+      "G_fuel_block_W_K": {
+        "spearman_rho": -0.0857958707196484,
+        "p_value_descriptive_only": 0.33558548774072305
+      },
+      "radiator_gas_UA_W_K": {
+        "spearman_rho": 0.0841764328877495,
+        "p_value_descriptive_only": 0.34482061123147156
+      },
+      "space_temperature_K": {
+        "spearman_rho": 0.058940670206921814,
+        "p_value_descriptive_only": 0.5086950996654889
+      },
+      "mass_flow_kg_s": {
+        "spearman_rho": 0.05381340413843619,
+        "p_value_descriptive_only": 0.5463130763776449
+      },
+      "turbine_isentropic_efficiency": {
+        "spearman_rho": 0.05130127266068485,
+        "p_value_descriptive_only": 0.5652284968352724
+      },
+      "recuperator_UA_W_K": {
+        "spearman_rho": 0.0503399102728438,
+        "p_value_descriptive_only": 0.5725485809172346
+      },
+      "recuperator_cp_J_kgK": {
+        "spearman_rho": 0.035993865592382344,
+        "p_value_descriptive_only": 0.6866833528019868
+      },
+      "fission_power_multiplier": {
+        "spearman_rho": -0.03496955685771837,
+        "p_value_descriptive_only": 0.6951511863199376
+      },
+      "generator_time_constant_s": {
+        "spearman_rho": 0.030683482878593665,
+        "p_value_descriptive_only": 0.7309819962413769
+      },
+      "compressor_isentropic_efficiency": {
+        "spearman_rho": -0.030111243362021606,
+        "p_value_descriptive_only": 0.7358120224242469
+      },
+      "G_fuel_coolant_W_K": {
+        "spearman_rho": -0.02580227980223402,
+        "p_value_descriptive_only": 0.7725018345079869
+      },
+      "radiator_mass_kg": {
+        "spearman_rho": -0.024148507599340778,
+        "p_value_descriptive_only": 0.7867229159080396
+      },
+      "turbine_map_flow_scale": {
+        "spearman_rho": 0.0219568302508698,
+        "p_value_descriptive_only": 0.805677623002128
+      },
+      "radiator_area_m2": {
+        "spearman_rho": 0.018031267167185498,
+        "p_value_descriptive_only": 0.8399044357713008
+      },
+      "generator_efficiency": {
+        "spearman_rho": -0.016469053286943782,
+        "p_value_descriptive_only": 0.8536127886427901
+      },
+      "shaft_mechanical_loss_fraction": {
+        "spearman_rho": 0.014403268632118656,
+        "p_value_descriptive_only": 0.8718065617811637
+      },
+      "radiator_emissivity": {
+        "spearman_rho": 0.009258835378135873,
+        "p_value_descriptive_only": 0.9173864835445876
+      },
+      "recuperator_mass_kg": {
+        "spearman_rho": -0.0022260117194652994,
+        "p_value_descriptive_only": 0.9801048773170097
+      }
+    },
+    "initial_shaft_acceleration_rad_s2": {
+      "radiator_gas_UA_W_K": {
+        "spearman_rho": 0.8191322559970701,
+        "p_value_descriptive_only": 3.31963728800067e-32
+      },
+      "compressor_isentropic_efficiency": {
+        "spearman_rho": 0.2868178904962461,
+        "p_value_descriptive_only": 0.001029317597608371
+      },
+      "turbine_isentropic_efficiency": {
+        "spearman_rho": 0.27478941585790145,
+        "p_value_descriptive_only": 0.0016949820398944682
+      },
+      "compressor_map_flow_scale": {
+        "spearman_rho": -0.2184867698223768,
+        "p_value_descriptive_only": 0.013224792008632929
+      },
+      "component_map_model_form_factor": {
+        "spearman_rho": 0.1902295824940487,
+        "p_value_descriptive_only": 0.031494407194530866
+      },
+      "radiator_emissivity": {
+        "spearman_rho": 0.18612662516022704,
+        "p_value_descriptive_only": 0.0354183240427126
+      },
+      "generator_time_constant_s": {
+        "spearman_rho": 0.1563415583226515,
+        "p_value_descriptive_only": 0.07801778309159287
+      },
+      "shaft_speed_reference_rad_s": {
+        "spearman_rho": 0.15433872001464932,
+        "p_value_descriptive_only": 0.08195522976838414
+      },
+      "radiator_mass_kg": {
+        "spearman_rho": 0.15087094854422267,
+        "p_value_descriptive_only": 0.08914781167975797
+      },
+      "G_fuel_coolant_W_K": {
+        "spearman_rho": 0.1428195385460538,
+        "p_value_descriptive_only": 0.10778626175169753
+      },
+      "G_block_radial_W_K": {
+        "spearman_rho": -0.13030466031862295,
+        "p_value_descriptive_only": 0.1426414080328787
+      },
+      "compressor_inlet_pressure_MPa": {
+        "spearman_rho": 0.12147500457791613,
+        "p_value_descriptive_only": 0.17196566589413473
+      },
+      "recuperator_UA_W_K": {
+        "spearman_rho": 0.11233633949826038,
+        "p_value_descriptive_only": 0.20677856243277926
+      },
+      "G_fuel_block_W_K": {
+        "spearman_rho": -0.09197605749862663,
+        "p_value_descriptive_only": 0.30180380611725616
+      },
+      "radiator_cp_J_kgK": {
+        "spearman_rho": 0.08037104010254531,
+        "p_value_descriptive_only": 0.36714476414121006
+      },
+      "generator_load_W": {
+        "spearman_rho": 0.06102934444240982,
+        "p_value_descriptive_only": 0.4937648165419666
+      },
+      "mass_flow_kg_s": {
+        "spearman_rho": 0.056703213697125054,
+        "p_value_descriptive_only": 0.5249444548648655
+      },
+      "fission_power_multiplier": {
+        "spearman_rho": 0.05245147408899469,
+        "p_value_descriptive_only": 0.5565293821487364
+      },
+      "G_block_coolant_W_K_each": {
+        "spearman_rho": 0.05140999816883355,
+        "p_value_descriptive_only": 0.5644034361074399
+      },
+      "recuperator_cp_J_kgK": {
+        "spearman_rho": 0.0493384911188427,
+        "p_value_descriptive_only": 0.5802206304359402
+      },
+      "shaft_mechanical_loss_fraction": {
+        "spearman_rho": -0.04351881523530489,
+        "p_value_descriptive_only": 0.6257195344368732
+      },
+      "shaft_inertia_kg_m2": {
+        "spearman_rho": -0.04134430507233107,
+        "p_value_descriptive_only": 0.6431013071259375
+      },
+      "space_temperature_K": {
+        "spearman_rho": 0.04071484160410181,
+        "p_value_descriptive_only": 0.648169660823306
+      },
+      "radiator_area_m2": {
+        "spearman_rho": 0.025710721479582494,
+        "p_value_descriptive_only": 0.7732872378104223
+      },
+      "recuperator_mass_kg": {
+        "spearman_rho": 0.011839635597875847,
+        "p_value_descriptive_only": 0.8944774589379507
+      },
+      "generator_efficiency": {
+        "spearman_rho": 0.00872093023255814,
+        "p_value_descriptive_only": 0.922170498068688
+      },
+      "thermal_network_model_form_factor": {
+        "spearman_rho": 0.007084325215162058,
+        "p_value_descriptive_only": 0.936742523581209
+      },
+      "turbine_map_flow_scale": {
+        "spearman_rho": 0.006374748214612708,
+        "p_value_descriptive_only": 0.9430672628433235
+      }
+    },
+    "initial_radiator_temperature_rate_K_s": {
+      "radiator_area_m2": {
+        "spearman_rho": -0.49236060245376306,
+        "p_value_descriptive_only": 3.5695306889364064e-09
+      },
+      "radiator_gas_UA_W_K": {
+        "spearman_rho": 0.45521653543307083,
+        "p_value_descriptive_only": 6.71552522158271e-08
+      },
+      "radiator_mass_kg": {
+        "spearman_rho": -0.37212163523164254,
+        "p_value_descriptive_only": 1.5242760203145548e-05
+      },
+      "radiator_cp_J_kgK": {
+        "spearman_rho": -0.3211751510712324,
+        "p_value_descriptive_only": 0.0002186223178015092
+      },
+      "space_temperature_K": {
+        "spearman_rho": 0.3205456876030031,
+        "p_value_descriptive_only": 0.00022530325074550023
+      },
+      "recuperator_cp_J_kgK": {
+        "spearman_rho": 0.25957928950741627,
+        "p_value_descriptive_only": 0.0030875072773689292
+      },
+      "shaft_speed_reference_rad_s": {
+        "spearman_rho": 0.21092176341329427,
+        "p_value_descriptive_only": 0.01685529505474358
+      },
+      "turbine_map_flow_scale": {
+        "spearman_rho": -0.138945477018861,
+        "p_value_descriptive_only": 0.1177788187239547
+      },
+      "generator_time_constant_s": {
+        "spearman_rho": 0.1324848928767625,
+        "p_value_descriptive_only": 0.1360215534173471
+      },
+      "G_fuel_coolant_W_K": {
+        "spearman_rho": 0.1269170023805164,
+        "p_value_descriptive_only": 0.15340818602752368
+      },
+      "recuperator_UA_W_K": {
+        "spearman_rho": -0.11427050906427394,
+        "p_value_descriptive_only": 0.19901868426949934
+      },
+      "G_fuel_block_W_K": {
+        "spearman_rho": 0.09468275041201243,
+        "p_value_descriptive_only": 0.2877388453421809
+      },
+      "turbine_isentropic_efficiency": {
+        "spearman_rho": -0.08980726973081853,
+        "p_value_descriptive_only": 0.3133945468727721
+      },
+      "compressor_isentropic_efficiency": {
+        "spearman_rho": -0.07726950192272478,
+        "p_value_descriptive_only": 0.3859825915083722
+      },
+      "component_map_model_form_factor": {
+        "spearman_rho": 0.07217084783006775,
+        "p_value_descriptive_only": 0.41818937651954424
+      },
+      "shaft_inertia_kg_m2": {
+        "spearman_rho": 0.06402215711408166,
+        "p_value_descriptive_only": 0.4727822323625537
+      },
+      "G_block_coolant_W_K_each": {
+        "spearman_rho": -0.0631695202343893,
+        "p_value_descriptive_only": 0.47871018511135704
+      },
+      "thermal_network_model_form_factor": {
+        "spearman_rho": -0.04702092107672587,
+        "p_value_descriptive_only": 0.5981560571874333
+      },
+      "recuperator_mass_kg": {
+        "spearman_rho": -0.04465757187328328,
+        "p_value_descriptive_only": 0.616697530892679
+      },
+      "compressor_inlet_pressure_MPa": {
+        "spearman_rho": -0.04131569309650247,
+        "p_value_descriptive_only": 0.643331333468089
+      },
+      "compressor_map_flow_scale": {
+        "spearman_rho": -0.03675494414942318,
+        "p_value_descriptive_only": 0.6804166024567397
+      },
+      "radiator_emissivity": {
+        "spearman_rho": 0.03460904596227797,
+        "p_value_descriptive_only": 0.6981405126540158
+      },
+      "mass_flow_kg_s": {
+        "spearman_rho": 0.03330433986449368,
+        "p_value_descriptive_only": 0.7089974574820063
+      },
+      "generator_efficiency": {
+        "spearman_rho": -0.031982466581212225,
+        "p_value_descriptive_only": 0.7200571323962687
+      },
+      "generator_load_W": {
+        "spearman_rho": -0.02790239882805347,
+        "p_value_descriptive_only": 0.7545513409371423
+      },
+      "shaft_mechanical_loss_fraction": {
+        "spearman_rho": -0.023828053470060426,
+        "p_value_descriptive_only": 0.7894868677033127
+      },
+      "G_block_radial_W_K": {
+        "spearman_rho": 0.012709439663065371,
+        "p_value_descriptive_only": 0.8867750551284124
+      },
+      "fission_power_multiplier": {
+        "spearman_rho": -0.00507576451199414,
+        "p_value_descriptive_only": 0.9546545284054128
+      }
+    },
+    "initial_cycle_mass_flow_kg_s": {
+      "radiator_gas_UA_W_K": {
+        "spearman_rho": 0.7345667002380515,
+        "p_value_descriptive_only": 5.757535089957475e-23
+      },
+      "shaft_speed_reference_rad_s": {
+        "spearman_rho": 0.47650956784471704,
+        "p_value_descriptive_only": 1.3034063622069632e-08
+      },
+      "component_map_model_form_factor": {
+        "spearman_rho": -0.29562465665629,
+        "p_value_descriptive_only": 0.000704424624398417
+      },
+      "compressor_map_flow_scale": {
+        "spearman_rho": -0.2824002014283098,
+        "p_value_descriptive_only": 0.0012394134250449502
+      },
+      "G_fuel_block_W_K": {
+        "spearman_rho": -0.17923113898553378,
+        "p_value_descriptive_only": 0.04293932657037638
+      },
+      "radiator_emissivity": {
+        "spearman_rho": 0.17271905328694376,
+        "p_value_descriptive_only": 0.051223571130975865
+      },
+      "turbine_map_flow_scale": {
+        "spearman_rho": -0.1727018861014466,
+        "p_value_descriptive_only": 0.051247043625633835
+      },
+      "compressor_inlet_pressure_MPa": {
+        "spearman_rho": 0.1561355520966856,
+        "p_value_descriptive_only": 0.07841562072258101
+      },
+      "generator_load_W": {
+        "spearman_rho": 0.14526872367698224,
+        "p_value_descriptive_only": 0.1018194210494574
+      },
+      "generator_efficiency": {
+        "spearman_rho": -0.12342061893426114,
+        "p_value_descriptive_only": 0.1651493032262234
+      },
+      "shaft_inertia_kg_m2": {
+        "spearman_rho": 0.11595289324299578,
+        "p_value_descriptive_only": 0.19244186205724917
+      },
+      "recuperator_mass_kg": {
+        "spearman_rho": -0.10842794360007325,
+        "p_value_descriptive_only": 0.22311620086100634
+      },
+      "recuperator_cp_J_kgK": {
+        "spearman_rho": 0.10367835561252517,
+        "p_value_descriptive_only": 0.24417223345141167
+      },
+      "G_fuel_coolant_W_K": {
+        "spearman_rho": 0.10072559970701338,
+        "p_value_descriptive_only": 0.2579369212103643
+      },
+      "generator_time_constant_s": {
+        "spearman_rho": 0.09267991210401025,
+        "p_value_descriptive_only": 0.29810355647328246
+      },
+      "compressor_isentropic_efficiency": {
+        "spearman_rho": -0.07937534334370994,
+        "p_value_descriptive_only": 0.3731296763573107
+      },
+      "G_block_coolant_W_K_each": {
+        "spearman_rho": 0.0646687877678081,
+        "p_value_descriptive_only": 0.46831329585239256
+      },
+      "radiator_cp_J_kgK": {
+        "spearman_rho": 0.05656015381798205,
+        "p_value_descriptive_only": 0.5259922737322987
+      },
+      "fission_power_multiplier": {
+        "spearman_rho": 0.05091214978941586,
+        "p_value_descriptive_only": 0.5681860297360407
+      },
+      "space_temperature_K": {
+        "spearman_rho": 0.04934421351400842,
+        "p_value_descriptive_only": 0.5801766552452529
+      },
+      "mass_flow_kg_s": {
+        "spearman_rho": 0.04137291704815968,
+        "p_value_descriptive_only": 0.6428713145804537
+      },
+      "recuperator_UA_W_K": {
+        "spearman_rho": 0.025458936092290788,
+        "p_value_descriptive_only": 0.7754482777030621
+      },
+      "radiator_area_m2": {
+        "spearman_rho": -0.02457768723676982,
+        "p_value_descriptive_only": 0.7830253556184968
+      },
+      "G_block_radial_W_K": {
+        "spearman_rho": -0.01947331074894708,
+        "p_value_descriptive_only": 0.8272929188443353
+      },
+      "turbine_isentropic_efficiency": {
+        "spearman_rho": -0.01799121040102545,
+        "p_value_descriptive_only": 0.8402553517201715
+      },
+      "thermal_network_model_form_factor": {
+        "spearman_rho": 0.012560657388756636,
+        "p_value_descriptive_only": 0.8880918430105991
+      },
+      "shaft_mechanical_loss_fraction": {
+        "spearman_rho": -0.008337529756454862,
+        "p_value_descriptive_only": 0.9255820899504094
+      },
+      "radiator_mass_kg": {
+        "spearman_rho": 0.0011330342428126714,
+        "p_value_descriptive_only": 0.9898726653564205
+      }
+    }
+  },
+  "rank_sensitivity_transient": {
+    "final_fuel_temperature_K": {
+      "G_fuel_coolant_W_K": {
+        "spearman_rho": -0.9523809523809524,
+        "p_value_descriptive_only": 0.000260400024387251
+      },
+      "radiator_mass_kg": {
+        "spearman_rho": -0.6904761904761906,
+        "p_value_descriptive_only": 0.057990318164572716
+      },
+      "mass_flow_kg_s": {
+        "spearman_rho": -0.6190476190476191,
+        "p_value_descriptive_only": 0.10173303745426478
+      },
+      "generator_efficiency": {
+        "spearman_rho": 0.6190476190476191,
+        "p_value_descriptive_only": 0.10173303745426478
+      },
+      "radiator_area_m2": {
+        "spearman_rho": -0.5476190476190477,
+        "p_value_descriptive_only": 0.16002564253889653
+      },
+      "recuperator_cp_J_kgK": {
+        "spearman_rho": 0.4761904761904762,
+        "p_value_descriptive_only": 0.23293553465009798
+      },
+      "G_block_radial_W_K": {
+        "spearman_rho": 0.4523809523809524,
+        "p_value_descriptive_only": 0.2604047674368853
+      },
+      "generator_time_constant_s": {
+        "spearman_rho": 0.4523809523809524,
+        "p_value_descriptive_only": 0.2604047674368853
+      },
+      "space_temperature_K": {
+        "spearman_rho": -0.4047619047619048,
+        "p_value_descriptive_only": 0.3198886412288163
+      },
+      "turbine_map_flow_scale": {
+        "spearman_rho": 0.38095238095238104,
+        "p_value_descriptive_only": 0.35181255311756476
+      },
+      "G_fuel_block_W_K": {
+        "spearman_rho": 0.3571428571428572,
+        "p_value_descriptive_only": 0.38512064355625614
+      },
+      "shaft_speed_reference_rad_s": {
+        "spearman_rho": 0.3571428571428572,
+        "p_value_descriptive_only": 0.38512064355625614
+      },
+      "fission_power_multiplier": {
+        "spearman_rho": -0.30952380952380953,
+        "p_value_descriptive_only": 0.4556448907375822
+      },
+      "recuperator_UA_W_K": {
+        "spearman_rho": 0.30952380952380953,
+        "p_value_descriptive_only": 0.4556448907375822
+      },
+      "thermal_network_model_form_factor": {
+        "spearman_rho": -0.28571428571428575,
+        "p_value_descriptive_only": 0.49272624501695717
+      },
+      "component_map_model_form_factor": {
+        "spearman_rho": 0.2380952380952381,
+        "p_value_descriptive_only": 0.5701563208157683
+      },
+      "compressor_map_flow_scale": {
+        "spearman_rho": 0.1666666666666667,
+        "p_value_descriptive_only": 0.693238811728395
+      },
+      "shaft_mechanical_loss_fraction": {
+        "spearman_rho": -0.1666666666666667,
+        "p_value_descriptive_only": 0.693238811728395
+      },
+      "compressor_inlet_pressure_MPa": {
+        "spearman_rho": 0.14285714285714288,
+        "p_value_descriptive_only": 0.735764859879812
+      },
+      "radiator_emissivity": {
+        "spearman_rho": 0.14285714285714288,
+        "p_value_descriptive_only": 0.735764859879812
+      },
+      "G_block_coolant_W_K_each": {
+        "spearman_rho": -0.11904761904761905,
+        "p_value_descriptive_only": 0.7788857260523796
+      },
+      "shaft_inertia_kg_m2": {
+        "spearman_rho": 0.11904761904761905,
+        "p_value_descriptive_only": 0.7788857260523796
+      },
+      "generator_load_W": {
+        "spearman_rho": -0.11904761904761905,
+        "p_value_descriptive_only": 0.7788857260523796
+      },
+      "compressor_isentropic_efficiency": {
+        "spearman_rho": -0.09523809523809526,
+        "p_value_descriptive_only": 0.8225054302036114
+      },
+      "turbine_isentropic_efficiency": {
+        "spearman_rho": -0.09523809523809526,
+        "p_value_descriptive_only": 0.8225054302036114
+      },
+      "radiator_cp_J_kgK": {
+        "spearman_rho": -0.04761904761904763,
+        "p_value_descriptive_only": 0.9108491685195836
+      },
+      "radiator_gas_UA_W_K": {
+        "spearman_rho": -0.023809523809523815,
+        "p_value_descriptive_only": 0.9553740118158806
+      },
+      "recuperator_mass_kg": {
+        "spearman_rho": 0.0,
+        "p_value_descriptive_only": 1.0
+      }
+    },
+    "max_fuel_temperature_K": {
+      "G_fuel_coolant_W_K": {
+        "spearman_rho": -0.9523809523809524,
+        "p_value_descriptive_only": 0.000260400024387251
+      },
+      "radiator_mass_kg": {
+        "spearman_rho": -0.6904761904761906,
+        "p_value_descriptive_only": 0.057990318164572716
+      },
+      "mass_flow_kg_s": {
+        "spearman_rho": -0.6190476190476191,
+        "p_value_descriptive_only": 0.10173303745426478
+      },
+      "generator_efficiency": {
+        "spearman_rho": 0.6190476190476191,
+        "p_value_descriptive_only": 0.10173303745426478
+      },
+      "radiator_area_m2": {
+        "spearman_rho": -0.5476190476190477,
+        "p_value_descriptive_only": 0.16002564253889653
+      },
+      "recuperator_cp_J_kgK": {
+        "spearman_rho": 0.4761904761904762,
+        "p_value_descriptive_only": 0.23293553465009798
+      },
+      "G_block_radial_W_K": {
+        "spearman_rho": 0.4523809523809524,
+        "p_value_descriptive_only": 0.2604047674368853
+      },
+      "generator_time_constant_s": {
+        "spearman_rho": 0.4523809523809524,
+        "p_value_descriptive_only": 0.2604047674368853
+      },
+      "space_temperature_K": {
+        "spearman_rho": -0.4047619047619048,
+        "p_value_descriptive_only": 0.3198886412288163
+      },
+      "turbine_map_flow_scale": {
+        "spearman_rho": 0.38095238095238104,
+        "p_value_descriptive_only": 0.35181255311756476
+      },
+      "G_fuel_block_W_K": {
+        "spearman_rho": 0.3571428571428572,
+        "p_value_descriptive_only": 0.38512064355625614
+      },
+      "shaft_speed_reference_rad_s": {
+        "spearman_rho": 0.3571428571428572,
+        "p_value_descriptive_only": 0.38512064355625614
+      },
+      "fission_power_multiplier": {
+        "spearman_rho": -0.30952380952380953,
+        "p_value_descriptive_only": 0.4556448907375822
+      },
+      "recuperator_UA_W_K": {
+        "spearman_rho": 0.30952380952380953,
+        "p_value_descriptive_only": 0.4556448907375822
+      },
+      "thermal_network_model_form_factor": {
+        "spearman_rho": -0.28571428571428575,
+        "p_value_descriptive_only": 0.49272624501695717
+      },
+      "component_map_model_form_factor": {
+        "spearman_rho": 0.2380952380952381,
+        "p_value_descriptive_only": 0.5701563208157683
+      },
+      "compressor_map_flow_scale": {
+        "spearman_rho": 0.1666666666666667,
+        "p_value_descriptive_only": 0.693238811728395
+      },
+      "shaft_mechanical_loss_fraction": {
+        "spearman_rho": -0.1666666666666667,
+        "p_value_descriptive_only": 0.693238811728395
+      },
+      "compressor_inlet_pressure_MPa": {
+        "spearman_rho": 0.14285714285714288,
+        "p_value_descriptive_only": 0.735764859879812
+      },
+      "radiator_emissivity": {
+        "spearman_rho": 0.14285714285714288,
+        "p_value_descriptive_only": 0.735764859879812
+      },
+      "G_block_coolant_W_K_each": {
+        "spearman_rho": -0.11904761904761905,
+        "p_value_descriptive_only": 0.7788857260523796
+      },
+      "shaft_inertia_kg_m2": {
+        "spearman_rho": 0.11904761904761905,
+        "p_value_descriptive_only": 0.7788857260523796
+      },
+      "generator_load_W": {
+        "spearman_rho": -0.11904761904761905,
+        "p_value_descriptive_only": 0.7788857260523796
+      },
+      "compressor_isentropic_efficiency": {
+        "spearman_rho": -0.09523809523809526,
+        "p_value_descriptive_only": 0.8225054302036114
+      },
+      "turbine_isentropic_efficiency": {
+        "spearman_rho": -0.09523809523809526,
+        "p_value_descriptive_only": 0.8225054302036114
+      },
+      "radiator_cp_J_kgK": {
+        "spearman_rho": -0.04761904761904763,
+        "p_value_descriptive_only": 0.9108491685195836
+      },
+      "radiator_gas_UA_W_K": {
+        "spearman_rho": -0.023809523809523815,
+        "p_value_descriptive_only": 0.9553740118158806
+      },
+      "recuperator_mass_kg": {
+        "spearman_rho": 0.0,
+        "p_value_descriptive_only": 1.0
+      }
+    },
+    "final_core_outlet_temperature_K": {
+      "G_fuel_coolant_W_K": {
+        "spearman_rho": 0.9523809523809524,
+        "p_value_descriptive_only": 0.000260400024387251
+      },
+      "radiator_mass_kg": {
+        "spearman_rho": 0.7619047619047621,
+        "p_value_descriptive_only": 0.028004939153071805
+      },
+      "mass_flow_kg_s": {
+        "spearman_rho": 0.7142857142857144,
+        "p_value_descriptive_only": 0.046528232284167255
+      },
+      "G_block_radial_W_K": {
+        "spearman_rho": -0.6428571428571429,
+        "p_value_descriptive_only": 0.08555889101267325
+      },
+      "generator_efficiency": {
+        "spearman_rho": -0.6428571428571429,
+        "p_value_descriptive_only": 0.08555889101267325
+      },
+      "radiator_area_m2": {
+        "spearman_rho": 0.5952380952380953,
+        "p_value_descriptive_only": 0.11952980613879269
+      },
+      "recuperator_cp_J_kgK": {
+        "spearman_rho": -0.5000000000000001,
+        "p_value_descriptive_only": 0.2070312499999999
+      },
+      "shaft_speed_reference_rad_s": {
+        "spearman_rho": -0.4761904761904762,
+        "p_value_descriptive_only": 0.23293553465009798
+      },
+      "turbine_map_flow_scale": {
+        "spearman_rho": -0.38095238095238104,
+        "p_value_descriptive_only": 0.35181255311756476
+      },
+      "generator_time_constant_s": {
+        "spearman_rho": -0.3333333333333334,
+        "p_value_descriptive_only": 0.4197530864197532
+      },
+      "thermal_network_model_form_factor": {
+        "spearman_rho": 0.3333333333333334,
+        "p_value_descriptive_only": 0.4197530864197532
+      },
+      "G_fuel_block_W_K": {
+        "spearman_rho": -0.30952380952380953,
+        "p_value_descriptive_only": 0.4556448907375822
+      },
+      "compressor_map_flow_scale": {
+        "spearman_rho": -0.30952380952380953,
+        "p_value_descriptive_only": 0.4556448907375822
+      },
+      "space_temperature_K": {
+        "spearman_rho": 0.28571428571428575,
+        "p_value_descriptive_only": 0.49272624501695717
+      },
+      "component_map_model_form_factor": {
+        "spearman_rho": -0.28571428571428575,
+        "p_value_descriptive_only": 0.49272624501695717
+      },
+      "fission_power_multiplier": {
+        "spearman_rho": 0.261904761904762,
+        "p_value_descriptive_only": 0.530922861565801
+      },
+      "shaft_inertia_kg_m2": {
+        "spearman_rho": -0.2142857142857143,
+        "p_value_descriptive_only": 0.6103444156452669
+      },
+      "shaft_mechanical_loss_fraction": {
+        "spearman_rho": 0.2142857142857143,
+        "p_value_descriptive_only": 0.6103444156452669
+      },
+      "recuperator_UA_W_K": {
+        "spearman_rho": -0.19047619047619052,
+        "p_value_descriptive_only": 0.6514014957024814
+      },
+      "recuperator_mass_kg": {
+        "spearman_rho": 0.19047619047619052,
+        "p_value_descriptive_only": 0.6514014957024814
+      },
+      "generator_load_W": {
+        "spearman_rho": 0.19047619047619052,
+        "p_value_descriptive_only": 0.6514014957024814
+      },
+      "G_block_coolant_W_K_each": {
+        "spearman_rho": -0.14285714285714288,
+        "p_value_descriptive_only": 0.735764859879812
+      },
+      "compressor_isentropic_efficiency": {
+        "spearman_rho": 0.14285714285714288,
+        "p_value_descriptive_only": 0.735764859879812
+      },
+      "radiator_cp_J_kgK": {
+        "spearman_rho": -0.14285714285714288,
+        "p_value_descriptive_only": 0.735764859879812
+      },
+      "radiator_gas_UA_W_K": {
+        "spearman_rho": 0.11904761904761905,
+        "p_value_descriptive_only": 0.7788857260523796
+      },
+      "turbine_isentropic_efficiency": {
+        "spearman_rho": -0.07142857142857144,
+        "p_value_descriptive_only": 0.8665262706759088
+      },
+      "compressor_inlet_pressure_MPa": {
+        "spearman_rho": -0.04761904761904763,
+        "p_value_descriptive_only": 0.9108491685195836
+      },
+      "radiator_emissivity": {
+        "spearman_rho": 0.023809523809523815,
+        "p_value_descriptive_only": 0.9553740118158806
+      }
+    },
+    "max_core_outlet_temperature_K": {
+      "G_fuel_coolant_W_K": {
+        "spearman_rho": 0.880952380952381,
+        "p_value_descriptive_only": 0.0038503204637324005
+      },
+      "radiator_mass_kg": {
+        "spearman_rho": 0.7857142857142858,
+        "p_value_descriptive_only": 0.020815127253525273
+      },
+      "generator_efficiency": {
+        "spearman_rho": -0.7857142857142858,
+        "p_value_descriptive_only": 0.020815127253525273
+      },
+      "G_block_radial_W_K": {
+        "spearman_rho": -0.7380952380952381,
+        "p_value_descriptive_only": 0.03655276105286081
+      },
+      "recuperator_cp_J_kgK": {
+        "spearman_rho": -0.6904761904761906,
+        "p_value_descriptive_only": 0.057990318164572716
+      },
+      "shaft_speed_reference_rad_s": {
+        "spearman_rho": -0.6666666666666669,
+        "p_value_descriptive_only": 0.07098765432098755
+      },
+      "mass_flow_kg_s": {
+        "spearman_rho": 0.5952380952380953,
+        "p_value_descriptive_only": 0.11952980613879269
+      },
+      "fission_power_multiplier": {
+        "spearman_rho": 0.4523809523809524,
+        "p_value_descriptive_only": 0.2604047674368853
+      },
+      "radiator_area_m2": {
+        "spearman_rho": 0.4285714285714286,
+        "p_value_descriptive_only": 0.2894032248467901
+      },
+      "radiator_cp_J_kgK": {
+        "spearman_rho": -0.38095238095238104,
+        "p_value_descriptive_only": 0.35181255311756476
+      },
+      "G_block_coolant_W_K_each": {
+        "spearman_rho": -0.3571428571428572,
+        "p_value_descriptive_only": 0.38512064355625614
+      },
+      "radiator_gas_UA_W_K": {
+        "spearman_rho": 0.3571428571428572,
+        "p_value_descriptive_only": 0.38512064355625614
+      },
+      "turbine_map_flow_scale": {
+        "spearman_rho": -0.3333333333333334,
+        "p_value_descriptive_only": 0.4197530864197532
+      },
+      "thermal_network_model_form_factor": {
+        "spearman_rho": 0.3333333333333334,
+        "p_value_descriptive_only": 0.4197530864197532
+      },
+      "compressor_map_flow_scale": {
+        "spearman_rho": -0.2380952380952381,
+        "p_value_descriptive_only": 0.5701563208157683
+      },
+      "shaft_inertia_kg_m2": {
+        "spearman_rho": -0.2380952380952381,
+        "p_value_descriptive_only": 0.5701563208157683
+      },
+      "compressor_isentropic_efficiency": {
+        "spearman_rho": 0.2142857142857143,
+        "p_value_descriptive_only": 0.6103444156452669
+      },
+      "radiator_emissivity": {
+        "spearman_rho": 0.2142857142857143,
+        "p_value_descriptive_only": 0.6103444156452669
+      },
+      "shaft_mechanical_loss_fraction": {
+        "spearman_rho": 0.2142857142857143,
+        "p_value_descriptive_only": 0.6103444156452669
+      },
+      "G_fuel_block_W_K": {
+        "spearman_rho": -0.19047619047619052,
+        "p_value_descriptive_only": 0.6514014957024814
+      },
+      "recuperator_mass_kg": {
+        "spearman_rho": 0.19047619047619052,
+        "p_value_descriptive_only": 0.6514014957024814
+      },
+      "compressor_inlet_pressure_MPa": {
+        "spearman_rho": -0.11904761904761905,
+        "p_value_descriptive_only": 0.7788857260523796
+      },
+      "generator_time_constant_s": {
+        "spearman_rho": -0.11904761904761905,
+        "p_value_descriptive_only": 0.7788857260523796
+      },
+      "component_map_model_form_factor": {
+        "spearman_rho": -0.11904761904761905,
+        "p_value_descriptive_only": 0.7788857260523796
+      },
+      "space_temperature_K": {
+        "spearman_rho": 0.09523809523809526,
+        "p_value_descriptive_only": 0.8225054302036114
+      },
+      "generator_load_W": {
+        "spearman_rho": 0.04761904761904763,
+        "p_value_descriptive_only": 0.9108491685195836
+      },
+      "turbine_isentropic_efficiency": {
+        "spearman_rho": 0.023809523809523815,
+        "p_value_descriptive_only": 0.9553740118158806
+      },
+      "recuperator_UA_W_K": {
+        "spearman_rho": 0.0,
+        "p_value_descriptive_only": 1.0
+      }
+    },
+    "final_shaft_speed_rad_s": {
+      "compressor_isentropic_efficiency": {
+        "spearman_rho": -0.9047619047619048,
+        "p_value_descriptive_only": 0.002008275505429469
+      },
+      "shaft_speed_reference_rad_s": {
+        "spearman_rho": 0.8571428571428572,
+        "p_value_descriptive_only": 0.0065300172547152905
+      },
+      "shaft_mechanical_loss_fraction": {
+        "spearman_rho": -0.7380952380952381,
+        "p_value_descriptive_only": 0.03655276105286081
+      },
+      "recuperator_UA_W_K": {
+        "spearman_rho": 0.5476190476190477,
+        "p_value_descriptive_only": 0.16002564253889653
+      },
+      "radiator_cp_J_kgK": {
+        "spearman_rho": 0.5476190476190477,
+        "p_value_descriptive_only": 0.16002564253889653
+      },
+      "generator_efficiency": {
+        "spearman_rho": 0.523809523809524,
+        "p_value_descriptive_only": 0.1827207505397148
+      },
+      "G_fuel_block_W_K": {
+        "spearman_rho": -0.5000000000000001,
+        "p_value_descriptive_only": 0.2070312499999999
+      },
+      "space_temperature_K": {
+        "spearman_rho": 0.5000000000000001,
+        "p_value_descriptive_only": 0.2070312499999999
+      },
+      "shaft_inertia_kg_m2": {
+        "spearman_rho": -0.4285714285714286,
+        "p_value_descriptive_only": 0.2894032248467901
+      },
+      "radiator_mass_kg": {
+        "spearman_rho": -0.4047619047619048,
+        "p_value_descriptive_only": 0.3198886412288163
+      },
+      "radiator_emissivity": {
+        "spearman_rho": -0.38095238095238104,
+        "p_value_descriptive_only": 0.35181255311756476
+      },
+      "generator_load_W": {
+        "spearman_rho": -0.3333333333333334,
+        "p_value_descriptive_only": 0.4197530864197532
+      },
+      "G_fuel_coolant_W_K": {
+        "spearman_rho": -0.30952380952380953,
+        "p_value_descriptive_only": 0.4556448907375822
+      },
+      "turbine_isentropic_efficiency": {
+        "spearman_rho": 0.28571428571428575,
+        "p_value_descriptive_only": 0.49272624501695717
+      },
+      "G_block_coolant_W_K_each": {
+        "spearman_rho": 0.2142857142857143,
+        "p_value_descriptive_only": 0.6103444156452669
+      },
+      "thermal_network_model_form_factor": {
+        "spearman_rho": -0.2142857142857143,
+        "p_value_descriptive_only": 0.6103444156452669
+      },
+      "recuperator_mass_kg": {
+        "spearman_rho": 0.14285714285714288,
+        "p_value_descriptive_only": 0.735764859879812
+      },
+      "component_map_model_form_factor": {
+        "spearman_rho": -0.14285714285714288,
+        "p_value_descriptive_only": 0.735764859879812
+      },
+      "fission_power_multiplier": {
+        "spearman_rho": -0.11904761904761905,
+        "p_value_descriptive_only": 0.7788857260523796
+      },
+      "generator_time_constant_s": {
+        "spearman_rho": 0.09523809523809526,
+        "p_value_descriptive_only": 0.8225054302036114
+      },
+      "G_block_radial_W_K": {
+        "spearman_rho": 0.07142857142857144,
+        "p_value_descriptive_only": 0.8665262706759088
+      },
+      "turbine_map_flow_scale": {
+        "spearman_rho": -0.07142857142857144,
+        "p_value_descriptive_only": 0.8665262706759088
+      },
+      "recuperator_cp_J_kgK": {
+        "spearman_rho": 0.07142857142857144,
+        "p_value_descriptive_only": 0.8665262706759088
+      },
+      "radiator_gas_UA_W_K": {
+        "spearman_rho": 0.07142857142857144,
+        "p_value_descriptive_only": 0.8665262706759088
+      },
+      "mass_flow_kg_s": {
+        "spearman_rho": 0.04761904761904763,
+        "p_value_descriptive_only": 0.9108491685195836
+      },
+      "compressor_map_flow_scale": {
+        "spearman_rho": 0.04761904761904763,
+        "p_value_descriptive_only": 0.9108491685195836
+      },
+      "radiator_area_m2": {
+        "spearman_rho": -0.023809523809523815,
+        "p_value_descriptive_only": 0.9553740118158806
+      },
+      "compressor_inlet_pressure_MPa": {
+        "spearman_rho": 0.0,
+        "p_value_descriptive_only": 1.0
+      }
+    },
+    "final_generator_output_kW": {
+      "generator_load_W": {
+        "spearman_rho": 1.0,
+        "p_value_descriptive_only": 0.0
+      },
+      "compressor_map_flow_scale": {
+        "spearman_rho": -0.8333333333333335,
+        "p_value_descriptive_only": 0.010175540123456752
+      },
+      "compressor_inlet_pressure_MPa": {
+        "spearman_rho": 0.7619047619047621,
+        "p_value_descriptive_only": 0.028004939153071805
+      },
+      "recuperator_UA_W_K": {
+        "spearman_rho": -0.7142857142857144,
+        "p_value_descriptive_only": 0.046528232284167255
+      },
+      "shaft_mechanical_loss_fraction": {
+        "spearman_rho": 0.7142857142857144,
+        "p_value_descriptive_only": 0.046528232284167255
+      },
+      "component_map_model_form_factor": {
+        "spearman_rho": -0.6904761904761906,
+        "p_value_descriptive_only": 0.057990318164572716
+      },
+      "fission_power_multiplier": {
+        "spearman_rho": -0.6428571428571429,
+        "p_value_descriptive_only": 0.08555889101267325
+      },
+      "generator_time_constant_s": {
+        "spearman_rho": -0.523809523809524,
+        "p_value_descriptive_only": 0.1827207505397148
+      },
+      "G_fuel_block_W_K": {
+        "spearman_rho": 0.4285714285714286,
+        "p_value_descriptive_only": 0.2894032248467901
+      },
+      "recuperator_cp_J_kgK": {
+        "spearman_rho": 0.4285714285714286,
+        "p_value_descriptive_only": 0.2894032248467901
+      },
+      "G_block_coolant_W_K_each": {
+        "spearman_rho": -0.4047619047619048,
+        "p_value_descriptive_only": 0.3198886412288163
+      },
+      "turbine_map_flow_scale": {
+        "spearman_rho": 0.38095238095238104,
+        "p_value_descriptive_only": 0.35181255311756476
+      },
+      "compressor_isentropic_efficiency": {
+        "spearman_rho": 0.38095238095238104,
+        "p_value_descriptive_only": 0.35181255311756476
+      },
+      "mass_flow_kg_s": {
+        "spearman_rho": 0.3571428571428572,
+        "p_value_descriptive_only": 0.38512064355625614
+      },
+      "turbine_isentropic_efficiency": {
+        "spearman_rho": -0.3571428571428572,
+        "p_value_descriptive_only": 0.38512064355625614
+      },
+      "radiator_area_m2": {
+        "spearman_rho": 0.3571428571428572,
+        "p_value_descriptive_only": 0.38512064355625614
+      },
+      "recuperator_mass_kg": {
+        "spearman_rho": 0.3333333333333334,
+        "p_value_descriptive_only": 0.4197530864197532
+      },
+      "radiator_emissivity": {
+        "spearman_rho": 0.261904761904762,
+        "p_value_descriptive_only": 0.530922861565801
+      },
+      "radiator_gas_UA_W_K": {
+        "spearman_rho": -0.2142857142857143,
+        "p_value_descriptive_only": 0.6103444156452669
+      },
+      "shaft_speed_reference_rad_s": {
+        "spearman_rho": -0.14285714285714288,
+        "p_value_descriptive_only": 0.735764859879812
+      },
+      "generator_efficiency": {
+        "spearman_rho": -0.11904761904761905,
+        "p_value_descriptive_only": 0.7788857260523796
+      },
+      "G_block_radial_W_K": {
+        "spearman_rho": 0.09523809523809526,
+        "p_value_descriptive_only": 0.8225054302036114
+      },
+      "space_temperature_K": {
+        "spearman_rho": 0.07142857142857144,
+        "p_value_descriptive_only": 0.8665262706759088
+      },
+      "shaft_inertia_kg_m2": {
+        "spearman_rho": -0.07142857142857144,
+        "p_value_descriptive_only": 0.8665262706759088
+      },
+      "thermal_network_model_form_factor": {
+        "spearman_rho": 0.07142857142857144,
+        "p_value_descriptive_only": 0.8665262706759088
+      },
+      "radiator_mass_kg": {
+        "spearman_rho": 0.04761904761904763,
+        "p_value_descriptive_only": 0.9108491685195836
+      },
+      "G_fuel_coolant_W_K": {
+        "spearman_rho": -0.023809523809523815,
+        "p_value_descriptive_only": 0.9553740118158806
+      },
+      "radiator_cp_J_kgK": {
+        "spearman_rho": 0.023809523809523815,
+        "p_value_descriptive_only": 0.9553740118158806
+      }
+    },
+    "final_radiator_temperature_K": {
+      "generator_time_constant_s": {
+        "spearman_rho": 0.6428571428571429,
+        "p_value_descriptive_only": 0.08555889101267325
+      },
+      "G_fuel_coolant_W_K": {
+        "spearman_rho": -0.5952380952380953,
+        "p_value_descriptive_only": 0.11952980613879269
+      },
+      "radiator_mass_kg": {
+        "spearman_rho": -0.5952380952380953,
+        "p_value_descriptive_only": 0.11952980613879269
+      },
+      "radiator_area_m2": {
+        "spearman_rho": -0.5714285714285715,
+        "p_value_descriptive_only": 0.13895995716070672
+      },
+      "radiator_emissivity": {
+        "spearman_rho": 0.523809523809524,
+        "p_value_descriptive_only": 0.1827207505397148
+      },
+      "shaft_mechanical_loss_fraction": {
+        "spearman_rho": -0.4761904761904762,
+        "p_value_descriptive_only": 0.23293553465009798
+      },
+      "turbine_isentropic_efficiency": {
+        "spearman_rho": 0.4047619047619048,
+        "p_value_descriptive_only": 0.3198886412288163
+      },
+      "mass_flow_kg_s": {
+        "spearman_rho": -0.38095238095238104,
+        "p_value_descriptive_only": 0.35181255311756476
+      },
+      "compressor_isentropic_efficiency": {
+        "spearman_rho": -0.3571428571428572,
+        "p_value_descriptive_only": 0.38512064355625614
+      },
+      "recuperator_mass_kg": {
+        "spearman_rho": 0.3571428571428572,
+        "p_value_descriptive_only": 0.38512064355625614
+      },
+      "fission_power_multiplier": {
+        "spearman_rho": -0.3333333333333334,
+        "p_value_descriptive_only": 0.4197530864197532
+      },
+      "G_block_radial_W_K": {
+        "spearman_rho": 0.3333333333333334,
+        "p_value_descriptive_only": 0.4197530864197532
+      },
+      "radiator_gas_UA_W_K": {
+        "spearman_rho": 0.3333333333333334,
+        "p_value_descriptive_only": 0.4197530864197532
+      },
+      "recuperator_UA_W_K": {
+        "spearman_rho": 0.28571428571428575,
+        "p_value_descriptive_only": 0.49272624501695717
+      },
+      "radiator_cp_J_kgK": {
+        "spearman_rho": -0.28571428571428575,
+        "p_value_descriptive_only": 0.49272624501695717
+      },
+      "space_temperature_K": {
+        "spearman_rho": -0.261904761904762,
+        "p_value_descriptive_only": 0.530922861565801
+      },
+      "compressor_inlet_pressure_MPa": {
+        "spearman_rho": 0.2380952380952381,
+        "p_value_descriptive_only": 0.5701563208157683
+      },
+      "recuperator_cp_J_kgK": {
+        "spearman_rho": 0.2380952380952381,
+        "p_value_descriptive_only": 0.5701563208157683
+      },
+      "generator_efficiency": {
+        "spearman_rho": 0.2380952380952381,
+        "p_value_descriptive_only": 0.5701563208157683
+      },
+      "component_map_model_form_factor": {
+        "spearman_rho": -0.2380952380952381,
+        "p_value_descriptive_only": 0.5701563208157683
+      },
+      "shaft_speed_reference_rad_s": {
+        "spearman_rho": 0.2142857142857143,
+        "p_value_descriptive_only": 0.6103444156452669
+      },
+      "G_fuel_block_W_K": {
+        "spearman_rho": 0.14285714285714288,
+        "p_value_descriptive_only": 0.735764859879812
+      },
+      "G_block_coolant_W_K_each": {
+        "spearman_rho": -0.14285714285714288,
+        "p_value_descriptive_only": 0.735764859879812
+      },
+      "compressor_map_flow_scale": {
+        "spearman_rho": -0.14285714285714288,
+        "p_value_descriptive_only": 0.735764859879812
+      },
+      "generator_load_W": {
+        "spearman_rho": -0.09523809523809526,
+        "p_value_descriptive_only": 0.8225054302036114
+      },
+      "thermal_network_model_form_factor": {
+        "spearman_rho": 0.09523809523809526,
+        "p_value_descriptive_only": 0.8225054302036114
+      },
+      "turbine_map_flow_scale": {
+        "spearman_rho": 0.04761904761904763,
+        "p_value_descriptive_only": 0.9108491685195836
+      },
+      "shaft_inertia_kg_m2": {
+        "spearman_rho": -0.023809523809523815,
+        "p_value_descriptive_only": 0.9553740118158806
+      }
+    },
+    "max_state_temperature_K": {
+      "G_fuel_coolant_W_K": {
+        "spearman_rho": -0.9523809523809524,
+        "p_value_descriptive_only": 0.000260400024387251
+      },
+      "radiator_mass_kg": {
+        "spearman_rho": -0.6904761904761906,
+        "p_value_descriptive_only": 0.057990318164572716
+      },
+      "mass_flow_kg_s": {
+        "spearman_rho": -0.6190476190476191,
+        "p_value_descriptive_only": 0.10173303745426478
+      },
+      "generator_efficiency": {
+        "spearman_rho": 0.6190476190476191,
+        "p_value_descriptive_only": 0.10173303745426478
+      },
+      "radiator_area_m2": {
+        "spearman_rho": -0.5476190476190477,
+        "p_value_descriptive_only": 0.16002564253889653
+      },
+      "recuperator_cp_J_kgK": {
+        "spearman_rho": 0.4761904761904762,
+        "p_value_descriptive_only": 0.23293553465009798
+      },
+      "G_block_radial_W_K": {
+        "spearman_rho": 0.4523809523809524,
+        "p_value_descriptive_only": 0.2604047674368853
+      },
+      "generator_time_constant_s": {
+        "spearman_rho": 0.4523809523809524,
+        "p_value_descriptive_only": 0.2604047674368853
+      },
+      "space_temperature_K": {
+        "spearman_rho": -0.4047619047619048,
+        "p_value_descriptive_only": 0.3198886412288163
+      },
+      "turbine_map_flow_scale": {
+        "spearman_rho": 0.38095238095238104,
+        "p_value_descriptive_only": 0.35181255311756476
+      },
+      "G_fuel_block_W_K": {
+        "spearman_rho": 0.3571428571428572,
+        "p_value_descriptive_only": 0.38512064355625614
+      },
+      "shaft_speed_reference_rad_s": {
+        "spearman_rho": 0.3571428571428572,
+        "p_value_descriptive_only": 0.38512064355625614
+      },
+      "fission_power_multiplier": {
+        "spearman_rho": -0.30952380952380953,
+        "p_value_descriptive_only": 0.4556448907375822
+      },
+      "recuperator_UA_W_K": {
+        "spearman_rho": 0.30952380952380953,
+        "p_value_descriptive_only": 0.4556448907375822
+      },
+      "thermal_network_model_form_factor": {
+        "spearman_rho": -0.28571428571428575,
+        "p_value_descriptive_only": 0.49272624501695717
+      },
+      "component_map_model_form_factor": {
+        "spearman_rho": 0.2380952380952381,
+        "p_value_descriptive_only": 0.5701563208157683
+      },
+      "compressor_map_flow_scale": {
+        "spearman_rho": 0.1666666666666667,
+        "p_value_descriptive_only": 0.693238811728395
+      },
+      "shaft_mechanical_loss_fraction": {
+        "spearman_rho": -0.1666666666666667,
+        "p_value_descriptive_only": 0.693238811728395
+      },
+      "compressor_inlet_pressure_MPa": {
+        "spearman_rho": 0.14285714285714288,
+        "p_value_descriptive_only": 0.735764859879812
+      },
+      "radiator_emissivity": {
+        "spearman_rho": 0.14285714285714288,
+        "p_value_descriptive_only": 0.735764859879812
+      },
+      "G_block_coolant_W_K_each": {
+        "spearman_rho": -0.11904761904761905,
+        "p_value_descriptive_only": 0.7788857260523796
+      },
+      "shaft_inertia_kg_m2": {
+        "spearman_rho": 0.11904761904761905,
+        "p_value_descriptive_only": 0.7788857260523796
+      },
+      "generator_load_W": {
+        "spearman_rho": -0.11904761904761905,
+        "p_value_descriptive_only": 0.7788857260523796
+      },
+      "compressor_isentropic_efficiency": {
+        "spearman_rho": -0.09523809523809526,
+        "p_value_descriptive_only": 0.8225054302036114
+      },
+      "turbine_isentropic_efficiency": {
+        "spearman_rho": -0.09523809523809526,
+        "p_value_descriptive_only": 0.8225054302036114
+      },
+      "radiator_cp_J_kgK": {
+        "spearman_rho": -0.04761904761904763,
+        "p_value_descriptive_only": 0.9108491685195836
+      },
+      "radiator_gas_UA_W_K": {
+        "spearman_rho": -0.023809523809523815,
+        "p_value_descriptive_only": 0.9553740118158806
+      },
+      "recuperator_mass_kg": {
+        "spearman_rho": 0.0,
+        "p_value_descriptive_only": 1.0
+      }
+    },
+    "max_shaft_speed_rad_s": {
+      "compressor_isentropic_efficiency": {
+        "spearman_rho": -0.9047619047619048,
+        "p_value_descriptive_only": 0.002008275505429469
+      },
+      "shaft_speed_reference_rad_s": {
+        "spearman_rho": 0.8571428571428572,
+        "p_value_descriptive_only": 0.0065300172547152905
+      },
+      "shaft_mechanical_loss_fraction": {
+        "spearman_rho": -0.7380952380952381,
+        "p_value_descriptive_only": 0.03655276105286081
+      },
+      "recuperator_UA_W_K": {
+        "spearman_rho": 0.5476190476190477,
+        "p_value_descriptive_only": 0.16002564253889653
+      },
+      "radiator_cp_J_kgK": {
+        "spearman_rho": 0.5476190476190477,
+        "p_value_descriptive_only": 0.16002564253889653
+      },
+      "generator_efficiency": {
+        "spearman_rho": 0.523809523809524,
+        "p_value_descriptive_only": 0.1827207505397148
+      },
+      "G_fuel_block_W_K": {
+        "spearman_rho": -0.5000000000000001,
+        "p_value_descriptive_only": 0.2070312499999999
+      },
+      "space_temperature_K": {
+        "spearman_rho": 0.5000000000000001,
+        "p_value_descriptive_only": 0.2070312499999999
+      },
+      "shaft_inertia_kg_m2": {
+        "spearman_rho": -0.4285714285714286,
+        "p_value_descriptive_only": 0.2894032248467901
+      },
+      "radiator_mass_kg": {
+        "spearman_rho": -0.4047619047619048,
+        "p_value_descriptive_only": 0.3198886412288163
+      },
+      "radiator_emissivity": {
+        "spearman_rho": -0.38095238095238104,
+        "p_value_descriptive_only": 0.35181255311756476
+      },
+      "generator_load_W": {
+        "spearman_rho": -0.3333333333333334,
+        "p_value_descriptive_only": 0.4197530864197532
+      },
+      "G_fuel_coolant_W_K": {
+        "spearman_rho": -0.30952380952380953,
+        "p_value_descriptive_only": 0.4556448907375822
+      },
+      "turbine_isentropic_efficiency": {
+        "spearman_rho": 0.28571428571428575,
+        "p_value_descriptive_only": 0.49272624501695717
+      },
+      "G_block_coolant_W_K_each": {
+        "spearman_rho": 0.2142857142857143,
+        "p_value_descriptive_only": 0.6103444156452669
+      },
+      "thermal_network_model_form_factor": {
+        "spearman_rho": -0.2142857142857143,
+        "p_value_descriptive_only": 0.6103444156452669
+      },
+      "recuperator_mass_kg": {
+        "spearman_rho": 0.14285714285714288,
+        "p_value_descriptive_only": 0.735764859879812
+      },
+      "component_map_model_form_factor": {
+        "spearman_rho": -0.14285714285714288,
+        "p_value_descriptive_only": 0.735764859879812
+      },
+      "fission_power_multiplier": {
+        "spearman_rho": -0.11904761904761905,
+        "p_value_descriptive_only": 0.7788857260523796
+      },
+      "generator_time_constant_s": {
+        "spearman_rho": 0.09523809523809526,
+        "p_value_descriptive_only": 0.8225054302036114
+      },
+      "G_block_radial_W_K": {
+        "spearman_rho": 0.07142857142857144,
+        "p_value_descriptive_only": 0.8665262706759088
+      },
+      "turbine_map_flow_scale": {
+        "spearman_rho": -0.07142857142857144,
+        "p_value_descriptive_only": 0.8665262706759088
+      },
+      "recuperator_cp_J_kgK": {
+        "spearman_rho": 0.07142857142857144,
+        "p_value_descriptive_only": 0.8665262706759088
+      },
+      "radiator_gas_UA_W_K": {
+        "spearman_rho": 0.07142857142857144,
+        "p_value_descriptive_only": 0.8665262706759088
+      },
+      "mass_flow_kg_s": {
+        "spearman_rho": 0.04761904761904763,
+        "p_value_descriptive_only": 0.9108491685195836
+      },
+      "compressor_map_flow_scale": {
+        "spearman_rho": 0.04761904761904763,
+        "p_value_descriptive_only": 0.9108491685195836
+      },
+      "radiator_area_m2": {
+        "spearman_rho": -0.023809523809523815,
+        "p_value_descriptive_only": 0.9553740118158806
+      },
+      "compressor_inlet_pressure_MPa": {
+        "spearman_rho": 0.0,
+        "p_value_descriptive_only": 1.0
+      }
+    },
+    "min_shaft_speed_rad_s": {
+      "shaft_speed_reference_rad_s": {
+        "spearman_rho": 0.9523809523809524,
+        "p_value_descriptive_only": 0.000260400024387251
+      },
+      "compressor_isentropic_efficiency": {
+        "spearman_rho": -0.7857142857142858,
+        "p_value_descriptive_only": 0.020815127253525273
+      },
+      "radiator_cp_J_kgK": {
+        "spearman_rho": 0.6904761904761906,
+        "p_value_descriptive_only": 0.057990318164572716
+      },
+      "generator_efficiency": {
+        "spearman_rho": 0.6904761904761906,
+        "p_value_descriptive_only": 0.057990318164572716
+      },
+      "shaft_mechanical_loss_fraction": {
+        "spearman_rho": -0.6428571428571429,
+        "p_value_descriptive_only": 0.08555889101267325
+      },
+      "radiator_mass_kg": {
+        "spearman_rho": -0.6190476190476191,
+        "p_value_descriptive_only": 0.10173303745426478
+      },
+      "radiator_emissivity": {
+        "spearman_rho": -0.4523809523809524,
+        "p_value_descriptive_only": 0.2604047674368853
+      },
+      "space_temperature_K": {
+        "spearman_rho": 0.4523809523809524,
+        "p_value_descriptive_only": 0.2604047674368853
+      },
+      "thermal_network_model_form_factor": {
+        "spearman_rho": -0.4523809523809524,
+        "p_value_descriptive_only": 0.2604047674368853
+      },
+      "G_fuel_coolant_W_K": {
+        "spearman_rho": -0.4285714285714286,
+        "p_value_descriptive_only": 0.2894032248467901
+      },
+      "G_block_coolant_W_K_each": {
+        "spearman_rho": 0.4285714285714286,
+        "p_value_descriptive_only": 0.2894032248467901
+      },
+      "G_block_radial_W_K": {
+        "spearman_rho": 0.3571428571428572,
+        "p_value_descriptive_only": 0.38512064355625614
+      },
+      "recuperator_UA_W_K": {
+        "spearman_rho": 0.3571428571428572,
+        "p_value_descriptive_only": 0.38512064355625614
+      },
+      "G_fuel_block_W_K": {
+        "spearman_rho": -0.30952380952380953,
+        "p_value_descriptive_only": 0.4556448907375822
+      },
+      "shaft_inertia_kg_m2": {
+        "spearman_rho": -0.30952380952380953,
+        "p_value_descriptive_only": 0.4556448907375822
+      },
+      "generator_load_W": {
+        "spearman_rho": -0.30952380952380953,
+        "p_value_descriptive_only": 0.4556448907375822
+      },
+      "turbine_isentropic_efficiency": {
+        "spearman_rho": 0.28571428571428575,
+        "p_value_descriptive_only": 0.49272624501695717
+      },
+      "radiator_gas_UA_W_K": {
+        "spearman_rho": -0.2380952380952381,
+        "p_value_descriptive_only": 0.5701563208157683
+      },
+      "compressor_map_flow_scale": {
+        "spearman_rho": 0.19047619047619052,
+        "p_value_descriptive_only": 0.6514014957024814
+      },
+      "recuperator_cp_J_kgK": {
+        "spearman_rho": 0.19047619047619052,
+        "p_value_descriptive_only": 0.6514014957024814
+      },
+      "radiator_area_m2": {
+        "spearman_rho": -0.19047619047619052,
+        "p_value_descriptive_only": 0.6514014957024814
+      },
+      "compressor_inlet_pressure_MPa": {
+        "spearman_rho": -0.14285714285714288,
+        "p_value_descriptive_only": 0.735764859879812
+      },
+      "mass_flow_kg_s": {
+        "spearman_rho": -0.11904761904761905,
+        "p_value_descriptive_only": 0.7788857260523796
+      },
+      "fission_power_multiplier": {
+        "spearman_rho": -0.09523809523809526,
+        "p_value_descriptive_only": 0.8225054302036114
+      },
+      "turbine_map_flow_scale": {
+        "spearman_rho": -0.09523809523809526,
+        "p_value_descriptive_only": 0.8225054302036114
+      },
+      "component_map_model_form_factor": {
+        "spearman_rho": -0.07142857142857144,
+        "p_value_descriptive_only": 0.8665262706759088
+      },
+      "recuperator_mass_kg": {
+        "spearman_rho": 0.023809523809523815,
+        "p_value_descriptive_only": 0.9553740118158806
+      },
+      "generator_time_constant_s": {
+        "spearman_rho": 0.0,
+        "p_value_descriptive_only": 1.0
+      }
+    },
+    "max_generator_output_kW": {
+      "generator_load_W": {
+        "spearman_rho": 0.938590635448906,
+        "p_value_descriptive_only": 0.000552616291758161
+      },
+      "compressor_map_flow_scale": {
+        "spearman_rho": -0.8624886920341297,
+        "p_value_descriptive_only": 0.005848633116454457
+      },
+      "component_map_model_form_factor": {
+        "spearman_rho": -0.7990704058551497,
+        "p_value_descriptive_only": 0.017346825576774885
+      },
+      "compressor_inlet_pressure_MPa": {
+        "spearman_rho": 0.6849174907329854,
+        "p_value_descriptive_only": 0.060885790966703636
+      },
+      "recuperator_UA_W_K": {
+        "spearman_rho": -0.6722338334971893,
+        "p_value_descriptive_only": 0.06780888747509303
+      },
+      "fission_power_multiplier": {
+        "spearman_rho": -0.6214992045540053,
+        "p_value_descriptive_only": 0.09999296585091405
+      },
+      "shaft_mechanical_loss_fraction": {
+        "spearman_rho": 0.5580809183750252,
+        "p_value_descriptive_only": 0.1505681770715041
+      },
+      "recuperator_mass_kg": {
+        "spearman_rho": 0.507346289431841,
+        "p_value_descriptive_only": 0.19935922397700803
+      },
+      "radiator_emissivity": {
+        "spearman_rho": 0.4566116604886569,
+        "p_value_descriptive_only": 0.2554109324387585
+      },
+      "mass_flow_kg_s": {
+        "spearman_rho": 0.39319337430967677,
+        "p_value_descriptive_only": 0.33522333519824965
+      },
+      "G_fuel_block_W_K": {
+        "spearman_rho": 0.38050971707388076,
+        "p_value_descriptive_only": 0.35241936229409265
+      },
+      "G_block_coolant_W_K_each": {
+        "spearman_rho": -0.38050971707388076,
+        "p_value_descriptive_only": 0.35241936229409265
+      },
+      "recuperator_cp_J_kgK": {
+        "spearman_rho": 0.35514240260228874,
+        "p_value_descriptive_only": 0.3879803391239288
+      },
+      "compressor_isentropic_efficiency": {
+        "spearman_rho": 0.32977508813069667,
+        "p_value_descriptive_only": 0.42503859105008085
+      },
+      "generator_time_constant_s": {
+        "spearman_rho": -0.32977508813069667,
+        "p_value_descriptive_only": 0.42503859105008085
+      },
+      "radiator_area_m2": {
+        "spearman_rho": 0.26635680195171657,
+        "p_value_descriptive_only": 0.5236994175768589
+      },
+      "turbine_isentropic_efficiency": {
+        "spearman_rho": -0.2536731447159205,
+        "p_value_descriptive_only": 0.5443737915405331
+      },
+      "shaft_speed_reference_rad_s": {
+        "spearman_rho": -0.22830583024432846,
+        "p_value_descriptive_only": 0.5865691033275255
+      },
+      "generator_efficiency": {
+        "spearman_rho": -0.17757120130114437,
+        "p_value_descriptive_only": 0.6739866569975664
+      },
+      "thermal_network_model_form_factor": {
+        "spearman_rho": 0.17757120130114437,
+        "p_value_descriptive_only": 0.6739866569975664
+      },
+      "radiator_gas_UA_W_K": {
+        "spearman_rho": -0.16488754406534833,
+        "p_value_descriptive_only": 0.6963938321867437
+      },
+      "radiator_cp_J_kgK": {
+        "spearman_rho": -0.1522038868295523,
+        "p_value_descriptive_only": 0.7189945297389643
+      },
+      "turbine_map_flow_scale": {
+        "spearman_rho": 0.1395202295937563,
+        "p_value_descriptive_only": 0.7417746019112967
+      },
+      "G_fuel_coolant_W_K": {
+        "spearman_rho": 0.10146925788636822,
+        "p_value_descriptive_only": 0.8110470184171034
+      },
+      "shaft_inertia_kg_m2": {
+        "spearman_rho": -0.07610194341477615,
+        "p_value_descriptive_only": 0.857858829938711
+      },
+      "G_block_radial_W_K": {
+        "spearman_rho": 0.05073462894318411,
+        "p_value_descriptive_only": 0.9050356835102413
+      },
+      "radiator_mass_kg": {
+        "spearman_rho": 0.038050971707388075,
+        "p_value_descriptive_only": 0.9287232645178359
+      },
+      "space_temperature_K": {
+        "spearman_rho": 0.0,
+        "p_value_descriptive_only": 1.0
+      }
+    },
+    "min_generator_output_kW": {
+      "compressor_inlet_pressure_MPa": {
+        "spearman_rho": 0.938590635448906,
+        "p_value_descriptive_only": 0.000552616291758161
+      },
+      "generator_load_W": {
+        "spearman_rho": 0.938590635448906,
+        "p_value_descriptive_only": 0.000552616291758161
+      },
+      "compressor_map_flow_scale": {
+        "spearman_rho": -0.8371213775625378,
+        "p_value_descriptive_only": 0.009526040807695446
+      },
+      "fission_power_multiplier": {
+        "spearman_rho": -0.7737030913835576,
+        "p_value_descriptive_only": 0.024277198577223772
+      },
+      "component_map_model_form_factor": {
+        "spearman_rho": -0.6468665190255973,
+        "p_value_descriptive_only": 0.08299362463369404
+      },
+      "shaft_mechanical_loss_fraction": {
+        "spearman_rho": 0.6088155473182092,
+        "p_value_descriptive_only": 0.10918149231554718
+      },
+      "recuperator_UA_W_K": {
+        "spearman_rho": -0.5961318900824132,
+        "p_value_descriptive_only": 0.11883225962779201
+      },
+      "turbine_map_flow_scale": {
+        "spearman_rho": 0.5707645756108212,
+        "p_value_descriptive_only": 0.13952527333202433
+      },
+      "recuperator_cp_J_kgK": {
+        "spearman_rho": 0.507346289431841,
+        "p_value_descriptive_only": 0.19935922397700803
+      },
+      "G_block_coolant_W_K_each": {
+        "spearman_rho": -0.4566116604886569,
+        "p_value_descriptive_only": 0.2554109324387585
+      },
+      "generator_time_constant_s": {
+        "spearman_rho": -0.43124434601706485,
+        "p_value_descriptive_only": 0.2860728535154085
+      },
+      "radiator_area_m2": {
+        "spearman_rho": 0.4185606887812689,
+        "p_value_descriptive_only": 0.30204234405050484
+      },
+      "turbine_isentropic_efficiency": {
+        "spearman_rho": -0.32977508813069667,
+        "p_value_descriptive_only": 0.42503859105008085
+      },
+      "thermal_network_model_form_factor": {
+        "spearman_rho": 0.3044077736591046,
+        "p_value_descriptive_only": 0.46351482276160744
+      },
+      "mass_flow_kg_s": {
+        "spearman_rho": 0.29172411642330864,
+        "p_value_descriptive_only": 0.4832582080284802
+      },
+      "G_fuel_block_W_K": {
+        "spearman_rho": 0.2790404591875126,
+        "p_value_descriptive_only": 0.5033235938564057
+      },
+      "compressor_isentropic_efficiency": {
+        "spearman_rho": 0.2790404591875126,
+        "p_value_descriptive_only": 0.5033235938564057
+      },
+      "recuperator_mass_kg": {
+        "spearman_rho": 0.2536731447159205,
+        "p_value_descriptive_only": 0.5443737915405331
+      },
+      "radiator_emissivity": {
+        "spearman_rho": 0.22830583024432846,
+        "p_value_descriptive_only": 0.5865691033275255
+      },
+      "generator_efficiency": {
+        "spearman_rho": -0.1522038868295523,
+        "p_value_descriptive_only": 0.7189945297389643
+      },
+      "G_fuel_coolant_W_K": {
+        "spearman_rho": -0.12683657235796025,
+        "p_value_descriptive_only": 0.7647197236985653
+      },
+      "shaft_speed_reference_rad_s": {
+        "spearman_rho": -0.12683657235796025,
+        "p_value_descriptive_only": 0.7647197236985653
+      },
+      "radiator_mass_kg": {
+        "spearman_rho": 0.11415291512216423,
+        "p_value_descriptive_only": 0.7878154076052025
+      },
+      "space_temperature_K": {
+        "spearman_rho": 0.07610194341477615,
+        "p_value_descriptive_only": 0.857858829938711
+      },
+      "G_block_radial_W_K": {
+        "spearman_rho": 0.05073462894318411,
+        "p_value_descriptive_only": 0.9050356835102413
+      },
+      "radiator_gas_UA_W_K": {
+        "spearman_rho": 0.038050971707388075,
+        "p_value_descriptive_only": 0.9287232645178359
+      },
+      "radiator_cp_J_kgK": {
+        "spearman_rho": -0.025367314471592056,
+        "p_value_descriptive_only": 0.9524566862805868
+      },
+      "shaft_inertia_kg_m2": {
+        "spearman_rho": 0.0,
+        "p_value_descriptive_only": 1.0
+      }
+    },
+    "shaft_speed_excursion_from_6000_rad_s": {
+      "recuperator_mass_kg": {
+        "spearman_rho": 0.8333333333333335,
+        "p_value_descriptive_only": 0.010175540123456752
+      },
+      "compressor_map_flow_scale": {
+        "spearman_rho": -0.6428571428571429,
+        "p_value_descriptive_only": 0.08555889101267325
+      },
+      "radiator_emissivity": {
+        "spearman_rho": 0.6428571428571429,
+        "p_value_descriptive_only": 0.08555889101267325
+      },
+      "component_map_model_form_factor": {
+        "spearman_rho": -0.6428571428571429,
+        "p_value_descriptive_only": 0.08555889101267325
+      },
+      "shaft_inertia_kg_m2": {
+        "spearman_rho": -0.6190476190476191,
+        "p_value_descriptive_only": 0.10173303745426478
+      },
+      "G_block_coolant_W_K_each": {
+        "spearman_rho": -0.5952380952380953,
+        "p_value_descriptive_only": 0.11952980613879269
+      },
+      "compressor_isentropic_efficiency": {
+        "spearman_rho": -0.4047619047619048,
+        "p_value_descriptive_only": 0.3198886412288163
+      },
+      "radiator_gas_UA_W_K": {
+        "spearman_rho": 0.4047619047619048,
+        "p_value_descriptive_only": 0.3198886412288163
+      },
+      "mass_flow_kg_s": {
+        "spearman_rho": 0.3571428571428572,
+        "p_value_descriptive_only": 0.38512064355625614
+      },
+      "generator_time_constant_s": {
+        "spearman_rho": 0.3571428571428572,
+        "p_value_descriptive_only": 0.38512064355625614
+      },
+      "recuperator_UA_W_K": {
+        "spearman_rho": 0.3333333333333334,
+        "p_value_descriptive_only": 0.4197530864197532
+      },
+      "radiator_cp_J_kgK": {
+        "spearman_rho": -0.30952380952380953,
+        "p_value_descriptive_only": 0.4556448907375822
+      },
+      "G_block_radial_W_K": {
+        "spearman_rho": -0.28571428571428575,
+        "p_value_descriptive_only": 0.49272624501695717
+      },
+      "compressor_inlet_pressure_MPa": {
+        "spearman_rho": 0.28571428571428575,
+        "p_value_descriptive_only": 0.49272624501695717
+      },
+      "turbine_isentropic_efficiency": {
+        "spearman_rho": 0.28571428571428575,
+        "p_value_descriptive_only": 0.49272624501695717
+      },
+      "shaft_mechanical_loss_fraction": {
+        "spearman_rho": -0.28571428571428575,
+        "p_value_descriptive_only": 0.49272624501695717
+      },
+      "turbine_map_flow_scale": {
+        "spearman_rho": -0.2380952380952381,
+        "p_value_descriptive_only": 0.5701563208157683
+      },
+      "recuperator_cp_J_kgK": {
+        "spearman_rho": -0.2380952380952381,
+        "p_value_descriptive_only": 0.5701563208157683
+      },
+      "generator_load_W": {
+        "spearman_rho": 0.19047619047619052,
+        "p_value_descriptive_only": 0.6514014957024814
+      },
+      "radiator_mass_kg": {
+        "spearman_rho": -0.1666666666666667,
+        "p_value_descriptive_only": 0.693238811728395
+      },
+      "fission_power_multiplier": {
+        "spearman_rho": -0.11904761904761905,
+        "p_value_descriptive_only": 0.7788857260523796
+      },
+      "radiator_area_m2": {
+        "spearman_rho": -0.11904761904761905,
+        "p_value_descriptive_only": 0.7788857260523796
+      },
+      "generator_efficiency": {
+        "spearman_rho": -0.11904761904761905,
+        "p_value_descriptive_only": 0.7788857260523796
+      },
+      "G_fuel_block_W_K": {
+        "spearman_rho": 0.04761904761904763,
+        "p_value_descriptive_only": 0.9108491685195836
+      },
+      "space_temperature_K": {
+        "spearman_rho": 0.04761904761904763,
+        "p_value_descriptive_only": 0.9108491685195836
+      },
+      "shaft_speed_reference_rad_s": {
+        "spearman_rho": 0.023809523809523815,
+        "p_value_descriptive_only": 0.9553740118158806
+      },
+      "thermal_network_model_form_factor": {
+        "spearman_rho": 0.023809523809523815,
+        "p_value_descriptive_only": 0.9553740118158806
+      },
+      "G_fuel_coolant_W_K": {
+        "spearman_rho": 0.0,
+        "p_value_descriptive_only": 1.0
+      }
+    },
+    "generator_excursion_from_98kW_kW": {
+      "component_map_model_form_factor": {
+        "spearman_rho": -0.5714285714285715,
+        "p_value_descriptive_only": 0.13895995716070672
+      },
+      "turbine_map_flow_scale": {
+        "spearman_rho": -0.523809523809524,
+        "p_value_descriptive_only": 0.1827207505397148
+      },
+      "recuperator_UA_W_K": {
+        "spearman_rho": -0.523809523809524,
+        "p_value_descriptive_only": 0.1827207505397148
+      },
+      "radiator_emissivity": {
+        "spearman_rho": 0.523809523809524,
+        "p_value_descriptive_only": 0.1827207505397148
+      },
+      "recuperator_mass_kg": {
+        "spearman_rho": 0.5000000000000001,
+        "p_value_descriptive_only": 0.2070312499999999
+      },
+      "generator_load_W": {
+        "spearman_rho": 0.4285714285714286,
+        "p_value_descriptive_only": 0.2894032248467901
+      },
+      "compressor_map_flow_scale": {
+        "spearman_rho": -0.38095238095238104,
+        "p_value_descriptive_only": 0.35181255311756476
+      },
+      "radiator_gas_UA_W_K": {
+        "spearman_rho": -0.38095238095238104,
+        "p_value_descriptive_only": 0.35181255311756476
+      },
+      "G_fuel_coolant_W_K": {
+        "spearman_rho": 0.3571428571428572,
+        "p_value_descriptive_only": 0.38512064355625614
+      },
+      "G_fuel_block_W_K": {
+        "spearman_rho": 0.3333333333333334,
+        "p_value_descriptive_only": 0.4197530864197532
+      },
+      "shaft_speed_reference_rad_s": {
+        "spearman_rho": -0.261904761904762,
+        "p_value_descriptive_only": 0.530922861565801
+      },
+      "compressor_isentropic_efficiency": {
+        "spearman_rho": 0.261904761904762,
+        "p_value_descriptive_only": 0.530922861565801
+      },
+      "mass_flow_kg_s": {
+        "spearman_rho": 0.2380952380952381,
+        "p_value_descriptive_only": 0.5701563208157683
+      },
+      "radiator_cp_J_kgK": {
+        "spearman_rho": -0.2380952380952381,
+        "p_value_descriptive_only": 0.5701563208157683
+      },
+      "shaft_mechanical_loss_fraction": {
+        "spearman_rho": 0.19047619047619052,
+        "p_value_descriptive_only": 0.6514014957024814
+      },
+      "G_block_radial_W_K": {
+        "spearman_rho": 0.14285714285714288,
+        "p_value_descriptive_only": 0.735764859879812
+      },
+      "radiator_area_m2": {
+        "spearman_rho": -0.14285714285714288,
+        "p_value_descriptive_only": 0.735764859879812
+      },
+      "generator_efficiency": {
+        "spearman_rho": -0.14285714285714288,
+        "p_value_descriptive_only": 0.735764859879812
+      },
+      "radiator_mass_kg": {
+        "spearman_rho": -0.11904761904761905,
+        "p_value_descriptive_only": 0.7788857260523796
+      },
+      "space_temperature_K": {
+        "spearman_rho": -0.11904761904761905,
+        "p_value_descriptive_only": 0.7788857260523796
+      },
+      "fission_power_multiplier": {
+        "spearman_rho": -0.09523809523809526,
+        "p_value_descriptive_only": 0.8225054302036114
+      },
+      "turbine_isentropic_efficiency": {
+        "spearman_rho": 0.07142857142857144,
+        "p_value_descriptive_only": 0.8665262706759088
+      },
+      "G_block_coolant_W_K_each": {
+        "spearman_rho": 0.04761904761904763,
+        "p_value_descriptive_only": 0.9108491685195836
+      },
+      "compressor_inlet_pressure_MPa": {
+        "spearman_rho": -0.04761904761904763,
+        "p_value_descriptive_only": 0.9108491685195836
+      },
+      "thermal_network_model_form_factor": {
+        "spearman_rho": -0.04761904761904763,
+        "p_value_descriptive_only": 0.9108491685195836
+      },
+      "shaft_inertia_kg_m2": {
+        "spearman_rho": -0.023809523809523815,
+        "p_value_descriptive_only": 0.9553740118158806
+      },
+      "generator_time_constant_s": {
+        "spearman_rho": -0.023809523809523815,
+        "p_value_descriptive_only": 0.9553740118158806
+      },
+      "recuperator_cp_J_kgK": {
+        "spearman_rho": 0.0,
+        "p_value_descriptive_only": 1.0
+      }
+    }
+  },
+  "interpretation": [
+    "Ensemble q05/q50/q95 are conditional scenario quantiles, not confidence intervals or calibrated probabilities.",
+    "Uniform Latin-hypercube sampling is a space-filling design, not an assertion of uniform parameter probability.",
+    "Spearman rank correlations are screening indicators, not causal effects or variance-based Sobol indices.",
+    "Samples outside compressor/turbine map domains are retained as invalid and not silently clipped or resampled.",
+    "The sampled mass-flow reference is passed to plant_parameters and therefore to the Stage-5 quasi-steady flow solver in this release; this corrects the previous release's parameter-routing error.",
+    "Invalid sample records and valid-versus-invalid parameter ranges are exported for domain-failure diagnosis.",
+    "Thermal-network and component-map model-form factors are analyst-selected structural stress scenarios, not measured uncertainties or probability distributions.",
+    "He-Xe EOS/caloric coefficient covariance, material properties, and full loop inventory/pressure-drop uncertainty are not propagated because source-qualified distributions are unavailable.",
+    "Stage-5 physical validation remains not established; conservation and numerical checks do not establish plant accuracy."
+  ]
+}
